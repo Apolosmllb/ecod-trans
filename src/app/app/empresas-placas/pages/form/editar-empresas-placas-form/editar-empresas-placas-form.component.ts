@@ -25,6 +25,7 @@ export class EditarEmpresasPlacasFormComponent {
               private router: Router)
   {
     this.updateForm = this.formBuilder.group({
+      id: ['', Validators.required],
       ruc: ['', Validators.required],
       razon_social: ['', Validators.required],
       tracto: ['', Validators.required],
@@ -86,7 +87,7 @@ export class EditarEmpresasPlacasFormComponent {
     )
   }
   successfulMessage(text: string) {
-    this._snackBar.open(`Viaje Actualizado Correctamente`,'', {
+    this._snackBar.open(`Actualizado Correctamente`,'', {
       duration: 4000,
       horizontalPosition: 'right',
     });
