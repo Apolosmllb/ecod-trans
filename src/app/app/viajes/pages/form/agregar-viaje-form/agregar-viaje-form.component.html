@@ -1,0 +1,116 @@
+
+
+<div class="add-container">
+  <div class="add-article-title">
+    <h3> Agregar viaje</h3>
+    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
+    </mat-progress-spinner>
+  </div>
+  <div class="agregar-section-container">
+    <div class="add-form-container">
+      <form [formGroup]="addForm" class="form-add">
+      <mat-grid-list cols="2" rowHeight="50px" >
+        <!------fecha------>
+        <mat-grid-tile>Fecha</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="fecha" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------noGuiaRemision------>
+        <mat-grid-tile >NoGuiaRemision</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="noGuiaRemision" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------guiaEdcotrans------>
+        <mat-grid-tile>guiaEdcotrans</mat-grid-tile>
+        <mat-grid-tile>
+          <input  formControlName="guiaEdcotrans" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------guiaTerceros------>
+        <mat-grid-tile>guiaTerceros</mat-grid-tile>
+        <mat-grid-tile>
+          <input  formControlName="guiaTerceros" matInput autocomplete="off">
+        </mat-grid-tile>
+        <!------tracto------>
+        <mat-grid-tile>tracto</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="tracto" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------tolva------>
+        <mat-grid-tile>tolva</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="tolva" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------conductor------>
+        <mat-grid-tile>conductor</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="conductor" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------ticket------>
+        <mat-grid-tile>ticket</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="ticket" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------pesoBruto------>
+        <mat-grid-tile>pesoBruto</mat-grid-tile>
+        <mat-grid-tile>
+          <input type="number" formControlName="pesoBruto" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------tara------>
+        <mat-grid-tile>tara</mat-grid-tile>
+        <mat-grid-tile>
+          <input type="number" formControlName="tara" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------pesoNeto------>
+        <mat-grid-tile>pesoNeto</mat-grid-tile>
+        <mat-grid-tile>
+          <input type="number" formControlName="pesoNeto" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------balCliente------>
+        <mat-grid-tile>balCliente</mat-grid-tile>
+        <mat-grid-tile>
+          <input type="number" formControlName="balCliente" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!------observacion------>
+        <mat-grid-tile>observacion</mat-grid-tile>
+        <mat-grid-tile>
+          <input formControlName="observacion" matInput autocomplete="off">
+        </mat-grid-tile>
+
+        <!----Buttons----->
+        <mat-grid-tile [colspan]="2">
+          <button [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
+          <button  routerLink="/viajes">Cancel</button>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </form>
+    </div>
+    <div class="grid-img-container">
+        <mat-grid-list cols="2" rowHeight="356px">
+          <mat-grid-tile
+            *ngFor="let tile of tiles"
+            [colspan]="tile.cols"
+            [rowspan]="tile.rows"
+            [style.background]="tile.color">
+            <button>
+            <mat-icon>add_photo_alternate</mat-icon>
+            </button>
+          </mat-grid-tile>
+        </mat-grid-list>
+    </div>
+  </div>
+
+  <ng-template [ngIf]="addForm.invalid ">
+    <h4>*Campos Requeridos</h4>
+  </ng-template>
+</div>

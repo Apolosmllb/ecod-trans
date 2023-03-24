@@ -1,0 +1,122 @@
+<div class="add-container">
+
+  <div class="update-article-title" >
+    <h3> Editar Viaje </h3>
+    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
+    </mat-progress-spinner>
+  </div>
+
+
+<!----------Update Form----->
+  <div class="editar-viajes-section" >
+      <div class="form-container">
+        <form [formGroup]="updateForm" class="form-add">
+          <mat-grid-list cols="2" rowHeight="50px" >
+            <!--------id--------->
+
+            <!------fecha------>
+            <mat-grid-tile >fecha</mat-grid-tile>
+            <mat-grid-tile>
+              <input formControlName="fecha" matInput autocomplete="off" class="input-search-icon">
+            </mat-grid-tile>
+            <!------empresaRuc------>
+            <mat-grid-tile>empresaRuc</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="empresaRuc"  matInput autocomplete="off">
+            </mat-grid-tile>
+            <!------noGuiaRemision------>
+            <mat-grid-tile>noGuiaRemision</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="noGuiaRemision" matInput autocomplete="off">
+            </mat-grid-tile>
+            <!------guiaEdcotrans------>
+            <mat-grid-tile>guiaEdcotrans</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="guiaEdcotrans" matInput autocomplete="off">
+            </mat-grid-tile>
+            <!------guiaTerceros------>
+            <mat-grid-tile>guiaTerceros</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="guiaTerceros" matInput autocomplete="off">
+            </mat-grid-tile>
+            <!------tracto------>
+            <mat-grid-tile>tracto</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="tracto" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------tolva------>
+            <mat-grid-tile>tolva</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="tolva" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------conductor------>
+            <mat-grid-tile>conductor</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="conductor" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------ticket------>
+            <mat-grid-tile>ticket</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="ticket" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------pesoBruto------>
+            <mat-grid-tile>pesoBruto</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="pesoBruto" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------tara------>
+            <mat-grid-tile>tara</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="tara" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------pesoNeto------>
+            <mat-grid-tile>pesoNeto</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="pesoNeto" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------pesoNeto------>
+            <mat-grid-tile>balCliente</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="balCliente" matInput autocomplete="off">
+            </mat-grid-tile>
+
+            <!------observacion------>
+            <mat-grid-tile>observacion</mat-grid-tile>
+            <mat-grid-tile>
+              <input  formControlName="observacion" matInput autocomplete="off">
+            </mat-grid-tile>
+
+
+            <!------Buttons------>
+            <mat-grid-tile [colspan]="2">
+              <button [disabled]="updateForm.invalid"  (click)="updateArticle()">Send</button>
+              <button  routerLink="/viajes">Cancel</button>
+            </mat-grid-tile>
+          </mat-grid-list>
+        </form>
+
+      </div>
+      <div class="grid-container">
+        <mat-grid-list cols="2" rowHeight="382px">
+      <mat-grid-tile
+        *ngFor="let tile of tiles"
+        [colspan]="tile.cols"
+        [rowspan]="tile.rows"
+        [style.background]="tile.color">
+        {{tile.text}}
+      </mat-grid-tile>
+    </mat-grid-list>
+      </div>
+  </div>
+
+<ng-template [ngIf]="updateForm.invalid ">
+  <h4> *Required fields</h4>
+</ng-template>
+</div>

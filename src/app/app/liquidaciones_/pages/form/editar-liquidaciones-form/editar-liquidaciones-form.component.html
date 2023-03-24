@@ -1,0 +1,177 @@
+<div class="add-container">
+
+  <div class="update-article-title" >
+    <h3> Detalles y editar Liquidaciones </h3>
+    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
+    </mat-progress-spinner>
+  </div>
+
+
+  <!----------Update Form----->
+      <form [formGroup]="updateForm" class="form-add">
+        <mat-grid-list cols="2" rowHeight="50px" >
+
+          <!--------id--------->
+          <mat-grid-tile>Index</mat-grid-tile>
+          <mat-grid-tile>
+            <input formControlName="id" matInput autocomplete="off" class="input-search-icon">
+          </mat-grid-tile>
+
+          <!------fecha------>
+          <mat-grid-tile>Fecha</mat-grid-tile>
+          <mat-grid-tile>
+            <input formControlName="fecha" matInput autocomplete="off" class="input-search-icon">
+          </mat-grid-tile>
+
+          <!------Ruc------>
+          <mat-grid-tile>Ruc</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="ruc"  matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------razon_social------>
+          <mat-grid-tile>Razón Social</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="razon_social" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------no_viajes------>
+          <mat-grid-tile>N° Viajes</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="no_viajes" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------tm------>
+          <mat-grid-tile>TM</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="tm" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------precio_tm------>
+          <mat-grid-tile>Precio TM</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="precio_tm" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------subtotal------>
+          <mat-grid-tile>Subtotal</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="subtotal" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------igv------>
+          <mat-grid-tile>IGV</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="igv" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------total------>
+          <mat-grid-tile>Total</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="total" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------detraccion------>
+          <mat-grid-tile>Detraccion</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="detraccion" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------deposito_detraccion------>
+          <mat-grid-tile>Deposito Detraccion</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="deposito_detraccion" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------total_depositar------>
+          <mat-grid-tile>Total Depositar</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="total_depositar" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------tipo------>
+          <mat-grid-tile>Tipo</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="tipo" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------serie------>
+          <mat-grid-tile>Serie</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="serie" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------numero------>
+          <mat-grid-tile>Número</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="numero" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------descuento_combustible------>
+          <mat-grid-tile>Descuento Combustible</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="descuento_combustible" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------total_liquidacion------>
+          <mat-grid-tile>Total Liquidacion</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="total_liquidacion" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------abono------>
+          <mat-grid-tile>Abono</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="abono" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------saldo------>
+          <mat-grid-tile>Saldo</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="saldo" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------deuda_detraccion------>
+          <mat-grid-tile>Deuda Detracción</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="deuda_detraccion" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------estado_factura------>
+          <mat-grid-tile>Estado Factura</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="estado_factura" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------facturacion_cliente------>
+          <mat-grid-tile>Facturación Cliente</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="facturacion_cliente" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------numero_factura------>
+          <mat-grid-tile>Número de Factura</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="numero_factura" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------cuenta_bancaria------>
+          <mat-grid-tile>Cuenta Bancaria: </mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="cuenta_bancaria" matInput autocomplete="off">
+          </mat-grid-tile>
+
+
+          <!------Buttons------>
+          <mat-grid-tile [colspan]="2">
+            <button [disabled]="updateForm.invalid"  (click)="updateArticle()">Send</button>
+            <button  routerLink="/liquidaciones">Cancel</button>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </form>
+
+
+  <ng-template [ngIf]="updateForm.invalid ">
+    <h4> *Required fields</h4>
+  </ng-template>
+</div>
