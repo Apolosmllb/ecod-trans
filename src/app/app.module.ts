@@ -31,6 +31,7 @@ import { LiquidacionesComponent } from './app/liquidaciones_/pages/liquidaciones
 import { EditarLiquidacionesFormComponent } from './app/liquidaciones_/pages/form/editar-liquidaciones-form/editar-liquidaciones-form.component';
 import { EmpresasPlacasComponent } from './app/empresas-placas/pages/empresas-placas/empresas-placas.component';
 import { AgregarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component';
+import { EditarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { AgregarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/
     EditarLiquidacionesFormComponent,
     EmpresasPlacasComponent,
     AgregarEmpresasPlacasFormComponent,
+    EditarEmpresasPlacasFormComponent,
   ],
   imports: [
     BrowserModule,

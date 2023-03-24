@@ -12,6 +12,9 @@ import {EmpresasPlacasComponent} from "./app/empresas-placas/pages/empresas-plac
 import {
   AgregarEmpresasPlacasFormComponent
 } from "./app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
+import {
+  EditarEmpresasPlacasFormComponent
+} from "./app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
 
 const routes: Routes = [
   //viajes
@@ -27,6 +30,7 @@ const routes: Routes = [
   //empresa-placas
   { path: 'empresas-placas', component: EmpresasPlacasComponent },
   { path: 'agregar-empresas-placas', component: AgregarEmpresasPlacasFormComponent },
+  { path: 'editar-empresas-placas', component: EditarEmpresasPlacasFormComponent },
 
 
 ];

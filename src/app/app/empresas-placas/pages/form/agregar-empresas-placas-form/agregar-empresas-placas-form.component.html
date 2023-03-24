@@ -1,1 +1,50 @@
-<p>agregar-empresas-placas-form works!</p>
+
+
+<div class="add-container">
+  <div class="add-article-title">
+    <h3> Agregar viaje</h3>
+    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
+    </mat-progress-spinner>
+  </div>
+
+    <div class="add-form-container">
+      <form [formGroup]="addForm" class="form-add">
+        <mat-grid-list cols="2" rowHeight="50px" >
+          <!------ruc------>
+          <mat-grid-tile>ruc</mat-grid-tile>
+          <mat-grid-tile>
+            <input formControlName="ruc" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------razon_social------>
+          <mat-grid-tile >razon_social</mat-grid-tile>
+          <mat-grid-tile>
+            <input formControlName="razon_social" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------tracto------>
+          <mat-grid-tile>tracto</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="tracto" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!------tolva------>
+          <mat-grid-tile>tolva</mat-grid-tile>
+          <mat-grid-tile>
+            <input  formControlName="tolva" matInput autocomplete="off">
+          </mat-grid-tile>
+
+          <!----Buttons----->
+          <mat-grid-tile [colspan]="2">
+            <button [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
+            <button  routerLink="/empresas-placas">Cancel</button>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </form>
+    </div>
+
+
+  <ng-template [ngIf]="addForm.invalid ">
+    <h4>*Campos Requeridos</h4>
+  </ng-template>
+</div>

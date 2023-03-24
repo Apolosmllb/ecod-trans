@@ -56,7 +56,7 @@ export class EmpresasPlacasComponent {
   }
   Editar(liquidacion:Liquidacion):void{
     localStorage.setItem("id",liquidacion.id.toString());
-    this.router.navigate(["agregar-empresas-placas"]);
+    this.router.navigate(["editar-empresas-placas"]);
   }
   Eliminar(id:number){
     this.loading = true;
