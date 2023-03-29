@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {Router} from "@angular/router";
 import {ViajeAdd} from "../../../model/viajeAdd";
 import {ViajesService} from "../../../services/viajes.service";
+import {DomSanitizer} from "@angular/platform-browser";
 
 export interface Tile {
   color: string;
@@ -12,12 +13,22 @@ export interface Tile {
   text: string;
 }
 
+
+
 @Component({
   selector: 'app-agregar-viaje-form',
   templateUrl: './agregar-viaje-form.component.html',
   styleUrls: ['./agregar-viaje-form.component.css']
 })
-export class AgregarViajeFormComponent {
+export class AgregarViajeFormComponent{
+
+
+  primeraImagen: string = '';
+  segundaImagen: string = '';
+  terceraImagen: string = '';
+  public previsualizacion!: string;
+  public archivos: any = []
+  public loadingImg!: boolean;
   loading:boolean = false;
   addForm!:FormGroup;
   errorMessage: string = '';
@@ -26,7 +37,8 @@ export class AgregarViajeFormComponent {
               private viajesService:ViajesService,
 
               private _snackBar: MatSnackBar,
-              private router: Router)
+              private router: Router,
+              private sanitizer: DomSanitizer)
   {
     this.addForm = this.formBuilder.group({
       fecha: ['', Validators.required],
@@ -98,5 +110,66 @@ export class AgregarViajeFormComponent {
     {text: 'agregar-img-2', cols: 1, rows: 1, color: 'lightgray'},
     {text: 'agregar-img-3', cols: 1, rows: 1, color: 'lightgray'},
   ];
+
+
+  //Sección imagenes
+
+  primeraImagenSeleccionada(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const file: File | null = inputElement?.files?.[0] || null;
+    if (file) {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.primeraImagen = reader.result as string;
+      };
+    }
+  }
+  segundaImagenSeleccionada(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const file: File | null = inputElement?.files?.[0] || null;
+    if (file) {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.segundaImagen = reader.result as string;
+      };
+    }
+  }
+  terceraImagenSeleccionada(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const file: File | null = inputElement?.files?.[0] || null;
+    if (file) {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.terceraImagen = reader.result as string;
+      };
+    }
+  }
+
+
+
+  /**
+   * Limpiar imagen
+   */
+
+  clearImage(): any {
+    this.previsualizacion = '';
+    this.archivos = [];
+  }
+
+
+
+  /**
+   * Subir archivo
+   */
+
+
+
+
+
+
+
 }
 
