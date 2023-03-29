@@ -95,18 +95,47 @@
       </mat-grid-list>
     </form>
     </div>
-    <div class="grid-img-container">
+    <div class="grid-img-container"  style="position: relative;">
         <mat-grid-list cols="2" rowHeight="356px">
           <mat-grid-tile
-            *ngFor="let tile of tiles"
-            [colspan]="tile.cols"
-            [rowspan]="tile.rows"
-            [style.background]="tile.color">
-            <button>
-            <mat-icon>add_photo_alternate</mat-icon>
-            </button>
+            [colspan]="2"
+            [rowspan]="1"
+            style="background-color: lightgray;"
+           >
+            <div>
+              <input class="inp-img"
+                type="file" accept="image/png, image/jpeg"
+                     (change)="primeraImagenSeleccionada($event)
+                     ">
+              <img *ngIf="primeraImagen" [src]="primeraImagen" alt="Preview image">
+            </div>
           </mat-grid-tile>
-        </mat-grid-list>
+
+          <mat-grid-tile
+            [colspan]="1"
+            [rowspan]="1"
+            style="background-color: lightgray;"
+          >
+            <div>
+              <input class="inp-img"
+                type="file" accept="image/png, image/jpeg"
+                     (change)="segundaImagenSeleccionada($event)">
+              <img *ngIf="segundaImagen" [src]="segundaImagen" alt="Preview image">
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile
+            [colspan]="1"
+            [rowspan]="1"
+            style="background-color: lightgray;"
+          >
+            <div>
+              <input class="inp-img"
+                type="file" accept="image/png, image/jpeg"
+                     (change)="terceraImagenSeleccionada($event)">
+              <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+            </div>
+          </mat-grid-tile>
+      </mat-grid-list>
     </div>
   </div>
 
