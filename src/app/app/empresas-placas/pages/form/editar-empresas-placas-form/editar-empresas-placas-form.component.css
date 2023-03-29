@@ -1,6 +1,6 @@
 .update-article-title{
   display:flex;
-  justify-content:center;
+  justify-content: center;
   align-items:center;
   gap:20px;
   font-size: 15px;
@@ -19,16 +19,12 @@
 
 .editar-viajes-section{
   display: flex;
+  justify-content: center;
   height: 100%;
 }
 
-
-
-.form-add{
-  max-width: 800px;
-  margin:auto;
-  border-radius:2px;
-  box-shadow: 4px 5px 8px rgba(46, 46, 56, 0.5);
+.form-container {
+  flex-basis: 50%;
 }
 
 .grid-container {
