@@ -69,7 +69,7 @@ export class AgregarViajeFormComponent{
     if(this.imagenes.length === 0) {
       const imagen1: Image = {url: this.primeraImagen, tipo_guia: 'GR'};
       const imagen2: Image = {url: this.segundaImagen, tipo_guia: 'GT'};
-      const imagen3: Image = {url: this.terceraImagen, tipo_guia: 'GE'};
+      const imagen3: Image = {url: this.terceraImagen, tipo_guia: 'TB'};
       this.imagenes.push(imagen1);
       this.imagenes.push(imagen2);
       this.imagenes.push(imagen3);
@@ -178,10 +178,10 @@ export class AgregarViajeFormComponent{
       reader.onload = () => {
         this.terceraImagen = reader.result as string;
         //limpiar img antigua
-        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'GE');
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'TB');
         const imgAux:Image = {
           url:this.terceraImagen,
-          tipo_guia: 'GE',
+          tipo_guia: 'TB',
         }
 
         if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {

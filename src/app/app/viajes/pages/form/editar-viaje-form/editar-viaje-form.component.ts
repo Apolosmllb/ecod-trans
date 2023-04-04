@@ -212,10 +212,10 @@ export class EditarViajeFormComponent {
         reader.readAsDataURL(this.file3);
         reader.onload = () => {
           const imagen = {
-            tipo_guia:'GE',
+            tipo_guia:'TB',
             url:  reader.result as string
           };
-          let index = this.imagenes?.findIndex(img => img.tipo_guia === 'GE');
+          let index = this.imagenes?.findIndex(img => img.tipo_guia === 'TB');
           if (typeof index !== 'undefined' && index !== -1) {
             this.imagenes[index] = imagen;
           } else {

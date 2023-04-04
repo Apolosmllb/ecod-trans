@@ -128,7 +128,7 @@ export class EditarLiquidacionesFormComponent {
                 fecha: Liquidacion.fecha,
                 ruc: Liquidacion.ruc,
                 razon_social: Liquidacion.razon_social,
-                no_viajes: Liquidacion.no_viajes,
+                no_viajes: [0],
                 tm: [0],
                 precio_tm: Liquidacion.precio_tm,
                 subtotal: Liquidacion.subtotal,
