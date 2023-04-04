@@ -57,10 +57,10 @@ export class LiquidacionesComponent {
     localStorage.setItem("id",liquidacion.id.toString());
    this.router.navigate(["editar-liquidaciones"]);
   }
-  Eliminar(id:number){
+  Eliminar(ruc:string){
     this.loading = true;
 
-    this.service.delete(id).subscribe(data => {
+    this.service.deleteEmpresaLiquidacion(ruc).subscribe(data => {
         this.successfulMessage('deleted');
         this.getAllLiquidaciones();
       },

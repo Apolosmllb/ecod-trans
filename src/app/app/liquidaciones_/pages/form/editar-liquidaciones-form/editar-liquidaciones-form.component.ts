@@ -16,7 +16,7 @@ import {catchError, Observable, retry} from "rxjs";
 })
 export class EditarLiquidacionesFormComponent {
   tm_response!:string | undefined;
-
+  numViajes!: number | undefined;
   _ruc!: string;
   loading:boolean = false;
   updateForm!:FormGroup;
@@ -59,6 +59,7 @@ export class EditarLiquidacionesFormComponent {
   ngOnInit() {
     this.findArticle();
     this.updateForm.get('tm')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('no_viajes')?.valueChanges.subscribe(() => this.updateDependentFields());
     this.updateForm.get('precio_tm')?.valueChanges.subscribe(() => this.updateDependentFields());
     this.updateForm.get('descuento_combustible')?.valueChanges.subscribe(() => this.updateDependentFields());
     this.updateForm.get('abono')?.valueChanges.subscribe(() => this.updateDependentFields());
@@ -123,6 +124,7 @@ export class EditarLiquidacionesFormComponent {
             this.idLiquidacion = Liquidacion.id,
               this._ruc = Liquidacion.ruc,
               this.getTM(this._ruc),
+              this._getNViajes(this._ruc),
               this.updateForm.setValue({
                 id: Liquidacion.id,
                 fecha: Liquidacion.fecha,
@@ -181,6 +183,25 @@ export class EditarLiquidacionesFormComponent {
     );
   }
 
+  _getNViajes(ruc: string) {
+    this.service.getNViajes(ruc).subscribe(
+      (empresa) => {
+        this.numViajes = empresa.viajes.length;
+
+        // Check if the 'tm' control exists before setting its value
+        if (this.updateForm.get('no_viajes')) {
+          this.updateForm.get('no_viajes')?.setValue(this.numViajes);
+        } else {
+          console.error('Form control "tm" not found.');
+        }
+      },
+      (error) => {
+        console.error('Error fetching TM:', error);
+      }
+    );
+  }
+
+
 
 
   successfulMessage(text: string) {
@@ -199,6 +220,7 @@ export class EditarLiquidacionesFormComponent {
 
   updateDependentFields() {
     const tm = this.updateForm.get('tm')?.value ?? 0;
+    const n_viajes=  this.updateForm.get('no_viajes')?.value ?? 0;
     const precio_tm = this.updateForm.get('precio_tm')?.value ?? 0;
     const descuento_combustible = this.updateForm.get('descuento_combustible')?.value ?? 0;
     const abono = this.updateForm.get('abono')?.value ?? 0;
