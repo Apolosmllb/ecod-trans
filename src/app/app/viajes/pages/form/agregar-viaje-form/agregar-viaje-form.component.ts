@@ -5,6 +5,8 @@ import {Router} from "@angular/router";
 import {ViajeAdd} from "../../../model/viajeAdd";
 import {ViajesService} from "../../../services/viajes.service";
 import {DomSanitizer} from "@angular/platform-browser";
+import {Image} from "../../../model/image";
+import {isMaterialExportDeclaration} from "@angular/cdk/schematics";
 
 export interface Tile {
   color: string;
@@ -21,8 +23,14 @@ export interface Tile {
   styleUrls: ['./agregar-viaje-form.component.css']
 })
 export class AgregarViajeFormComponent{
+  imagenes: Image[] = [];
 
-
+  imgAux!: Image;
+  cont:number = 0;
+  file1!:File | null;
+  file2!:File | null;
+  file3!:File | null;
+  viajeID!: number;
   primeraImagen: string = '';
   segundaImagen: string = '';
   terceraImagen: string = '';
@@ -58,6 +66,15 @@ export class AgregarViajeFormComponent{
   }
 
   addArticle () {
+    if(this.imagenes.length === 0) {
+      const imagen1: Image = {url: this.primeraImagen, tipo_guia: 'GR'};
+      const imagen2: Image = {url: this.segundaImagen, tipo_guia: 'GT'};
+      const imagen3: Image = {url: this.terceraImagen, tipo_guia: 'GE'};
+      this.imagenes.push(imagen1);
+      this.imagenes.push(imagen2);
+      this.imagenes.push(imagen3);
+    }
+    console.log(this.imagenes);
     this.loading = true;
     const viajeToAdd: ViajeAdd = {
       fecha: this.addForm.value.fecha,
@@ -73,10 +90,15 @@ export class AgregarViajeFormComponent{
       pesoNeto: this.addForm.value.pesoNeto,
       balCliente: this.addForm.value.balCliente,
       observacion: this.addForm.value.observacion,
-
+      images: this.imagenes,
     }
+    if(!(Object.values(viajeToAdd).length === 0)){
+      this.failedMessage('error');
+    } // true)
+    console.log(viajeToAdd);
     this.viajesService.create(viajeToAdd).subscribe(data => {
         this.successfulMessage('added');
+        localStorage.setItem("idViaje",String(data.id));
         this.router.navigate(['/viajes']);
       },
       (error) => {
@@ -87,8 +109,104 @@ export class AgregarViajeFormComponent{
       },)
   }
 
+
+
+
+
+  //Selección imagenes
+  primeraImagenSeleccionada(event: Event) {
+    console.log(event);
+    const inputElement = event.target as HTMLInputElement;
+    this.file1 = inputElement?.files?.[0] || null;
+    if (this.file1) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.file1);
+      reader.onload = () => {
+        this.primeraImagen = reader.result as string;
+        //limpiar img antigua
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'GR');
+        const imgAux:Image = {
+          url:this.primeraImagen ,
+          tipo_guia: 'GR',
+        }
+
+        if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {
+          this.imagenes[imgIndex] = imgAux;
+        } else {
+          this.imagenes?.push(imgAux);
+        }
+        console.log(this.imagenes);
+      };
+    }
+  }
+
+  segundaImagenSeleccionada(event: Event) {
+    console.log(event);
+    const inputElement = event.target as HTMLInputElement;
+    this.file2 = inputElement?.files?.[0] || null;
+
+    if (this.file2) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.file2);
+      reader.onload = () => {
+        this.segundaImagen = reader.result as string;
+        //limpiar img antigua
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'GT');
+        const imgAux:Image = {
+          url:this.segundaImagen,
+          tipo_guia: 'GT',
+        }
+
+        if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {
+          this.imagenes[imgIndex] = imgAux;
+        } else {
+          this.imagenes?.push(imgAux);
+        }
+        console.log(this.imagenes);
+      };
+    }
+  }
+
+  terceraImagenSeleccionada(event: Event) {
+    console.log(event);
+    const inputElement = event.target as HTMLInputElement;
+    this.file3 = inputElement?.files?.[0] || null;
+
+    if (this.file3) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.file3);
+      reader.onload = () => {
+        this.terceraImagen = reader.result as string;
+        //limpiar img antigua
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'GE');
+        const imgAux:Image = {
+          url:this.terceraImagen,
+          tipo_guia: 'GE',
+        }
+
+        if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {
+          this.imagenes[imgIndex] = imgAux;
+        } else {
+          this.imagenes?.push(imgAux);
+        }
+        console.log(this.imagenes);
+      };
+    }
+  }
+
+
+
+
+  //Funciones del form
+
   resetForm (){
     this.addForm.reset();
+  }
+  failedMessage1(text: string) {
+    this._snackBar.open(`Llene los campos faltantes`,'', {
+      duration: 4000,
+      horizontalPosition: 'right',
+    });
   }
   successfulMessage(text: string) {
     this._snackBar.open(`Viaje agregado exitosamente`,'', {
@@ -98,77 +216,11 @@ export class AgregarViajeFormComponent{
   }
 
   failedMessage(text: string) {
-    this._snackBar.open(`${this.errorMessage}`,'', {
+    this._snackBar.open(`A ocurrido un error en servidor, intente de nuevo`,'', {
       duration: 2000,
-      verticalPosition: 'top',
-      politeness:'polite'
+      horizontalPosition: 'right',
     });
   }
-
-  tiles: Tile[] = [
-    {text: 'agregar-img-1', cols: 2, rows: 1, color: 'lightgray'},
-    {text: 'agregar-img-2', cols: 1, rows: 1, color: 'lightgray'},
-    {text: 'agregar-img-3', cols: 1, rows: 1, color: 'lightgray'},
-  ];
-
-
-  //Sección imagenes
-
-  primeraImagenSeleccionada(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    const file: File | null = inputElement?.files?.[0] || null;
-    if (file) {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        this.primeraImagen = reader.result as string;
-      };
-    }
-  }
-  segundaImagenSeleccionada(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    const file: File | null = inputElement?.files?.[0] || null;
-    if (file) {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        this.segundaImagen = reader.result as string;
-      };
-    }
-  }
-  terceraImagenSeleccionada(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    const file: File | null = inputElement?.files?.[0] || null;
-    if (file) {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        this.terceraImagen = reader.result as string;
-      };
-    }
-  }
-
-
-
-  /**
-   * Limpiar imagen
-   */
-
-  clearImage(): any {
-    this.previsualizacion = '';
-    this.archivos = [];
-  }
-
-
-
-  /**
-   * Subir archivo
-   */
-
-
-
-
-
 
 
 }

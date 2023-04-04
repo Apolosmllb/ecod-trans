@@ -28,6 +28,17 @@
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
-    "strictTemplates": true
-  }
+    "strictTemplates": true,
+    "types": [
+      "node",
+      "pdfmake",
+      "jspdf"
+    ]
+  },
+  "types": [
+    "node",
+    "pdfmake",
+    "jspdf"
+  ]
+
 }

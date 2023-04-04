@@ -89,8 +89,8 @@
 
         <!----Buttons----->
         <mat-grid-tile [colspan]="2">
-          <button [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
-          <button  routerLink="/viajes">Cancel</button>
+          <button class="btn-form"       [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
+          <button class="btn-form"  routerLink="/viajes">Cancel</button>
         </mat-grid-tile>
       </mat-grid-list>
     </form>
@@ -103,7 +103,7 @@
             style="background-color: lightgray;"
            >
             <div>
-              <input class="inp-img"
+              <input class="inp-img-1"
                 type="file" accept="image/png, image/jpeg"
                      (change)="primeraImagenSeleccionada($event)
                      ">
@@ -117,7 +117,7 @@
             style="background-color: lightgray;"
           >
             <div>
-              <input class="inp-img"
+              <input class="inp-img-2"
                 type="file" accept="image/png, image/jpeg"
                      (change)="segundaImagenSeleccionada($event)">
               <img *ngIf="segundaImagen" [src]="segundaImagen" alt="Preview image">
@@ -129,7 +129,7 @@
             style="background-color: lightgray;"
           >
             <div>
-              <input class="inp-img"
+              <input class="inp-img-3"
                 type="file" accept="image/png, image/jpeg"
                      (change)="terceraImagenSeleccionada($event)">
               <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">

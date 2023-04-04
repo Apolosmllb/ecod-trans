@@ -105,13 +105,47 @@
       </div>
       <div class="grid-container">
         <mat-grid-list cols="2" rowHeight="382px">
-      <mat-grid-tile
-        *ngFor="let tile of tiles"
-        [colspan]="tile.cols"
-        [rowspan]="tile.rows"
-        [style.background]="tile.color">
-        {{tile.text}}
-      </mat-grid-tile>
+          <mat-grid-tile
+            [colspan]="2"
+            [rowspan]="1"
+            style="background-color: lightgray;"
+          >
+            <img   [src]="primeraImagen || getImageUrl('GR')" alt="img-gia">
+            <div>
+              <input class="inp-img-1"
+                     type="file" accept="image/png, image/jpeg"
+                     (change)="primeraImagenSeleccionada($event)
+                     ">
+
+            </div>
+          </mat-grid-tile>
+
+          <mat-grid-tile [colspan]="1" [rowspan]="1"
+            style="background-color: lightgray;"
+          >
+            <img [src]="segundaImagen || getImageUrl('GT')" alt="img-gia">
+            <div>
+              <input class="inp-img-2"
+                     type="file" accept="image/png, image/jpeg"
+                     (change)="segundaImagenSeleccionada($event)
+
+                    ">
+            </div>
+          </mat-grid-tile>
+
+          <mat-grid-tile
+            [colspan]="1"
+            [rowspan]="1"
+            style="background-color: lightgray;"
+            >
+            <img [src]="terceraImagen ||  getImageUrl('GE')" alt="img-gia">
+            <div>
+              <input class="inp-img-3"
+                     type="file" accept="image/png, image/jpeg"
+                     (change)="terceraImagenSeleccionada($event)">
+
+            </div>
+          </mat-grid-tile>
     </mat-grid-list>
       </div>
   </div>

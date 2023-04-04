@@ -4,6 +4,8 @@ import {Router} from "@angular/router";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {ViajesService} from "../../../services/viajes.service";
 import {Viaje} from "../../../model/viaje";
+import {Image} from "../../../model/image";
+import {ViajeUpdate} from "../../../model/viajeUpdate";
 
 export interface Tile {
   color: string;
@@ -11,12 +13,27 @@ export interface Tile {
   rows: number;
   text: string;
 }
+
+
+
 @Component({
   selector: 'app-editar-viaje-form',
   templateUrl: './editar-viaje-form.component.html',
   styleUrls: ['./editar-viaje-form.component.css']
 })
 export class EditarViajeFormComponent {
+
+  imagenes: Image[] = [];
+
+  file1!:File | null;
+  file2!:File | null;
+  file3!:File | null;
+
+  primeraImagen: string = '';
+  segundaImagen: string = '';
+  terceraImagen: string = '';
+
+  viaje!:Viaje | undefined;
   loading:boolean = false;
   updateForm!:FormGroup;
   errorMessage: string = '';
@@ -53,7 +70,9 @@ export class EditarViajeFormComponent {
   updateArticle () {
     this.loading = true;
     const id = 0;
-    const viajeUpdate: Viaje = {
+
+
+    const viajeUpdate: ViajeUpdate = {
       id: this.updateForm.value.id,
       fecha: this.updateForm.value.fecha,
       noGuiaRemision: this.updateForm.value.noGuiaRemision,
@@ -68,9 +87,12 @@ export class EditarViajeFormComponent {
       pesoNeto: this.updateForm.value.pesoNeto,
       balCliente: this.updateForm.value.pesoNeto,
       observacion: this.updateForm.value.observacion,
+      images: this.imagenes,
     }
+    console.log(viajeUpdate)
+
     if (this.idViaje != null) {
-      this.viajesService.update(this.idViaje, viajeUpdate).subscribe(data => {
+      this.viajesService.create(viajeUpdate).subscribe(data => {
           this.successfulMessage('updated');
           this.router.navigate(['/viajes']);
         },
@@ -88,6 +110,12 @@ export class EditarViajeFormComponent {
 
       this.viajesService.getById(Number(id)).subscribe(
         viaje => {
+          this.viaje = viaje;
+          console.log(viaje);
+          if (viaje.guiaImages !== undefined) {
+            this.imagenes = viaje.guiaImages;
+          }
+
           this.idViaje = viaje.id,
             this.updateForm.setValue({
               id: viaje.id,
@@ -106,6 +134,8 @@ export class EditarViajeFormComponent {
               balCliente: viaje.balCliente,
               observacion: viaje.observacion,
             },)
+
+
           this.loading = false;
         },
         (error) => {
@@ -115,7 +145,101 @@ export class EditarViajeFormComponent {
           this.inputValue = '';
         },
       )
+
+
+
+
+
   }
+
+//imagenes logica
+
+  //Selección imagenes
+    primeraImagenSeleccionada(event: Event) {
+      console.log(event);
+      const inputElement = event.target as HTMLInputElement;
+      this.file1 = inputElement?.files?.[0] || null;
+      if (this.file1 ) {
+        const reader = new FileReader();
+        reader.readAsDataURL(this.file1);
+        reader.onload = () => {
+          const imagen = {
+            tipo_guia:'GR',
+            url: reader.result as string
+          };
+          let index = this.imagenes?.findIndex(img => img.tipo_guia === 'GR');
+          if (typeof index !== 'undefined' && index !== -1) {
+            this.imagenes[index] = imagen;
+          } else {
+            this.imagenes?.push(imagen);
+          }
+          console.log(this.imagenes)
+        };
+      }
+
+    }
+    segundaImagenSeleccionada(event: Event) {
+      console.log(event);
+      const inputElement = event.target as HTMLInputElement;
+      this.file2 = inputElement?.files?.[0] || null;
+
+      if (this.file2 ) {
+        const reader = new FileReader();
+        reader.readAsDataURL(this.file2);
+        reader.onload = () => {
+          const imagen = {
+            tipo_guia:'GT',
+            url:  reader.result as string
+          };
+          let index = this.imagenes?.findIndex(img => img.tipo_guia === 'GT');
+          if (typeof index !== 'undefined' && index !== -1) {
+            this.imagenes[index] = imagen;
+          } else {
+            this.imagenes?.push(imagen);
+          }
+          console.log(this.imagenes)
+
+        };
+      }
+    }
+    terceraImagenSeleccionada(event: Event) {
+      console.log(event);
+      const inputElement = event.target as HTMLInputElement;
+      this.file3 = inputElement?.files?.[0] || null;
+
+      if (this.file3 ) {
+        const reader = new FileReader();
+        reader.readAsDataURL(this.file3);
+        reader.onload = () => {
+          const imagen = {
+            tipo_guia:'GE',
+            url:  reader.result as string
+          };
+          let index = this.imagenes?.findIndex(img => img.tipo_guia === 'GE');
+          if (typeof index !== 'undefined' && index !== -1) {
+            this.imagenes[index] = imagen;
+          } else {
+            this.imagenes?.push(imagen);
+          }
+          console.log(this.imagenes)
+        };
+      }
+    }
+
+  getImageUrl(tipo_guia: string): string | undefined {
+    const img = this.imagenes.find(img => img.tipo_guia === tipo_guia);
+    if (img) {
+      return img.url;
+    } else if (this.viaje && this.viaje.guiaImages) {
+      const viajeImg = this.viaje.guiaImages.find(img => img.tipo_guia === tipo_guia);
+      return viajeImg ? viajeImg.url : undefined;
+    }
+    return undefined;
+  }
+
+
+
+//funciones del form
   successfulMessage(text: string) {
     this._snackBar.open(`Viaje Actualizado Correctamente`,'', {
       duration: 4000,
@@ -134,4 +258,5 @@ export class EditarViajeFormComponent {
     {text: 'img-2', cols: 1, rows: 1, color: 'lightgray'},
     {text: 'img-3', cols: 1, rows: 1, color: 'lightgray'},
   ];
+
 }

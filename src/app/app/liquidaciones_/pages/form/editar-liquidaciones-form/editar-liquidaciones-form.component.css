@@ -75,15 +75,36 @@
   border-radius:2px;
   box-shadow: 1px 1px 8px rgba(46, 46, 56, 0.5);
 }
+.mat-form-field-appearance-outline {
+  /* Cambia el color de fondo a gris claro */
+  width: 87%;
+
+  background-color: rgb(245, 245, 245);
+
+}
 
 
 input{
   width: 80%;
-  border:none;
+  border: 1px solid rgb(175 175 175);
   padding: 10px  15px;
   background-color: rgb(245, 245, 245);
   font-size:15px;
   border-radius: 2px;
+}
+
+.readonly-inp{
+  border: none;
+
+}
+
+.mat-select {
+  outline: none;
+}
+.mat-select-c:active,
+.mat-select-c:focus{
+  outline: none;
+  border: none;
 }
 
 input:active,
@@ -129,6 +150,7 @@ input.ng-invalid.ng-touched {
   line-height: 24px;
   transition: all 550ms ease;
 }
+
 
 .mat-grid-tile button:hover{
   background: #ffffff;

@@ -68,7 +68,7 @@ input.ng-invalid.ng-touched {
   border:none;
   background: none;
 }
-.mat-grid-tile button{
+.mat-grid-tile .btn-form{
   margin:30px;
   display: inline-block;
   padding: 5px 22px;
@@ -88,6 +88,7 @@ input.ng-invalid.ng-touched {
   box-shadow: 4px 5px 8px rgba(46, 46, 56, 0.5);
 }
 
+/*
 .grid-img-container button{
   margin:30px;
   display: inline-block;
@@ -100,7 +101,7 @@ input.ng-invalid.ng-touched {
   line-height: 24px;
   transition: all 350ms ease;
 }
-
+*/
 .grid-img-container button:hover{
   background-color: #ffc26d;
   color: #ffffff;
@@ -158,26 +159,27 @@ h4{
 img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
-.inp-img{
-  background-color: white;
+.inp-img-1, .inp-img-2, .inp-img-3{
+  background-color: transparent;
   border-radius: 10px;
-  padding: 10px;
-  width: 132px;
+  padding: 40px 40px 40px 10px;
+  width: 135px;
   color: transparent;
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
 }
 
-.inp-img::-webkit-file-upload-button {
+.inp-img-1::-webkit-file-upload-button, .inp-img-2::-webkit-file-upload-button,
+.inp-img-3::-webkit-file-upload-button{
   visibility: hidden;
 }
 
-.inp-img::before {
-  content: "Subir Imagen";
+.inp-img-1::before{
+  content: "Guia Remitente";
   color: #fff;
   display: inline-block;
-  background: #f39c12;
+  background: #00a4ff;
   padding: 10px 22px;
   outline: none;
   white-space: nowrap;
@@ -185,17 +187,59 @@ img {
   cursor: pointer;
   font-weight: 400;
   border-radius: 2px;
-  outline: none;
   box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
 }
-.inp-img:focus {
+
+.inp-img-2::before{
+  content: "Guia transportista";
+  color: #fff;
+  display: inline-block;
+  background: #00a4ff;
+  padding: 10px 22px;
+  outline: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+  font-weight: 400;
+  border-radius: 2px;
+  box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
+}
+
+.inp-img-3::before {
+  content: "Ticket Balanza";
+  color: #fff;
+  display: inline-block;
+  background: #00a4ff;
+  padding: 10px 22px;
+  outline: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+  font-weight: 400;
+  border-radius: 2px;
+  box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
+}
+
+.inp-img-1:focus, .inp-img-2:focus, .inp-img-3:focus {
   outline: none !important;
 
 }
-.inp-img:active::before {
+.inp-img-1:active::before, .inp-img-2:active::before, .inp-img-3:active::before {
   transform: scale(.9) translate(0px, 2px);
   box-shadow:  inset 4px 4px 5px 0px rgba(0, 0, 0, 0.20);
 
 }
 
+.btn-img-1{
+  background-color: #ffc26d;
+  border: none;
+  color: white;
+  width: 80px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 10px;
+  padding: 10px;
+  transition: 0.3s all ease;
+}
 

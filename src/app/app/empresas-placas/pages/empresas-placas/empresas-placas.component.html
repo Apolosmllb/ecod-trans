@@ -3,13 +3,38 @@
 
   <div class="actions">
     <button routerLink="/agregar-empresas-placas">
-      <div> agregar </div>
-      <div> <mat-icon>add_circle_outline</mat-icon> </div>
+      agregar
+     <mat-icon>add_circle_outline</mat-icon>
     </button>
-    <button routerLink="/">
-      <div> Export Excel </div>
-      <mat-icon>note_add</mat-icon>
-    </button>
+
+    <div class="section-importar">
+      <div class="input-file">
+      <input type="file" id="fileInput" name="fileInput" class="input-file__input"
+             (change)="onFileChange($event)">
+      <label for="fileInput" class="input-file__label">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <span>{{ selectedFileName || 'Seleccionar archivo' }}</span>
+      </label>
+      </div>
+      <button class="btn-importar"
+              (click)="subirDatosMasivos()">
+        Importar
+        <mat-icon>note_add</mat-icon>
+      </button>
+    </div>
+
+
+    <!--
+    <input type="file" name="file" id="file" class="inputfile"
+           (change)="onFileChange($event)">
+    <label for="file">Choose a file</label>
+
+    <button type="submit" class="btn btn-primary"
+              (click)="subirDatosMasivos()">
+        Importar datos
+        <mat-icon>note_add</mat-icon>
+        </button>
+    -->
   </div>
 
   <mat-progress-bar mode="indeterminate"  *ngIf="loading">

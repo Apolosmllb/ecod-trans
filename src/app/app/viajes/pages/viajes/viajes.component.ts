@@ -39,11 +39,13 @@ export class ViajesComponent {
   ngOnInit(): void {
     this.dataSource.paginator = this.paginator;
     this.getAllViajes();
+
   }
   getAllViajes() {
     this.loading = true;
     this.viajesService.getAll().subscribe((response: any) => {
       this.dataSource.data = response;
+      console.log(this.dataSource.data);
       this.loading = false;
     });
   }

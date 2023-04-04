@@ -1,3 +1,5 @@
+import {Image} from "./image";
+
 export interface Viaje{
   id: number,
   fecha: Date,
@@ -13,5 +15,6 @@ export interface Viaje{
   tara: number,
   pesoNeto: number,
   balCliente:number,
-  observacion?: string
+  observacion?: string,
+  guiaImages?:Image[]
 }

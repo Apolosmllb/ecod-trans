@@ -12,39 +12,39 @@
         <mat-grid-list cols="2" rowHeight="50px" >
 
           <!--------id--------->
-          <mat-grid-tile>Index</mat-grid-tile>
+          <mat-grid-tile>ID</mat-grid-tile>
           <mat-grid-tile>
-            <input formControlName="id" matInput autocomplete="off" class="input-search-icon">
+            <input formControlName="id" matInput autocomplete="off"  readonly class="readonly-inp">
           </mat-grid-tile>
 
           <!------fecha------>
           <mat-grid-tile>Fecha</mat-grid-tile>
           <mat-grid-tile>
-            <input formControlName="fecha" matInput autocomplete="off" class="input-search-icon">
+            <input formControlName="fecha" matInput autocomplete="off"  readonly class="readonly-inp">
           </mat-grid-tile>
 
           <!------Ruc------>
           <mat-grid-tile>Ruc</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="ruc"  matInput autocomplete="off">
+            <input  formControlName="ruc"  matInput autocomplete="off" readonly class="readonly-inp">
           </mat-grid-tile>
 
           <!------razon_social------>
           <mat-grid-tile>Razón Social</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="razon_social" matInput autocomplete="off">
+            <input  formControlName="razon_social" matInput autocomplete="off" readonly class="readonly-inp">
           </mat-grid-tile>
 
           <!------no_viajes------>
           <mat-grid-tile>N° Viajes</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="no_viajes" matInput autocomplete="off">
+            <input  formControlName="no_viajes" matInput autocomplete="off" readonly class="readonly-inp">
           </mat-grid-tile>
 
           <!------tm------>
           <mat-grid-tile>TM</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="tm" matInput autocomplete="off">
+            <input  formControlName="tm" matInput autocomplete="off" readonly class="readonly-inp" >
           </mat-grid-tile>
 
           <!------precio_tm------>
@@ -80,7 +80,13 @@
           <!------deposito_detraccion------>
           <mat-grid-tile>Deposito Detraccion</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="deposito_detraccion" matInput autocomplete="off">
+            <mat-form-field appearance="outline">
+
+              <mat-select formControlName="deposito_detraccion">
+                <mat-option value="No">No</mat-option>
+                <mat-option value="SI">SI</mat-option>
+              </mat-select>
+            </mat-form-field>
           </mat-grid-tile>
 
           <!------total_depositar------>
@@ -138,9 +144,15 @@
           </mat-grid-tile>
 
           <!------estado_factura------>
-          <mat-grid-tile>Estado Factura</mat-grid-tile>
+          <mat-grid-tile>Deposito Detraccion</mat-grid-tile>
           <mat-grid-tile>
-            <input  formControlName="estado_factura" matInput autocomplete="off">
+            <mat-form-field appearance="outline">
+
+              <mat-select formControlName="estado_factura" >
+                <mat-option value="PAGADO">PAGADO</mat-option>
+                <mat-option value="PENDIENTE">PENDIENTE</mat-option>
+              </mat-select>
+            </mat-form-field>
           </mat-grid-tile>
 
           <!------facturacion_cliente------>

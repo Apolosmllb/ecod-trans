@@ -15,6 +15,10 @@ import * as XLSX from 'xlsx';
   styleUrls: ['./empresas-placas.component.css']
 })
 export class EmpresasPlacasComponent {
+  selectedFileName!: string | null;
+
+
+  resul: any = {};
 
   liquidacionData: Liquidacion;
   dataSource: MatTableDataSource<any>;
@@ -83,6 +87,13 @@ export class EmpresasPlacasComponent {
     }
   }
 
+  successfulMessage1(text: string) {
+    this._snackBar.open(`Datos importados con exito`,'', {
+      duration: 4000,
+      horizontalPosition: 'right',
+    });
+  }
+
   successfulMessage(text: string) {
     this._snackBar.open(`Liquidación eliminado exitosamente`,'', {
       duration: 4000,
@@ -92,22 +103,61 @@ export class EmpresasPlacasComponent {
   failedMessage(text: string) {
     this._snackBar.open(`${this.errorMessage}`, '', {
       duration: 2000,
-      verticalPosition: 'top',
-      politeness: 'polite'
+      horizontalPosition: 'right',
     });
   }
 
-  readExcel(event: any){
-    let file = event.target.file[0];
-    let fileReader = new FileReader();
+  onFileChange(event: any): void {
+    const file: File = event.target.files[0];
+    this.selectedFileName = file ? file.name : null;
+    this.importExcel(file);
+  }
 
-    fileReader.readAsBinaryString(file);
 
-    fileReader.onload = (e) =>{
-      let workBook = XLSX.read(fileReader.result,{type:'binary'})
-      let sheetNames = workBook.SheetNames;
+  importExcel(file: File): void {
+    const reader: FileReader = new FileReader();
+    reader.onload = (e: any) => {
+      const data: Uint8Array = new Uint8Array(e.target.result);
+      const workbook: XLSX.WorkBook = XLSX.read(data, { type: 'array' });
+      const worksheetName: string = workbook.SheetNames[0];
+      const worksheet: XLSX.WorkSheet = workbook.Sheets[worksheetName];
+      const excelData: any[] = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: null, raw: false });
+      const headers: string[] = excelData[0];
+      const dataArray: any[] = [];
 
-    }
+      for (let i = 1; i < excelData.length; i++) {
+        const obj: any = {};
+        for (let j = 0; j < headers.length; j++) {
+          obj[headers[j]] = excelData[i][j];
+        }
+        dataArray.push(obj);
+      }
+
+      this.resul = {
+        "array": dataArray
+      };
+
+      console.log(this.resul);
+    };
+
+    reader.readAsArrayBuffer(file);
+  }
+
+
+  subirDatosMasivos() {
+
+      this.service.importData(this.resul).subscribe(data => {
+          console.log(this.resul)
+          this.successfulMessage1('added');
+          this.getAllLiquidaciones();
+        },
+        (error) => {
+          this.errorMessage = error.message;
+          this.failedMessage('error');
+          this.loading = false;
+        },)
+
+
 
   }
 

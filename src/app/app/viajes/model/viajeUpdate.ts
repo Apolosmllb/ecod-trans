@@ -1,4 +1,7 @@
+import {Image} from "./image";
+
 export interface ViajeUpdate{
+  id?: number;
   fecha?: Date;
   empresaRuc?: string;
   noGuiaRemision?: string;
@@ -13,4 +16,5 @@ export interface ViajeUpdate{
   pesoNeto?: number;
   balCliente?: number;
   observacion?: string;
+  images?:Image[]
 }

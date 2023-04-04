@@ -32,6 +32,9 @@ import { EditarLiquidacionesFormComponent } from './app/liquidaciones_/pages/for
 import { EmpresasPlacasComponent } from './app/empresas-placas/pages/empresas-placas/empresas-placas.component';
 import { AgregarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component';
 import { EditarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component';
+import {MatSelectModule} from "@angular/material/select";
+import {MatDatepickerModule} from "@angular/material/datepicker";
+import {MatNativeDateModule} from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -45,33 +48,36 @@ import { EditarEmpresasPlacasFormComponent } from './app/empresas-placas/pages/f
     AgregarEmpresasPlacasFormComponent,
     EditarEmpresasPlacasFormComponent,
   ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    RouterOutlet,
-    MatTableModule,
-    MatPaginatorModule,
-    MatIconModule,
-    MatProgressBarModule,
-    MatProgressSpinnerModule,
-    MatCardModule,
-    MatInputModule,
-    MatButtonModule,
-    ReactiveFormsModule,
-    CommonModule,
-    MatSliderModule,
-    MatSortModule,
-    MatFormFieldModule,
-    MatTooltipModule,
-    MatSnackBarModule,
-    MatGridListModule,
-    HttpClientModule,
-    FormsModule,
-    MatDividerModule,
-    MatToolbarModule
-  ],
-  providers: [],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        RouterOutlet,
+        MatTableModule,
+        MatPaginatorModule,
+        MatIconModule,
+        MatProgressBarModule,
+        MatProgressSpinnerModule,
+        MatCardModule,
+        MatInputModule,
+        MatButtonModule,
+        ReactiveFormsModule,
+        CommonModule,
+        MatSliderModule,
+        MatSortModule,
+        MatFormFieldModule,
+        MatTooltipModule,
+        MatSnackBarModule,
+        MatGridListModule,
+        HttpClientModule,
+        FormsModule,
+        MatDividerModule,
+        MatToolbarModule,
+        MatSelectModule,
+        MatDatepickerModule,
+       MatNativeDateModule
+    ],
+  providers: [MatDatepickerModule],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
