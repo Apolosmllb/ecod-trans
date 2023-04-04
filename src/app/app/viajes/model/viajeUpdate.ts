@@ -16,5 +16,5 @@ export interface ViajeUpdate{
   pesoNeto?: number;
   balCliente?: number;
   observacion?: string;
-  images?:Image[]
+  guiaImages?:Image[]
 }

@@ -90,7 +90,7 @@ export class AgregarViajeFormComponent{
       pesoNeto: this.addForm.value.pesoNeto,
       balCliente: this.addForm.value.balCliente,
       observacion: this.addForm.value.observacion,
-      images: this.imagenes,
+      guiaImages: this.imagenes,
     }
     if(!(Object.values(viajeToAdd).length === 0)){
       this.failedMessage('error');

@@ -87,7 +87,7 @@ export class EditarViajeFormComponent {
       pesoNeto: this.updateForm.value.pesoNeto,
       balCliente: this.updateForm.value.pesoNeto,
       observacion: this.updateForm.value.observacion,
-      images: this.imagenes,
+      guiaImages: this.imagenes,
     }
     console.log(viajeUpdate)
 
