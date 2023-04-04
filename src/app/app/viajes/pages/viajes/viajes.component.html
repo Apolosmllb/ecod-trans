@@ -13,13 +13,16 @@
 
   <mat-progress-bar mode="indeterminate"  *ngIf="loading">
   </mat-progress-bar>
+
+  <div class="table-container">
   <!-- Data Table -->
   <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
     <!--ID-->
-    <ng-container  matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Id</th>
-      <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+    <ng-container matColumnDef="index">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Index</th>
+      <td mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}</td>
     </ng-container>
+
     <!--Fecha-->
     <ng-container matColumnDef="fecha">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
@@ -27,23 +30,23 @@
     </ng-container>
     <!--EmpresaRuc-->
     <ng-container matColumnDef="empresaRuc">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header> EmpresaRuc</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Empresa Ruc</th>
       <td mat-cell *matCellDef="let element">{{ element.empresaRuc }}</td>
     </ng-container>
     <!--noGuiaRemision-->
     <ng-container matColumnDef="noGuiaRemision">
-      <th mat-header-cell *matHeaderCellDef>NoGuiaRemision</th>
+      <th mat-header-cell *matHeaderCellDef>Guia Remisión</th>
       <td mat-cell *matCellDef="let element">{{ element.noGuiaRemision }}</td>
     </ng-container>
     <!--guiaEdcotrans-->
     <ng-container matColumnDef="guiaEdcotrans">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>GuiaEdcotrans</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Guia Edcotrans</th>
       <td mat-cell *matCellDef="let element">{{ element.guiaEdcotrans }}</td>
     </ng-container>
 
     <!--guiaTerceros-->
     <ng-container matColumnDef="guiaTerceros">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>GuiaTerceros</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Guia Terceros</th>
       <td mat-cell *matCellDef="let element">{{ element.guiaTerceros}}</td>
     </ng-container>
     <!--tracto-->
@@ -68,7 +71,7 @@
     </ng-container>
     <!--pesoBruto-->
     <ng-container matColumnDef="pesoBruto">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>PesoBruto</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Peso Bruto</th>
       <td mat-cell *matCellDef="let element">{{ element.pesoBruto }}</td>
     </ng-container>
     <!--tara-->
@@ -78,12 +81,12 @@
     </ng-container>
     <!--pesoNeto-->
     <ng-container matColumnDef="pesoNeto">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>PesoNeto</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Peso Neto</th>
       <td mat-cell *matCellDef="let element">{{ element.pesoNeto }}</td>
     </ng-container>
     <!--balCliente-->
     <ng-container matColumnDef="balCliente">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>BalCliente</th>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Bal Cliente</th>
       <td mat-cell *matCellDef="let element">{{ element.balCliente }}</td>
     </ng-container>
     <!--observacion-->
@@ -106,7 +109,9 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns" [ngClass]="{'editable-row': viajeData.id === row.id}"></tr>
   </table>
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
 
+  </div>
   <ng-container *ngIf="dataSource.data.length==0">
     <div class="tabla-vacia">
 

@@ -29,7 +29,7 @@ export class EmpresasPlacasComponent {
   color_pagado: string = 'lightGreen';
 
 
-  displayedColumns: string[] = [ 'ruc', 'razon_social', 'tracto', 'tolva', 'acciones'];
+  displayedColumns: string[] = [ 'index', 'ruc', 'razon_social', 'tracto', 'tolva', 'acciones'];
 
   @ViewChild('liquidacionesForm', {static: false})
   studentForm!: NgForm;

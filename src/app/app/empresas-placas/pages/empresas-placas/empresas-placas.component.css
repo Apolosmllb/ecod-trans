@@ -87,9 +87,7 @@ table th {
     padding:0;
   }
 }
-.mdc-data-table__cell, .mdc-data-table__header-cell {
-  padding: 0 5px 0 5px ;
-}
+
 
 .input-file {
   position: relative;
@@ -140,4 +138,16 @@ button{
 
 .section-importar{
   display: flex;
+}
+
+.table-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-container {
+  max-width: 100%;
+  max-height: 400px; /* Cambia esto al valor que prefieras */
+  overflow-x: auto;
+  overflow-y: auto;
 }

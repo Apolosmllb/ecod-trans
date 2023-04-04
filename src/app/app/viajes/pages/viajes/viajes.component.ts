@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ViewChild} from '@angular/core';
 import {Viaje} from "../../model/viaje";
 import {MatTableDataSource} from "@angular/material/table";
 import {MatSort} from "@angular/material/sort";
@@ -14,24 +14,21 @@ import {Image} from "../../model/image";
   templateUrl: './viajes.component.html',
   styleUrls: ['./viajes.component.css']
 })
-export class ViajesComponent {
+export class ViajesComponent implements AfterViewInit{
   viajeData: Viaje;
   dataSource: MatTableDataSource<any>;
   data!: Viaje[];
   errorMessage:string = '';
   loading:boolean = false;
-  displayedColumns: string[] = ['id', 'fecha', 'empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
+  displayedColumns: string[] = ['index', 'fecha', 'empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
     'guiaTerceros', 'tracto', 'tolva',  'conductor', 'ticket', 'pesoBruto', 'tara', 'pesoNeto',
     'balCliente', 'observacion', 'actions'];
 
-  @ViewChild('studentForm', {static: false})
-  studentForm!: NgForm;
 
-  @ViewChild(MatPaginator, {static: true})
-  paginator!: MatPaginator;
 
-  @ViewChild(MatSort)
-  sort!: MatSort;
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
 
   constructor(private viajesService: ViajesService, private router: Router,
               private _snackBar: MatSnackBar,) {
@@ -44,6 +41,20 @@ export class ViajesComponent {
     this.getAllViajes();
 
   }
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+
+
   getAllViajes() {
     this.loading = true;
     this.viajesService.getAll().subscribe((response: any) => {
