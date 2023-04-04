@@ -7,6 +7,8 @@ import {NgForm} from "@angular/forms";
 import { ViajesService} from "../../services/viajes.service";
 import { Router } from '@angular/router';
 import {MatSnackBar} from "@angular/material/snack-bar";
+import jsPDF from 'jspdf';
+import {Image} from "../../model/image";
 @Component({
   selector: 'app-viajes',
   templateUrl: './viajes.component.html',
@@ -15,6 +17,7 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 export class ViajesComponent {
   viajeData: Viaje;
   dataSource: MatTableDataSource<any>;
+  data!: Viaje[];
   errorMessage:string = '';
   loading:boolean = false;
   displayedColumns: string[] = ['id', 'fecha', 'empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
@@ -45,7 +48,8 @@ export class ViajesComponent {
     this.loading = true;
     this.viajesService.getAll().subscribe((response: any) => {
       this.dataSource.data = response;
-      console.log(this.dataSource.data);
+      this.data = response;
+
       this.loading = false;
     });
   }
@@ -67,6 +71,33 @@ export class ViajesComponent {
       },
     )
   }
+
+  //PDF
+
+  generatePDF(data: Viaje) {
+
+    if (data.guiaImages && data.guiaImages.length > 0){
+        const pdf = new jsPDF();
+
+      data.guiaImages?.forEach((image: Image, index: number) => {
+        const imgData = image.url;
+        let imgType = 'JPEG';
+
+        // Extraer el formato de la imagen de la cadena en base64
+        const base64Header = imgData.substring(0, 30).toLowerCase();
+        if (base64Header.includes('png')) {
+          imgType = 'PNG';
+        }
+        if (index > 0) {
+          pdf.addPage();
+        }
+        pdf.addImage(imgData, imgType, 10, 10, 180, 180);
+      });
+
+      pdf.save(`Ruc_${data.empresaRuc}.pdf`);
+    }
+  }
+
 
   successfulMessage(text: string) {
     this._snackBar.open(`Viaje eliminado exitosamente`,'', {
