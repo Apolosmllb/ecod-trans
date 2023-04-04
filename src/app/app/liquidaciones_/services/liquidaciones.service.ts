@@ -26,6 +26,10 @@ export class LiquidacionesService extends ResourceService<Liquidacion>{
       .pipe(retry(2), catchError(this.handleError));
   }
 
+  getEmpresa(ruc: string): Observable<Empresa> {
+    return this.http.get<Empresa>(`${this.urlAux}/${ruc}`);
+  }
+
   getNViajes(ruc:string): Observable<Empresa> {
     return this.http.get<Empresa>(`${this.urlAux}/${ruc}`, this.httpOptions)
       .pipe(retry(2), catchError(this.handleError));

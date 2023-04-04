@@ -53,6 +53,7 @@
       <td mat-cell *matCellDef="let element" class="acciones">
         <a  (click)="Editar(element)"><mat-icon>edit</mat-icon></a>
         <a  (click)="Eliminar(element.ruc)"><mat-icon>delete_forever</mat-icon></a>
+        <a (click)="generatePDF(element.ruc)"><mat-icon>picture_as_pdf</mat-icon></a>
       </td>
     </ng-container>
 
