@@ -11,7 +11,7 @@ export class AppComponent {
   options = [
     { path: '/viajes', title: 'Viajes'},
     { path: '/liquidaciones', title: 'Liquidaciones'},
-    { path: '/empresas-placas', title: 'empresas-placas'},
+    { path: '/empresas-placas', title: 'rel-uni-tolva'},
   ];
   constructor(private router: Router) {
   }
