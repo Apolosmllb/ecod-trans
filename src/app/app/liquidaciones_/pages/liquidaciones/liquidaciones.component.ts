@@ -28,7 +28,7 @@ export class LiquidacionesComponent {
   color_pagado: string = 'lightGreen';
 
 
-  displayedColumns: string[] = ['id', 'fecha', 'ruc', 'razon_social', 'no_viajes', 'total', 'estado_factura', 'acciones'];
+  displayedColumns: string[] = ['index', 'fecha', 'ruc', 'razon_social', 'no_viajes', 'total', 'estado_factura', 'acciones'];
 
   @ViewChild('liquidacionesForm', {static: false})
   studentForm!: NgForm;
