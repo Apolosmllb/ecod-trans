@@ -41,7 +41,7 @@ export class ViajesComponent {
 
 
   Editar(viaje:Viaje):void{
-    localStorage.setItem("id",viaje.id.toString());
+    localStorage.setItem("idViaje",viaje.id.toString());
     this.router.navigate(["editar-viaje"]);
   }
   EliminarViaje(id:number){

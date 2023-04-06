@@ -1,5 +1,5 @@
+<app-nav></app-nav>
 <div class="table-wrapper">
-
 
   <div style="margin: 0 1px; display: flex; align-items: center; justify-content: space-between">
     <h2>TABLA LIQUIDACIONES</h2>
@@ -42,23 +42,15 @@
           </td>
           <td style="width: 7%;">
             <div style="display: flex; justify-content: center; gap: 2px">
-              <p-button icon="pi pi-file-edit"
-                        styleClass="p-button-rounded
-                        p-button-info"
+              <p-button icon="pi pi-file-edit" styleClass="p-button-roundedp-button-info"
                         (click)="Editar(dataSource)">
               </p-button>
-              <p-button icon="pi pi-trash"
-                        styleClass="p-button-rounded
-                        p-button-danger"
-                        (click)="Eliminar(dataSource.ruc)"
-              ></p-button>
-              <p-button icon="pi pi-file-pdf"
-                        styleClass="p-button-rounded
-                        p-button-danger
-                        p-button-text
+              <p-button icon="pi pi-trash" styleClass="p-button-rounded p-button-danger"
+                        (click)="Eliminar(dataSource.ruc)">
+              </p-button>
+              <p-button icon="pi pi-file-pdf" styleClass="p-button-rounded p-button-danger p-button-text
                         p-button-raised"
-                        (click)="generatePDF(dataSource.ruc)"
-              >
+                        (click)="generatePDF(dataSource.ruc)">
               </p-button>
             </div>
           </td>

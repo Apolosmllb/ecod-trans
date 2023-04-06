@@ -37,7 +37,7 @@ export class LiquidacionesComponent {
     });
   }
   Editar(liquidacion:Liquidacion):void{
-    localStorage.setItem("id",liquidacion.id.toString());
+    localStorage.setItem("idLiquidacion",liquidacion.id.toString());
     this.router.navigate(["editar-liquidaciones"]);
   }
   Eliminar(ruc:string){
@@ -63,7 +63,6 @@ export class LiquidacionesComponent {
         return '';
     }
   }
-
   generatePDF(ruc:string) {
     this.service.getEmpresa(ruc).subscribe((response: any) => {
       this.dataEmpresa = response;
