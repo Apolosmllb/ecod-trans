@@ -1,0 +1,231 @@
+<div class="wrapper">
+
+
+  <form [formGroup]="updateForm" class="form-add">
+    <div class="header" style="display: flex; justify-content: space-between">
+      <div style="width: 160px;height: 100%;
+      display: flex;justify-content: center;align-items: center;">
+        <img src="assets/edcotrans.jpg" style="width: 160px; object-fit: cover " >
+      </div>
+      <div style=" width: 200px; height: 100%; font-size: 12px;
+      display: flex; flex-direction: column; align-items: start;
+      justify-content: center;
+">
+        <div style="font-size: 10px">RUC: 20606445785</div>
+        <div style="font-size: 10px">RPM: 983749385 - 987927764</div>
+        <div style="font-size: 10px">CORREO: info.edcotrans@gmail.com</div>
+      </div>
+    </div>
+    <div class="parent">
+      <!---fecha--->
+      <div class="div1" style="font-weight: bold">
+        <input type="text" pInputText formControlName="fecha" class="w-full" readonly/>
+      </div>
+
+      <!---N° de Liquidación--->
+      <div class="div2" style="font-weight: bold; color:red;">N° de Liquidación</div>
+      <div class="div3">
+        <input pInputText class="w-full">
+      </div>
+
+      <!---Ruc--->
+      <div class="div4" style="font-weight: bold">Ruc</div>
+      <div class="div5" style="font-weight: bold">
+        <input type="text" pInputText formControlName="ruc" class="w-full" readonly/>
+      </div>
+
+      <!--razon_social-->
+      <div class="div6" style="font-weight: bold; color:red;">
+        <input type="text" pInputText formControlName="razon_social" class="w-full"
+               style="color: red; font-weight: bold" readonly/>
+      </div>
+
+      <!---fecha--->
+      <div class="div7" style="font-weight: bold;">FECHA</div>
+      <div class="div11"><input type="text" pInputText formControlName="fecha" class="w-full"/></div>
+      <div class="div15"><input type="text" pInputText class="w-full"/></div>
+      <div class="div19"><input type="text" pInputText class="w-full"/></div>
+      <div class="div23"><input type="text" pInputText class="w-full"/></div>
+
+
+      <!--N° FACT-->
+      <div class="div8" style="font-weight: bold;">N° FACT</div>
+      <div class="div12"><input type="text" pInputText class="w-full"/></div>
+      <div class="div16"><input type="text" pInputText class="w-full"/></div>
+      <div class="div20"><input type="text" pInputText class="w-full"/></div>
+      <div class="div24"><input type="text" pInputText class="w-full"/></div>
+
+      <!--Detraccion-->
+      <div class="div9" style="font-weight: bold;">DESCRIPCION</div>
+      <div class="div13">
+        <input type="text" pInputText formControlName="detraccion" class="w-full"/>
+      </div>
+      <div class="div17"><input type="text" pInputText class="w-full"/></div>
+      <div class="div21"><input type="text" pInputText class="w-full"/></div>
+      <div class="div25"><input type="text" pInputText class="w-full"/></div>
+
+      <!--IMPORTE-->
+      <div class="div10" style="font-weight: bold;">IMPORTE</div>
+      <div class="div14">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       formControlName="total" [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div18">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div22">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div26">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div27">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       formControlName="total"
+                       [inputStyle]="{'text-align': 'end', 'padding-right':'55px'}"
+                       class="w-full">
+        </p-inputNumber>
+      </div>
+    </div>
+    <div class="parent1">
+      <!--Fecha-->
+      <div class="div_1"  style="font-weight: bold">FECHA</div>
+      <div class="div_5">
+        <input type="text" pInputText formControlName="fecha" class="w-full" readonly/>
+      </div>
+      <!--Fac-->
+      <div class="div_2"  style="font-weight: bold">N° FACT</div>
+      <div class="div_6"><input pInputText class="w-full"></div>
+      <!--Descripcion-->
+      <div class="div_3"  style="font-weight: bold">DESCRIPCION</div>
+      <div class="div_7">
+        <input [value]="detraccion" pInputText class="w-full" readonly>
+      </div>
+      <!--Debe-->
+      <div class="div_4"  style="font-weight: bold">DEBE</div>
+      <div class="div_8">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       formControlName="detraccion"
+                       [inputStyle]="{'text-align': 'center'}"
+                       class="w-full">
+        </p-inputNumber>
+      </div>
+
+      <!--vacio--->
+      <div class="div_9"></div>
+
+      <!--Total--->
+      <div class="div_10"  style="font-weight: bold">Total</div>
+      <div class="div_11">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       formControlName="detraccion"
+                       [inputStyle]="{'text-align': 'center'}"
+                       class="w-full">
+        </p-inputNumber>
+      </div>
+    </div>
+    <div class="parent2">
+      <!--Fecha--->
+      <div class="div1_" style="font-weight: bold">FECHA</div>
+      <div class="div5_">
+        <input type="text" pInputText formControlName="fecha" class="w-full" readonly/>
+      </div>
+      <div class="div9_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div13_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div17_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div21_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div25_"><input type="text" pInputText class="w-full" /></div>
+      <!--N° FACT--->
+      <div class="div2_" style="font-weight: bold">N° FACT</div>
+      <div class="div6_">
+        <input type="text" pInputText  class="w-full" />
+      </div>
+      <div class="div10_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div14_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div18_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div22_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div26_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div30_"><input type="text" pInputText class="w-full" /></div>
+
+      <!--DESCRIPCION--->
+      <div class="div3_" style="font-weight: bold">DESCRIPCION</div>
+      <div class="div7_">
+        Combustible
+      </div>
+      <div class="div11_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div15_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div23_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div27_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div31_"><input type="text" pInputText class="w-full" /></div>
+      <div class="div19_"><input type="text" pInputText class="w-full" /></div>
+
+      <!--DEBE--->
+      <div class="div4_" style="font-weight: bold">DEBE</div>
+      <div class="div8_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       formControlName="detraccion"
+                       [inputStyle]="{'text-align': 'center'}"
+                       class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div12_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div16_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div20_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div24_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div28_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+      <div class="div32_">
+        <p-inputNumber inputId="currency-pen" mode="currency" currency="PEN" locale="es-PE"
+                       [inputStyle]="{'text-align': 'center'}" class="w-full">
+        </p-inputNumber>
+      </div>
+
+
+      <!--Cuenta Bancaria-->
+      <div class="div29_" style="font-weight: bold">BCP</div>
+      <div class="div33_">
+        <input type="text" pInputText formControlName="cuenta_bancaria" class="w-full" readonly/>
+      </div>
+
+      <!--Total-->
+      <div class="div34_" style="font-weight: bold">Total</div>
+      <div class="div35_">
+        <input type="text" pInputText formControlName="total_liquidacion" class="w-full" readonly/>
+      </div>
+
+
+
+
+
+
+
+
+    </div>
+  </form>
+</div>

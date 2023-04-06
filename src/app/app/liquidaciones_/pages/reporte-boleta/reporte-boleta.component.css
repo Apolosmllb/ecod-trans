@@ -1,0 +1,155 @@
+*{
+  font-size:14px;
+}
+
+.wrapper{
+  padding:20px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.header{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height:50px;
+  width:680px;
+}
+
+.parent {
+  background: #dffbdd;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 2px;
+  height:335px;
+  width:680px;
+}
+
+.parent div, .parent1 div, .parent2 div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.div1 { grid-area: 1 / 1 / 2 / 2; }
+.div2 { grid-area: 1 / 2 / 2 / 4; }
+.div3 { grid-area: 1 / 4 / 2 / 5; }
+.div4 { grid-area: 2 / 1 / 3 / 2; }
+.div5 { grid-area: 2 / 2 / 3 / 5; }
+.div6 { grid-area: 3 / 1 / 4 / 5; }
+.div7 { grid-area: 4 / 1 / 5 / 2; }
+.div8 { grid-area: 4 / 2 / 5 / 3; }
+.div9 { grid-area: 4 / 3 / 5 / 4; }
+.div10 { grid-area: 4 / 4 / 5 / 5; }
+.div11 { grid-area: 5 / 1 / 6 / 2; }
+.div12 { grid-area: 5 / 2 / 6 / 3; }
+.div13 { grid-area: 5 / 3 / 6 / 4; }
+.div14 { grid-area: 5 / 4 / 6 / 5; }
+.div15 { grid-area: 6 / 1 / 7 / 2; }
+.div16 { grid-area: 6 / 2 / 7 / 3; }
+.div17 { grid-area: 6 / 3 / 7 / 4; }
+.div18 { grid-area: 6 / 4 / 7 / 5; }
+.div19 { grid-area: 7 / 1 / 8 / 2; }
+.div20 { grid-area: 7 / 2 / 8 / 3; }
+.div21 { grid-area: 7 / 3 / 8 / 4; }
+.div22 { grid-area: 7 / 4 / 8 / 5; }
+.div23 { grid-area: 8 / 1 / 9 / 2; }
+.div24 { grid-area: 8 / 2 / 9 / 3; }
+.div25 { grid-area: 8 / 3 / 9 / 4; }
+.div26 { grid-area: 8 / 4 / 9 / 5; }
+.div27 { grid-area: 9 / 1 / 10 / 5; }
+
+input{
+  text-align: center;
+}
+
+:host ::ng-deep .p-inputnumber {
+  width: 100%;
+  margin: 0 auto;
+}
+ .p-inputtext:enabled:focus{
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+
+.p-inputtext:hover{
+  box-shadow: none !important;
+}
+
+.parent1 {
+  background: #dffbdd;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-column-gap: 0;
+  grid-row-gap: 0;
+  padding: 2px;
+  height:108px;
+  width:680px;
+}
+
+.div_1 { grid-area: 1 / 1 / 2 / 2; }
+.div_2 { grid-area: 1 / 2 / 2 / 3; }
+.div_3 { grid-area: 1 / 3 / 2 / 4; }
+.div_4 { grid-area: 1 / 4 / 2 / 5; }
+.div_5 { grid-area: 2 / 1 / 3 / 2; }
+.div_6 { grid-area: 2 / 2 / 3 / 3; }
+.div_7 { grid-area: 2 / 3 / 3 / 4; }
+.div_8 { grid-area: 2 / 4 / 3 / 5; }
+.div_9 { grid-area: 3 / 1 / 4 / 3; }
+.div_10 { grid-area: 3 / 3 / 4 / 4; }
+.div_11 { grid-area: 3 / 4 / 4 / 5; }
+
+.parent2 {
+  background: #dffbdd;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 2px;
+  height:335px;
+  width:680px;
+}
+
+.div1_ { grid-area: 1 / 1 / 2 / 2; }
+.div2_ { grid-area: 1 / 2 / 2 / 3; }
+.div3_ { grid-area: 1 / 3 / 2 / 4; }
+.div4_ { grid-area: 1 / 4 / 2 / 5; }
+.div5_ { grid-area: 2 / 1 / 3 / 2; }
+.div6_ { grid-area: 2 / 2 / 3 / 3; }
+.div7_ { grid-area: 2 / 3 / 3 / 4; }
+.div8_ { grid-area: 2 / 4 / 3 / 5; }
+.div9_ { grid-area: 3 / 1 / 4 / 2; }
+.div10_ { grid-area: 3 / 2 / 4 / 3; }
+.div11_ { grid-area: 3 / 3 / 4 / 4; }
+.div12_ { grid-area: 3 / 4 / 4 / 5; }
+.div13_ { grid-area: 4 / 1 / 5 / 2; }
+.div14_ { grid-area: 4 / 2 / 5 / 3; }
+.div15_ { grid-area: 4 / 3 / 5 / 4; }
+.div16_ { grid-area: 4 / 4 / 5 / 5; }
+.div17_ { grid-area: 5 / 1 / 6 / 2; }
+.div18_ { grid-area: 5 / 2 / 6 / 3; }
+.div19_ { grid-area: 5 / 3 / 6 / 4; }
+.div20_ { grid-area: 5 / 4 / 6 / 5; }
+.div21_ { grid-area: 6 / 1 / 7 / 2; }
+.div22_ { grid-area: 6 / 2 / 7 / 3; }
+.div23_ { grid-area: 6 / 3 / 7 / 4; }
+.div24_ { grid-area: 6 / 4 / 7 / 5; }
+.div25_ { grid-area: 7 / 1 / 8 / 2; }
+.div26_ { grid-area: 7 / 2 / 8 / 3; }
+.div27_ { grid-area: 7 / 3 / 8 / 4; }
+.div28_ { grid-area: 7 / 4 / 8 / 5; }
+.div29_ { grid-area: 8 / 1 / 9 / 2; }
+.div30_ { grid-area: 8 / 2 / 9 / 3; }
+.div31_ { grid-area: 8 / 3 / 9 / 4; }
+.div32_ { grid-area: 8 / 4 / 9 / 5; }
+.div33_ { grid-area: 9 / 1 / 10 / 3; }
+.div34_ { grid-area: 9 / 3 / 10 / 4; }
+.div35_ { grid-area: 9 / 4 / 10 / 5; }
