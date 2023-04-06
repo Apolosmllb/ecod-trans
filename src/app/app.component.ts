@@ -6,17 +6,6 @@ import {Router} from "@angular/router";
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  isNavbarOpen = false;
   title = 'edco-trans';
-  options = [
-    { path: '/viajes', title: 'Viajes'},
-    { path: '/liquidaciones', title: 'Liquidaciones'},
-    { path: '/empresas-placas', title: 'rel-uni-tolva'},
-  ];
-  constructor(private router: Router) {
-  }
 
-  toggleNavbar() {
-    this.isNavbarOpen = !this.isNavbarOpen;
-  }
 }

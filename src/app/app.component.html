@@ -1,21 +1,2 @@
-<!--<nav>
 
-  <ul>
-    <a href="#" class="logo nav-link">Logo</a>
-    <a mat-button *ngFor="let option of options"
-     [routerLink]="option.path">{{ option.title }}</a>
-  </ul>
-</nav>
--->
-<nav>
-  <div class="navbar-container">
-    <div class="logo">
-      <a routerLink="/"><img src="assets/logo1.jpg" class="logo"></a>
-    </div>
-    <div class="navbar-links" >
-      <a *ngFor="let option of options"
-         [routerLink]="option.path">{{ option.title }}</a>
-    </div>
-  </div>
-</nav>
 <router-outlet></router-outlet>

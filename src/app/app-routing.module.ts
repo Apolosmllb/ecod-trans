@@ -9,6 +9,7 @@ import {EditarViajeFormComponent} from "./app/viajes/pages/form/editar-viaje-for
 import {EditarLiquidacionesFormComponent} from "./app/liquidaciones_/pages/form/editar-liquidaciones-form/editar-liquidaciones-form.component";
 import {AgregarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
 import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
+import {ReporteBoletaComponent} from "./app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component";
 
 const routes: Routes = [
   //viajes
@@ -19,12 +20,14 @@ const routes: Routes = [
   //liquidaciones
   { path: 'liquidaciones', component: LiquidacionesComponent },
   { path: 'editar-liquidaciones', component: EditarLiquidacionesFormComponent },
-  { path: '', redirectTo: 'viajes', pathMatch: "full"},
+  { path: 'reporte-boleta', component:ReporteBoletaComponent},
 
   //empresa-placas
   { path: 'empresas-placas', component: EmpresasPlacasComponent },
   { path: 'agregar-empresas-placas', component: AgregarEmpresasPlacasFormComponent },
   { path: 'editar-empresas-placas', component: EditarEmpresasPlacasFormComponent },
+
+  { path: '', redirectTo: 'viajes', pathMatch: "full"},
 
 
 ];

@@ -28,6 +28,9 @@ import {DropdownModule} from "primeng/dropdown";
 import {TreeSelectModule} from "primeng/treeselect";
 import {AgregarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
 import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
+import { ReporteBoletaComponent } from './app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component';
+import { NavComponent } from './app/utils/nav/nav.component';
+import {InputNumberModule} from "primeng/inputnumber";
 
 
 
@@ -42,29 +45,32 @@ import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/for
     AgregarViajeFormComponent,
     EditarViajeFormComponent,
     AgregarEmpresasPlacasFormComponent,
-    EditarEmpresasPlacasFormComponent
+    EditarEmpresasPlacasFormComponent,
+    ReporteBoletaComponent,
+    NavComponent
 
   ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    RouterOutlet,
-    ReactiveFormsModule,
-    CommonModule,
-    HttpClientModule,
-    FormsModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    ToastModule,
-    FileUploadModule,
-    CalendarModule,
-    ProgressSpinnerModule,
-    InputTextModule,
-    DropdownModule,
-    TreeSelectModule
-  ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        RouterOutlet,
+        ReactiveFormsModule,
+        CommonModule,
+        HttpClientModule,
+        FormsModule,
+        TableModule,
+        ButtonModule,
+        TagModule,
+        ToastModule,
+        FileUploadModule,
+        CalendarModule,
+        ProgressSpinnerModule,
+        InputTextModule,
+        DropdownModule,
+        TreeSelectModule,
+        InputNumberModule
+    ],
   providers: [],
   bootstrap: [AppComponent]
 })
