@@ -20,22 +20,17 @@ export class AgregarViajeFormComponent{
   file1!:File | null;
   file2!:File | null;
   file3!:File | null;
-  viajeID!: number;
+  file4!: File | null;
   primeraImagen: string = '';
   segundaImagen: string = '';
   terceraImagen: string = '';
-  public previsualizacion!: string;
-  public archivos: any = []
-  public loadingImg!: boolean;
+  cuartaImagen: string = '';
   loading:boolean = false;
   addForm!:FormGroup;
-  errorMessage: string = '';
 
-  constructor(private formBuilder: FormBuilder,
-              private viajesService:ViajesService,
 
-              private router: Router,
-              private sanitizer: DomSanitizer)
+  constructor(private formBuilder: FormBuilder, private viajesService:ViajesService,
+              private router: Router, private sanitizer: DomSanitizer)
   {
     this.addForm = this.formBuilder.group({
       fecha: ['', Validators.required],
@@ -58,12 +53,15 @@ export class AgregarViajeFormComponent{
     if(this.imagenes.length === 0) {
       const imagen1: Image = {url: this.primeraImagen, tipo_guia: 'GR'};
       const imagen2: Image = {url: this.segundaImagen, tipo_guia: 'GT'};
-      const imagen3: Image = {url: this.terceraImagen, tipo_guia: 'TB'};
+      const imagen3: Image = {url: this.terceraImagen, tipo_guia: 'TC'};
+      const imagen4: Image = {url: this.terceraImagen, tipo_guia: 'TP'};
       this.imagenes.push(imagen1);
       this.imagenes.push(imagen2);
       this.imagenes.push(imagen3);
+      this.imagenes.push(imagen4);
     }
     console.log(this.imagenes);
+
     const isoString = this.addForm.value.fecha.toISOString();
     const formattedDate = isoString.slice(0, 10);
     this.loading = true;
@@ -88,13 +86,10 @@ export class AgregarViajeFormComponent{
     } // true)
     console.log(viajeToAdd);
     this.viajesService.create(viajeToAdd).subscribe(data => {
-
         localStorage.setItem("idViaje",String(data.id));
         this.router.navigate(['/viajes']);
       },
       (error) => {
-        this.errorMessage = error.message;
-
         this.resetForm();
         this.loading = false;
       },)
@@ -169,10 +164,10 @@ export class AgregarViajeFormComponent{
       reader.onload = () => {
         this.terceraImagen = reader.result as string;
         //limpiar img antigua
-        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'TB');
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'TP');
         const imgAux:Image = {
           url:this.terceraImagen,
-          tipo_guia: 'TB',
+          tipo_guia: 'TP',
         }
 
         if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {
@@ -184,6 +179,38 @@ export class AgregarViajeFormComponent{
       };
     }
   }
+
+  cuartaImagenSeleccionada(event: Event) {
+    console.log(event);
+    const inputElement = event.target as HTMLInputElement;
+    this.file4 = inputElement?.files?.[0] || null;
+
+    if (this.file4) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.file4);
+      reader.onload = () => {
+        this.cuartaImagen = reader.result as string;
+
+        //limpiar img antigua
+        const imgIndex = this.imagenes.findIndex(img => img.tipo_guia === 'TC');
+        const imgAux:Image = {
+          url:this.cuartaImagen,
+          tipo_guia: 'TC',
+        }
+
+        if (typeof imgIndex !== 'undefined' && imgIndex !== -1) {
+          this.imagenes[imgIndex] = imgAux;
+        } else {
+          this.imagenes?.push(imgAux);
+        }
+        console.log(this.imagenes);
+      };
+    }
+  }
+
+
+
+
 
 
 

@@ -36,24 +36,6 @@
   box-shadow: 1px 1px 8px rgba(46, 46, 56, 0.5);
 }
 
-
-
-
-
-/*
-.grid-img-container button{
-  margin:30px;
-  display: inline-block;
-  padding: 5px 22px;
-  background-color: rgb(255, 255, 255);
-  color: #000000;
-  border: none;
-  border-radius: 10%;
-  font-weight: 700;
-  line-height: 24px;
-  transition: all 350ms ease;
-}
-*/
 .grid-img-container button:hover{
   background-color: #ffc26d;
   color: #ffffff;
@@ -102,15 +84,14 @@
   content: '';
 }
 
-
-.inp-img-1, .inp-img-2, .inp-img-3, .inp-img-4 {
+.inp-img-1, .inp-img-2, .inp-img-3, .inp-img-4{
   background-color: transparent;
   border-radius: 10px;
   color: transparent;
   position: absolute;
-  width: 145px;
+  width: 155px;
+  height: 38px;
 }
-
 
 .inp-img-1::-webkit-file-upload-button, .inp-img-2::-webkit-file-upload-button,
 .inp-img-3::-webkit-file-upload-button, .inp-img-4::-webkit-file-upload-button{
@@ -126,18 +107,18 @@
 }
 
 .inp-img-3::before{
-  content: "Ticket Balanca";
+  content: "Ticket Cliente";
 }
 
 .inp-img-4::before{
-  content: "Guia Extra";
+  content: "Ticket Puerto";
 }
 
 
 .inp-img-4::before,.inp-img-3::before, .inp-img-2::before ,.inp-img-1::before{
   color: white;
   display: inline-block;
-  background: #00a4ff;
+  background: #2196F3;
   padding: 10px 22px;
   outline: none;
   white-space: nowrap;
@@ -170,18 +151,17 @@ label{
   border-radius: 2px;
   border-bottom: 1px solid white;
 }
-.p-calendar .p-inputtext{
-  padding: 0 0 0 100px!important;
-}
+
 .parent{
   width: 100%;
   height: 100%;
-  max-height: 643px;
+  max-height:  685px;
 }
 .parent img {
   object-fit: fill;
   max-width: 100%;
 }
+
 
 img {
   width: 100%;

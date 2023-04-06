@@ -1,10 +1,8 @@
+<app-nav></app-nav>
 <div class="add-container">
-
   <div class="update-article-title">
     <h3> Detalles y editar Liquidaciones </h3>
   </div>
-
-
   <!----------Update Form----->
   <form [formGroup]="updateForm" class="form-add">
     <div class="card" style="padding: 5px 5px 0 5px">
@@ -75,7 +73,9 @@
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
         <label for="total">total</label>
         <div style="flex: 1;">
-          <input id="total" type="text" pInputText formControlName="total" class="w-full"/>
+          <input id="total" type="text" pInputText formControlName="total" class="w-full"
+          style="color: red"
+          />
         </div>
       </div>
       <!------detraccion------>
@@ -100,7 +100,12 @@
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
         <label for="total_depositar">total_depositar</label>
         <div style="flex: 1;">
-          <input id="total_depositar" type="text" pInputText formControlName="total_depositar" class="w-full"/>
+          <input id="total_depositar"
+                 type="text" pInputText
+                 formControlName="total_depositar"
+                 class="w-full"
+                 style="color: blue;"
+          />
         </div>
       </div>
 
@@ -140,7 +145,12 @@
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
         <label for="total_liquidacion">total_liquidacion</label>
         <div style="flex: 1;">
-          <input id="total_liquidacion" type="text" pInputText formControlName="total_liquidacion" class="w-full"/>
+          <input id="total_liquidacion"
+                 type="text" pInputText
+                 formControlName="total_liquidacion"
+                 class="w-full"
+                 style="color: green"
+          />
         </div>
       </div>
 
@@ -211,7 +221,7 @@
       <div style="display: flex; justify-content: space-around; padding: 20px">
         <p-button class="btn-form" [disabled]="updateForm.invalid" (click)="updateArticle() ">Send</p-button>
         <p-button class="btn-form" routerLink="/liquidaciones">Cancel</p-button>
-
+        <p-button class="btn-form" routerLink="/reporte-boleta">Reporte</p-button>
       </div>
 
 

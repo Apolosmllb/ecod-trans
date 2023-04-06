@@ -1,3 +1,4 @@
+<app-nav></app-nav>
 <div class="add-container">
   <div class="add-article-title">
     <h2> Editar viaje</h2>
@@ -157,28 +158,28 @@
         <div style="grid-area: 1 / 1 / 2 / 2;" class="grid-element">
           <div class="inp-div">
             <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="primeraImagenSeleccionada($event)">
-            <img   [src]="primeraImagen || getImageUrl('GR')" alt="img-gia">
+            <img   [src]="primeraImagen || getImageUrl('GR')" alt="GR">
           </div>
         </div>
 
         <div style=" grid-area: 1 / 2 / 2 / 3;" class="grid-element">
           <div class="inp-div">
             <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="segundaImagenSeleccionada($event)">
-            <img [src]="segundaImagen || getImageUrl('GT')" alt="img-gia">
+            <img [src]="segundaImagen || getImageUrl('GT')" alt="GT">
           </div>
         </div>
 
         <div style="grid-area: 2 / 1 / 3 / 2;"  class="grid-element">
           <div class="inp-div">
             <input class="inp-img-3  " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
-            <img [src]="terceraImagen ||  getImageUrl('TB')" alt="img-gia">
+            <img [src]="terceraImagen ||  getImageUrl('TP')" alt="TP ">
         </div>
         </div>
 
         <div style="grid-area: 2 / 2 / 3 / 3; "  class="grid-element">
           <div class="inp-div">
-            <input class="inp-img-4 " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
-            <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+            <input class="inp-img-4" type="file" accept="image/png, image/jpeg" (change)="cuartaImagenSeleccionada($event)">
+            <img [src]="cuartaImagen ||  getImageUrl('TC')"  alt="TC" >
           </div>
         </div>
 

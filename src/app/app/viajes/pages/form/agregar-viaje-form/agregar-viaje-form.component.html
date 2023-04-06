@@ -1,3 +1,4 @@
+<app-nav></app-nav>
 <div class="add-container">
   <div class="add-article-title">
     <h3> Agregar viaje</h3>
@@ -13,7 +14,6 @@
             <label>fecha</label>
             <div style="flex: 1;">
               <p-calendar
-
                 [style]="{'width':'100%'}"
                 formControlName="fecha"
                 [showIcon]="true"
@@ -147,29 +147,38 @@
 
         <div style="grid-area: 1 / 1 / 2 / 2;" class="grid-element">
           <div class="inp-div">
-            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="primeraImagenSeleccionada($event)">
-            <img *ngIf="primeraImagen" [src]="primeraImagen" alt="Preview image">
+            <input class="inp-img-1"
+                   type="file" accept="image/png, image/jpeg"
+                   (change)="primeraImagenSeleccionada($event)">
+            <img *ngIf="primeraImagen" [src]="primeraImagen" alt="GR">
           </div>
         </div>
 
         <div style=" grid-area: 1 / 2 / 2 / 3;" class="grid-element">
           <div class="inp-div">
-            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="segundaImagenSeleccionada($event)">
-            <img *ngIf="segundaImagen" [src]="segundaImagen" alt="Preview image">
+            <input class="inp-img-2 "
+                   type="file" accept="image/png, image/jpeg"
+                   (change)="segundaImagenSeleccionada($event)">
+            <img *ngIf="segundaImagen" [src]="segundaImagen" alt="GT">
           </div>
         </div>
 
         <div style="grid-area: 2 / 1 / 3 / 2;"  class="grid-element">
           <div class="inp-div">
-            <input class="inp-img-3  " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
-            <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+            <input class="inp-img-3"
+                   type="file" accept="image/png, image/jpeg"
+                   (change)="terceraImagenSeleccionada($event)">
+            <img *ngIf="terceraImagen" [src]="terceraImagen" alt="TP">
           </div>
         </div>
 
         <div style="grid-area: 2 / 2 / 3 / 3; "  class="grid-element">
           <div class="inp-div">
-              <input class="inp-img-4 " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
-              <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+              <input class="inp-img-4 "
+                     type="file"
+                     accept="image/png, image/jpeg"
+                     (change)="cuartaImagenSeleccionada($event)">
+              <img *ngIf="cuartaImagen" [src]="cuartaImagen" alt="TC">
           </div>
         </div>
 

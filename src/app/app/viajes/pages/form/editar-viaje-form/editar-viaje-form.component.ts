@@ -6,15 +6,6 @@ import {Viaje} from "../../../model/viaje";
 import {Image} from "../../../model/image";
 import {ViajeUpdate} from "../../../model/viajeUpdate";
 
-export interface Tile {
-  color: string;
-  cols: number;
-  rows: number;
-  text: string;
-}
-
-
-
 @Component({
   selector: 'app-editar-viaje-form',
   templateUrl: './editar-viaje-form.component.html',
@@ -23,15 +14,14 @@ export interface Tile {
 export class EditarViajeFormComponent {
 
   imagenes: Image[] = [];
-
   file1!:File | null;
   file2!:File | null;
   file3!:File | null;
-
+  file4!:File | null;
   primeraImagen: string = '';
   segundaImagen: string = '';
   terceraImagen: string = '';
-
+  cuartaImagen: string = '';
   viaje!:Viaje | undefined;
   loading:boolean = false;
   updateForm!:FormGroup;
@@ -107,8 +97,7 @@ export class EditarViajeFormComponent {
   }
 
   findArticle(){
-    let id=localStorage.getItem("id");
-
+    let id=localStorage.getItem("idViaje");
 
     this.viajesService.getById(Number(id)).subscribe(
       viaje => {
@@ -213,10 +202,33 @@ export class EditarViajeFormComponent {
       reader.readAsDataURL(this.file3);
       reader.onload = () => {
         const imagen = {
-          tipo_guia:'TB',
+          tipo_guia:'TP',
           url:  reader.result as string
         };
-        let index = this.imagenes?.findIndex(img => img.tipo_guia === 'TB');
+        let index = this.imagenes?.findIndex(img => img.tipo_guia === 'TP');
+        if (typeof index !== 'undefined' && index !== -1) {
+          this.imagenes[index] = imagen;
+        } else {
+          this.imagenes?.push(imagen);
+        }
+        console.log(this.imagenes)
+      };
+    }
+  }
+  cuartaImagenSeleccionada(event: Event) {
+    console.log(event);
+    const inputElement = event.target as HTMLInputElement;
+    this.file4 = inputElement?.files?.[0] || null;
+
+    if (this.file4 ) {
+      const reader = new FileReader();
+      reader.readAsDataURL(this.file4);
+      reader.onload = () => {
+        const imagen = {
+          tipo_guia:'TC',
+          url:  reader.result as string
+        };
+        let index = this.imagenes?.findIndex(img => img.tipo_guia === 'TC');
         if (typeof index !== 'undefined' && index !== -1) {
           this.imagenes[index] = imagen;
         } else {
