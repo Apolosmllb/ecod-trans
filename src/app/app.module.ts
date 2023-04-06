@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
-import { HttpClientModule } from "@angular/common/http";
+import {HTTP_INTERCEPTORS, HttpClientModule} from "@angular/common/http";
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
@@ -31,6 +31,10 @@ import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/for
 import { ReporteBoletaComponent } from './app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component';
 import { NavComponent } from './app/utils/nav/nav.component';
 import {InputNumberModule} from "primeng/inputnumber";
+import { SignInComponent } from './app/security/pages/sign-in/sign-in.component';
+import {JWTInterceptorInterceptor} from "./app/shared/interceptor/jwtinterceptor.interceptor";
+import {PanelModule} from "primeng/panel";
+import {CheckboxModule} from "primeng/checkbox";
 
 
 
@@ -47,31 +51,36 @@ import {InputNumberModule} from "primeng/inputnumber";
     AgregarEmpresasPlacasFormComponent,
     EditarEmpresasPlacasFormComponent,
     ReporteBoletaComponent,
-    NavComponent
+    NavComponent,
+    SignInComponent,
 
   ],
-    imports: [
-        BrowserModule,
-        BrowserAnimationsModule,
-        AppRoutingModule,
-        RouterOutlet,
-        ReactiveFormsModule,
-        CommonModule,
-        HttpClientModule,
-        FormsModule,
-        TableModule,
-        ButtonModule,
-        TagModule,
-        ToastModule,
-        FileUploadModule,
-        CalendarModule,
-        ProgressSpinnerModule,
-        InputTextModule,
-        DropdownModule,
-        TreeSelectModule,
-        InputNumberModule
-    ],
-  providers: [],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    AppRoutingModule,
+    RouterOutlet,
+    ReactiveFormsModule,
+    CommonModule,
+    HttpClientModule,
+    FormsModule,
+    TableModule,
+    ButtonModule,
+    TagModule,
+    ToastModule,
+    FileUploadModule,
+    CalendarModule,
+    ProgressSpinnerModule,
+    InputTextModule,
+    DropdownModule,
+    TreeSelectModule,
+    InputNumberModule,
+    PanelModule,
+    CheckboxModule
+  ],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: JWTInterceptorInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

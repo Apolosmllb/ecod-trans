@@ -1,0 +1,41 @@
+import { Component, OnInit } from '@angular/core';
+import {FormBuilder, FormGroup, Validator, Validators} from "@angular/forms";
+import {AuthService} from "../../services/auth.service";
+import {Router} from "@angular/router";
+
+@Component({
+  selector: 'app-sign-in',
+  templateUrl: './sign-in.component.html',
+  styleUrls: ['./sign-in.component.css']
+})
+export class SignInComponent {
+  signInForm: FormGroup;
+
+  constructor(private builder: FormBuilder,
+              private authService: AuthService,
+              private router: Router) {
+    this.signInForm = this.builder.group({
+      usuario: ['', [ Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    })
+  }
+
+  get email() { return this.signInForm.controls['email']; }
+
+  get password() { return this.signInForm.controls['password']; }
+
+  signIn() {
+    this.authService.signIn(this.signInForm.value).subscribe(response => {
+      this.authService.setToken(response.token);
+      this.authService.setCurrentUser(response.usuario);
+      this.signInForm.reset();
+      console.log(`token: ${this.authService.getToken()}`);
+      this.router.navigate(['viajes']).then();
+    });
+  }
+
+  cancelSignIn() {
+    console.log('Canceled');
+  }
+
+}

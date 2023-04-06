@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {ResourceService} from "../../shared/resource.service";
+import {ResourceService} from "../../shared/services/services/resource.service";
 import {Viaje} from "../model/viaje";
 import {HttpClient} from "@angular/common/http";
 import {catchError, Observable, retry} from "rxjs";

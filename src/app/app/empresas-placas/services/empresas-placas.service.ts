@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {ResourceService} from "../../shared/resource.service";
+import {ResourceService} from "../../shared/services/services/resource.service";
 import {EmpresasPlacas} from "../model/empresas-placas";
 import {catchError, Observable, retry} from "rxjs";
 import {EmpresaPlacasExcel} from "../model/empresa-placas-excel";

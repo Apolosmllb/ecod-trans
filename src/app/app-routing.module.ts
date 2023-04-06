@@ -10,25 +10,42 @@ import {EditarLiquidacionesFormComponent} from "./app/liquidaciones_/pages/form/
 import {AgregarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
 import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
 import {ReporteBoletaComponent} from "./app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component";
+import {SignInComponent} from "./app/security/pages/sign-in/sign-in.component";
+import {UserGuard} from "./app/shared/guard/user.guard";
 
 const routes: Routes = [
   //viajes
-  { path: 'viajes', component: ViajesComponent },
-  { path: 'agregar-viaje', component: AgregarViajeFormComponent },
-  { path: 'editar-viaje', component: EditarViajeFormComponent },
+  { path: 'viajes', component: ViajesComponent,
+    canActivate:[UserGuard]},
+  { path: 'agregar-viaje', component: AgregarViajeFormComponent,
+    canActivate:[UserGuard]},
+  { path: 'editar-viaje', component: EditarViajeFormComponent,
+    canActivate:[UserGuard]},
 
   //liquidaciones
-  { path: 'liquidaciones', component: LiquidacionesComponent },
-  { path: 'editar-liquidaciones', component: EditarLiquidacionesFormComponent },
-  { path: 'reporte-boleta', component:ReporteBoletaComponent},
+  { path: 'liquidaciones', component: LiquidacionesComponent,
+    canActivate:[UserGuard]
+  },
+  { path: 'editar-liquidaciones', component: EditarLiquidacionesFormComponent,
+    canActivate:[UserGuard]},
+  { path: 'reporte-boleta', component:ReporteBoletaComponent,
+    canActivate:[UserGuard]
+  },
 
   //empresa-placas
-  { path: 'empresas-placas', component: EmpresasPlacasComponent },
-  { path: 'agregar-empresas-placas', component: AgregarEmpresasPlacasFormComponent },
-  { path: 'editar-empresas-placas', component: EditarEmpresasPlacasFormComponent },
+  { path: 'empresas-placas', component: EmpresasPlacasComponent,
+    canActivate:[UserGuard]
+  },
+  { path: 'agregar-empresas-placas', component: AgregarEmpresasPlacasFormComponent,
+    canActivate:[UserGuard]
+  },
 
+  { path: 'editar-empresas-placas', component: EditarEmpresasPlacasFormComponent,
+    canActivate:[UserGuard]
+  },
   { path: '', redirectTo: 'viajes', pathMatch: "full"},
 
+  { path: 'sign-in', component: SignInComponent, canActivate: [UserGuard], data: { requiresAuth: false } },
 
 ];
 
