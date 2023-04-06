@@ -1,156 +1,194 @@
 <div class="add-container">
-
-  <div class="update-article-title" >
-    <h3> Editar Viaje </h3>
-    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
-    </mat-progress-spinner>
+  <div class="add-article-title">
+    <h2> Editar viaje</h2>
+    <p-progressSpinner *ngIf="loading"></p-progressSpinner>
   </div>
+  <div class="agregar-section-container">
+    <div class="add-form-container">
+      <form [formGroup]="updateForm" class="form-add">
+        <div class="card" style="padding: 5px 5px 0 5px">
+
+          <!-- fecha -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label>fecha</label>
+            <div style="flex: 1;">
+              <p-calendar
+                [style]="{'width':'100%'}"
+                formControlName="fecha"
+                [showIcon]="true"
+                [dateFormat]="'yy-mm-dd'"
+                class="text-base text-color">
+              </p-calendar>
+            </div>
+          </div>
 
 
-<!----------Update Form----->
-  <div class="editar-viajes-section" >
-      <div class="form-container">
-        <form [formGroup]="updateForm" class="form-add">
-          <mat-grid-list cols="2" rowHeight="50px" >
-            <!--------id--------->
 
-            <!------fecha------>
-            <mat-grid-tile >fecha</mat-grid-tile>
-            <mat-grid-tile>
-              <input formControlName="fecha" matInput autocomplete="off" class="input-search-icon">
-            </mat-grid-tile>
-            <!------empresaRuc------>
-            <mat-grid-tile>empresaRuc</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="empresaRuc"  matInput autocomplete="off">
-            </mat-grid-tile>
-            <!------noGuiaRemision------>
-            <mat-grid-tile>noGuiaRemision</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="noGuiaRemision" matInput autocomplete="off">
-            </mat-grid-tile>
-            <!------guiaEdcotrans------>
-            <mat-grid-tile>guiaEdcotrans</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="guiaEdcotrans" matInput autocomplete="off">
-            </mat-grid-tile>
-            <!------guiaTerceros------>
-            <mat-grid-tile>guiaTerceros</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="guiaTerceros" matInput autocomplete="off">
-            </mat-grid-tile>
-            <!------tracto------>
-            <mat-grid-tile>tracto</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="tracto" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------tolva------>
-            <mat-grid-tile>tolva</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="tolva" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------conductor------>
-            <mat-grid-tile>conductor</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="conductor" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------ticket------>
-            <mat-grid-tile>ticket</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="ticket" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------pesoBruto------>
-            <mat-grid-tile>pesoBruto</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="pesoBruto" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------tara------>
-            <mat-grid-tile>tara</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="tara" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------pesoNeto------>
-            <mat-grid-tile>pesoNeto</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="pesoNeto" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------pesoNeto------>
-            <mat-grid-tile>balCliente</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="balCliente" matInput autocomplete="off">
-            </mat-grid-tile>
-
-            <!------observacion------>
-            <mat-grid-tile>observacion</mat-grid-tile>
-            <mat-grid-tile>
-              <input  formControlName="observacion" matInput autocomplete="off">
-            </mat-grid-tile>
+          <!-- empresaRuc -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="empresaRuc">empresaRuc</label>
+            <div style="flex: 1;">
+              <input id="empresaRuc" type="text" pInputText formControlName="empresaRuc" class="w-full"/>
+            </div>
+          </div>
 
 
-            <!------Buttons------>
-            <mat-grid-tile [colspan]="2">
-              <button [disabled]="updateForm.invalid"  (click)="updateArticle()">Send</button>
-              <button  routerLink="/viajes">Cancel</button>
-            </mat-grid-tile>
-          </mat-grid-list>
-        </form>
+          <!-- noGuiaRemision -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="noGuiaRemision">noGuiaRemision</label>
+            <div style="flex: 1;">
+              <input id="noGuiaRemision" type="text" pInputText formControlName="noGuiaRemision" class="w-full"/>
+            </div>
+          </div>
 
-      </div>
-      <div class="grid-container">
-        <mat-grid-list cols="2" rowHeight="382px">
-          <mat-grid-tile
-            [colspan]="2"
-            [rowspan]="1"
-            style="background-color: lightgray;"
-          >
+
+          <!-- guiaEdcotrans -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="guiaEdcotrans">guiaEdcotrans</label>
+            <div style="flex: 1;">
+              <input id="guiaEdcotrans" type="text" pInputText formControlName="guiaEdcotrans" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- guiaTerceros -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="guiaTerceros">guiaTerceros</label>
+            <div style="flex: 1;">
+              <input id="guiaTerceros" type="text" pInputText formControlName="guiaTerceros" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- tracto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tracto">tracto</label>
+            <div style="flex: 1;">
+              <input id="tracto" type="text" pInputText formControlName="tracto" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- tolva -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tolva">tolva</label>
+            <div style="flex: 1;">
+              <input id="tolva" type="text" pInputText formControlName="tolva" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- conductor -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="conductor">conductor</label>
+            <div style="flex: 1;">
+              <input id="conductor" type="text" pInputText formControlName="conductor" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- ticket -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="ticket">ticket</label>
+            <div style="flex: 1;">
+              <input id="ticket" type="text" pInputText formControlName="ticket" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- pesoBruto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="pesoBruto">noGuiaRemision</label>
+            <div style="flex: 1;">
+              <input id="pesoBruto" type="text" pInputText formControlName="pesoBruto" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- tara -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tara">tara</label>
+            <div style="flex: 1;">
+              <input id="tara" type="text" pInputText formControlName="tara" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- pesoNeto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="pesoNeto">pesoNeto</label>
+            <div style="flex: 1;">
+              <input id="pesoNeto" type="text" pInputText formControlName="pesoNeto" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- balCliente -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="balCliente">balCliente</label>
+            <div style="flex: 1;">
+              <input id="balCliente" type="text" pInputText formControlName="balCliente" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- observacion -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="observacion">observacion</label>
+            <div style="flex: 1;">
+              <input id="observacion" type="text" pInputText formControlName="observacion" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div style="display: flex; justify-content: space-around; padding: 20px">
+            <p-button class="btn-form" [disabled]="updateForm.invalid" (click)="updateArticle() ">Send</p-button>
+            <p-button class="btn-form" routerLink="/viajes">Cancel</p-button>
+
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <div class="grid-img-container">
+      <div class="parent"
+           style="display: grid;
+           grid-template-columns: repeat(2, 1fr);
+           grid-template-rows: repeat(2, 1fr);
+           grid-column-gap: 0px;
+           grid-row-gap: 0px;
+           width: 100%;
+           height: 688px">
+
+        <div style="grid-area: 1 / 1 / 2 / 2;" class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="primeraImagenSeleccionada($event)">
             <img   [src]="primeraImagen || getImageUrl('GR')" alt="img-gia">
-            <div>
-              <input class="inp-img-1"
-                     type="file" accept="image/png, image/jpeg"
-                     (change)="primeraImagenSeleccionada($event)
-                     ">
+          </div>
+        </div>
 
-            </div>
-          </mat-grid-tile>
-
-          <mat-grid-tile [colspan]="1" [rowspan]="1"
-            style="background-color: lightgray;"
-          >
+        <div style=" grid-area: 1 / 2 / 2 / 3;" class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="segundaImagenSeleccionada($event)">
             <img [src]="segundaImagen || getImageUrl('GT')" alt="img-gia">
-            <div>
-              <input class="inp-img-2"
-                     type="file" accept="image/png, image/jpeg"
-                     (change)="segundaImagenSeleccionada($event)
+          </div>
+        </div>
 
-                    ">
-            </div>
-          </mat-grid-tile>
-
-          <mat-grid-tile
-            [colspan]="1"
-            [rowspan]="1"
-            style="background-color: lightgray;"
-            >
+        <div style="grid-area: 2 / 1 / 3 / 2;"  class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-3  " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
             <img [src]="terceraImagen ||  getImageUrl('TB')" alt="img-gia">
-            <div>
-              <input class="inp-img-3"
-                     type="file" accept="image/png, image/jpeg"
-                     (change)="terceraImagenSeleccionada($event)">
+        </div>
+        </div>
 
-            </div>
-          </mat-grid-tile>
-    </mat-grid-list>
+        <div style="grid-area: 2 / 2 / 3 / 3; "  class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-4 " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
+            <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+          </div>
+        </div>
+
+
       </div>
+    </div>
   </div>
 
-<ng-template [ngIf]="updateForm.invalid ">
-  <h4> *Required fields</h4>
-</ng-template>
+  <ng-template [ngIf]="updateForm.invalid">
+    <h4>*Campos Requeridos</h4>
+  </ng-template>
 </div>
+

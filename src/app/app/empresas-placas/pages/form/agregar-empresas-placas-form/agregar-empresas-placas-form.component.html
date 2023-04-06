@@ -3,45 +3,51 @@
 <div class="add-container">
   <div class="add-article-title">
     <h3> Agregar viaje</h3>
-    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
-    </mat-progress-spinner>
   </div>
 
-    <div class="add-form-container">
-      <form [formGroup]="addForm" class="form-add">
-        <mat-grid-list cols="2" rowHeight="50px" >
-          <!------ruc------>
-          <mat-grid-tile>ruc</mat-grid-tile>
-          <mat-grid-tile>
-            <input formControlName="ruc" matInput autocomplete="off">
-          </mat-grid-tile>
+  <div class="add-form-container">
+    <form [formGroup]="addForm" class="form-add">
+      <div class="card" style="padding: 5px 5px 0 5px">
+        <!------ruc------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="ruc">ruc</label>
+          <div style="flex: 1;">
+            <input id="ruc" type="text" pInputText formControlName="ruc" class="w-full"/>
+          </div>
+        </div>
 
-          <!------razon_social------>
-          <mat-grid-tile >razon_social</mat-grid-tile>
-          <mat-grid-tile>
-            <input formControlName="razon_social" matInput autocomplete="off">
-          </mat-grid-tile>
+        <!------razon_social------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="razon_social">razon_social</label>
+          <div style="flex: 1;">
+            <input id="razon_social" type="text" pInputText formControlName="razon_social" class="w-full"/>
+          </div>
+        </div>
 
-          <!------tracto------>
-          <mat-grid-tile>tracto</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="tracto" matInput autocomplete="off">
-          </mat-grid-tile>
+        <!------tracto------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="tracto">tracto</label>
+          <div style="flex: 1;">
+            <input id="tracto" type="text" pInputText formControlName="tracto" class="w-full"/>
+          </div>
+        </div>
 
-          <!------tolva------>
-          <mat-grid-tile>tolva</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="tolva" matInput autocomplete="off">
-          </mat-grid-tile>
+        <!------tolva------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="tolva">tolva</label>
+          <div style="flex: 1;">
+            <input id="tolva" type="text" pInputText formControlName="tolva" class="w-full"/>
+          </div>
+        </div>
 
-          <!----Buttons----->
-          <mat-grid-tile [colspan]="2">
-            <button [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
-            <button  routerLink="/empresas-placas">Cancel</button>
-          </mat-grid-tile>
-        </mat-grid-list>
-      </form>
-    </div>
+        <!----Buttons----->
+        <div style="display: flex; justify-content: space-around; padding: 20px">
+          <p-button class="btn-form" [disabled]="addForm.invalid" (click)="addArticle() ">Send</p-button>
+          <p-button class="btn-form" routerLink="/viajes">Cancel</p-button>
+        </div>
+      </div>
+    </form>
+  </div>
 
 
   <ng-template [ngIf]="addForm.invalid ">

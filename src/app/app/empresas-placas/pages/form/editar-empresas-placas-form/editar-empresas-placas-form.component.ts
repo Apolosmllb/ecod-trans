@@ -1,10 +1,8 @@
 import { Component } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ViajesService} from "../../../../viajes/services/viajes.service";
-import {MatSnackBar} from "@angular/material/snack-bar";
 import {Router} from "@angular/router";
 import {Viaje} from "../../../../viajes/model/viaje";
-import {Tile} from "../../../../viajes/pages/form/editar-viaje-form/editar-viaje-form.component";
 import {EmpresasPlacasService} from "../../../services/empresas-placas.service";
 import {EmpresasPlacas} from "../../../model/empresas-placas";
 
@@ -21,7 +19,6 @@ export class EditarEmpresasPlacasFormComponent {
   inputValue = '';
   constructor(private formBuilder: FormBuilder,
               private service:EmpresasPlacasService,
-              private _snackBar: MatSnackBar,
               private router: Router)
   {
     this.updateForm = this.formBuilder.group({
@@ -50,12 +47,10 @@ export class EditarEmpresasPlacasFormComponent {
     }
     if (this.idViaje != null) {
       this.service.update(this.idViaje, empresasPlacasUpdate).subscribe(data => {
-          this.successfulMessage('updated');
           this.router.navigate(['/empresas-placas']);
         },
         (error) => {
           this.errorMessage = error.message;
-          this.failedMessage('error');
           this.loading = false;
         })
     }
@@ -80,28 +75,10 @@ export class EditarEmpresasPlacasFormComponent {
       },
       (error) => {
         this.errorMessage = error.message;
-        this.failedMessage('error');
         this.loading = false;
         this.inputValue = '';
       },
     )
   }
-  successfulMessage(text: string) {
-    this._snackBar.open(`Actualizado Correctamente`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-  failedMessage(text: string) {
-    this._snackBar.open(`${this.errorMessage}`,'', {
-      duration: 1000,
-      verticalPosition: 'top',
-      politeness:'polite'
-    });
-  }
-  tiles: Tile[] = [
-    {text: 'img-1', cols: 2, rows: 1, color: '#939393'},
-    {text: 'img-2', cols: 1, rows: 1, color: 'lightgray'},
-    {text: 'img-3', cols: 1, rows: 1, color: 'lightgray'},
-  ];
+
 }

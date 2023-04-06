@@ -1,20 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {MatSnackBar} from "@angular/material/snack-bar";
 import {Router} from "@angular/router";
 import {ViajeAdd} from "../../../model/viajeAdd";
 import {ViajesService} from "../../../services/viajes.service";
 import {DomSanitizer} from "@angular/platform-browser";
 import {Image} from "../../../model/image";
-import {isMaterialExportDeclaration} from "@angular/cdk/schematics";
-
-export interface Tile {
-  color: string;
-  cols: number;
-  rows: number;
-  text: string;
-}
-
 
 
 @Component({
@@ -44,7 +34,6 @@ export class AgregarViajeFormComponent{
   constructor(private formBuilder: FormBuilder,
               private viajesService:ViajesService,
 
-              private _snackBar: MatSnackBar,
               private router: Router,
               private sanitizer: DomSanitizer)
   {
@@ -75,9 +64,11 @@ export class AgregarViajeFormComponent{
       this.imagenes.push(imagen3);
     }
     console.log(this.imagenes);
+    const isoString = this.addForm.value.fecha.toISOString();
+    const formattedDate = isoString.slice(0, 10);
     this.loading = true;
     const viajeToAdd: ViajeAdd = {
-      fecha: this.addForm.value.fecha,
+      fecha: formattedDate,
       noGuiaRemision: this.addForm.value.noGuiaRemision,
       guiaEdcotrans: this.addForm.value.guiaEdcotrans,
       guiaTerceros: this.addForm.value.guiaTerceros,
@@ -93,17 +84,17 @@ export class AgregarViajeFormComponent{
       guiaImages: this.imagenes,
     }
     if(!(Object.values(viajeToAdd).length === 0)){
-      this.failedMessage('error');
+      console.log('esta vacio pe')
     } // true)
     console.log(viajeToAdd);
     this.viajesService.create(viajeToAdd).subscribe(data => {
-        this.successfulMessage('added');
+
         localStorage.setItem("idViaje",String(data.id));
         this.router.navigate(['/viajes']);
       },
       (error) => {
         this.errorMessage = error.message;
-        this.failedMessage('error');
+
         this.resetForm();
         this.loading = false;
       },)
@@ -196,32 +187,9 @@ export class AgregarViajeFormComponent{
 
 
 
-
-  //Funciones del form
-
   resetForm (){
     this.addForm.reset();
-  }
-  failedMessage1(text: string) {
-    this._snackBar.open(`Llene los campos faltantes`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-  successfulMessage(text: string) {
-    this._snackBar.open(`Viaje agregado exitosamente`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-
-  failedMessage(text: string) {
-    this._snackBar.open(`A ocurrido un error en servidor, intente de nuevo`,'', {
-      duration: 2000,
-      horizontalPosition: 'right',
-    });
   }
 
 
 }
-

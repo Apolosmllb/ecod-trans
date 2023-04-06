@@ -1,186 +1,223 @@
 <div class="add-container">
 
-  <div class="update-article-title" >
+  <div class="update-article-title">
     <h3> Detalles y editar Liquidaciones </h3>
-    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
-    </mat-progress-spinner>
   </div>
 
 
   <!----------Update Form----->
-      <form [formGroup]="updateForm" class="form-add">
-        <mat-grid-list cols="2" rowHeight="50px" >
+  <form [formGroup]="updateForm" class="form-add">
+    <div class="card" style="padding: 5px 5px 0 5px">
 
-          <!--------id--------->
-          <mat-grid-tile>ID</mat-grid-tile>
-          <mat-grid-tile>
-            <input formControlName="id" matInput autocomplete="off"  readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!-- fecha -->
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label>fecha</label>
+        <div style="flex: 1;">
+          <p-calendar formControlName="fecha" [showIcon]="true" [dateFormat]="'yy-mm-dd'"
+                      class="text-base text-color"
+                      [style]="{'width':'100%'}"
+          >
+          </p-calendar>
+        </div>
+      </div>
+      <!------ruc------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="ruc">ruc</label>
+        <div style="flex: 1;">
+          <input id="ruc" type="text" pInputText formControlName="ruc" class="w-full"/>
+        </div>
+      </div>
 
-          <!------fecha------>
-          <mat-grid-tile>Fecha</mat-grid-tile>
-          <mat-grid-tile>
-            <input formControlName="fecha" matInput autocomplete="off"  readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------razon_social------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="razon_social">razon_social</label>
+        <div style="flex: 1;">
+          <input id="razon_social" type="text" pInputText formControlName="razon_social" class="w-full"/>
+        </div>
+      </div>
+      <!------no_viajes------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="no_viajes">no_viajes</label>
+        <div style="flex: 1;">
+          <input id="no_viajes" type="text" pInputText formControlName="no_viajes" class="w-full"/>
+        </div>
+      </div>
+      <!------tm------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="tm">tm</label>
+        <div style="flex: 1;">
+          <input id="tm" type="text" pInputText formControlName="tm" class="w-full"/>
+        </div>
+      </div>
 
-          <!------Ruc------>
-          <mat-grid-tile>Ruc</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="ruc"  matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------precio_tm------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="precio_tm">precio_tm</label>
+        <div style="flex: 1;">
+          <input id="precio_tm" type="text" pInputText formControlName="precio_tm" class="w-full"/>
+        </div>
+      </div>
+      <!------subtotal------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="subtotal">subtotal</label>
+        <div style="flex: 1;">
+          <input id="subtotal" type="text" pInputText formControlName="subtotal" class="w-full"/>
+        </div>
+      </div>
+      <!------igv------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="igv">igv</label>
+        <div style="flex: 1;">
+          <input id="igv" type="text" pInputText formControlName="igv" class="w-full"/>
+        </div>
+      </div>
+      <!------total------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="total">total</label>
+        <div style="flex: 1;">
+          <input id="total" type="text" pInputText formControlName="total" class="w-full"/>
+        </div>
+      </div>
+      <!------detraccion------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="detraccion">detraccion</label>
+        <div style="flex: 1;">
+          <input id="detraccion" type="text" pInputText formControlName="detraccion" class="w-full"/>
+        </div>
+      </div>
 
-          <!------razon_social------>
-          <mat-grid-tile>Razón Social</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="razon_social" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------deposito_detraccion------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="deposito_detraccion">deposito_detraccion</label>
+        <div style="flex: 1;">
+          <p-dropdown
+            [style]="{'minWidth':'100%'}"
+            id ="deposito_detraccion"
+            [options]="depositoDetraccionOptions" formControlName="deposito_detraccion"></p-dropdown>
+        </div>
+      </div>
+      <!------total_depositar------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="total_depositar">total_depositar</label>
+        <div style="flex: 1;">
+          <input id="total_depositar" type="text" pInputText formControlName="total_depositar" class="w-full"/>
+        </div>
+      </div>
 
-          <!------no_viajes------>
-          <mat-grid-tile>N° Viajes</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="no_viajes" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------tipo------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="tipo">tipo</label>
+        <div style="flex: 1;">
+          <input id="tipo" type="text" pInputText formControlName="tipo" class="w-full"/>
+        </div>
+      </div>
 
-          <!------tm------>
-          <mat-grid-tile>TM</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="tm" matInput autocomplete="off" readonly class="readonly-inp" >
-          </mat-grid-tile>
+      <!------serie------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="serie">serie</label>
+        <div style="flex: 1;">
+          <input id="serie" type="text" pInputText formControlName="serie" class="w-full"/>
+        </div>
+      </div>
 
-          <!------precio_tm------>
-          <mat-grid-tile>Precio TM</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="precio_tm" matInput autocomplete="off">
-          </mat-grid-tile>
+      <!------numero------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="numero">numero</label>
+        <div style="flex: 1;">
+          <input id="numero" type="text" pInputText formControlName="numero" class="w-full"/>
+        </div>
+      </div>
 
-          <!------subtotal------>
-          <mat-grid-tile>Subtotal</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="subtotal" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------descuento_combustible------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="descuento_combustible">descuento_combustible</label>
+        <div style="flex: 1;">
+          <input id="descuento_combustible" type="text" pInputText formControlName="descuento_combustible"
+                 class="w-full"/>
+        </div>
+      </div>
+      <!------total_liquidacion------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="total_liquidacion">total_liquidacion</label>
+        <div style="flex: 1;">
+          <input id="total_liquidacion" type="text" pInputText formControlName="total_liquidacion" class="w-full"/>
+        </div>
+      </div>
 
-          <!------igv------>
-          <mat-grid-tile>IGV</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="igv" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------abono------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="abono">abono</label>
+        <div style="flex: 1;">
+          <input id="abono" type="text" pInputText formControlName="abono" class="w-full"/>
+        </div>
+      </div>
 
-          <!------total------>
-          <mat-grid-tile>Total</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="total" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------saldo------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="saldo">saldo</label>
+        <div style="flex: 1;">
+          <input id="saldo" type="text" pInputText formControlName="saldo" class="w-full"/>
+        </div>
+      </div>
 
-          <!------detraccion------>
-          <mat-grid-tile>Detraccion</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="detraccion" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
+      <!------deuda_detraccion------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="deuda_detraccion">deuda_detraccion</label>
+        <div style="flex: 1;">
+          <input id="deuda_detraccion" type="text" pInputText formControlName="deuda_detraccion" class="w-full"/>
+        </div>
+      </div>
+      <!------estado_factura------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="estado_factura">estado_factura</label>
+        <div style="flex: 1;">
+          <p-dropdown
+            [style]="{'minWidth':'100%'}"
+            id="estado_factura"
+            [options]="estadoFacturaOptions"
+            formControlName="estado_factura"
+            class="md:w-20rem w-full"
+          ></p-dropdown>
 
-          <!------deposito_detraccion------>
-          <mat-grid-tile>Deposito Detraccion</mat-grid-tile>
-          <mat-grid-tile>
-            <mat-form-field appearance="outline">
-
-              <mat-select formControlName="deposito_detraccion">
-                <mat-option value="No">No</mat-option>
-                <mat-option value="SI">SI</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-
-          <!------total_depositar------>
-          <mat-grid-tile>Total Depositar</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="total_depositar" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
-
-          <!------tipo------>
-          <mat-grid-tile>Tipo</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="tipo" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------serie------>
-          <mat-grid-tile>Serie</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="serie" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------numero------>
-          <mat-grid-tile>Número</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="numero" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------descuento_combustible------>
-          <mat-grid-tile>Descuento Combustible</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="descuento_combustible" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------total_liquidacion------>
-          <mat-grid-tile>Total Liquidacion</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="total_liquidacion" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
-
-          <!------abono------>
-          <mat-grid-tile>Abono</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="abono" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------saldo------>
-          <mat-grid-tile>Saldo</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="saldo" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------deuda_detraccion------>
-          <mat-grid-tile>Deuda Detracción</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="deuda_detraccion" matInput autocomplete="off" readonly class="readonly-inp">
-          </mat-grid-tile>
-
-          <!------estado_factura------>
-          <mat-grid-tile>Deposito Detraccion</mat-grid-tile>
-          <mat-grid-tile>
-            <mat-form-field appearance="outline">
-
-              <mat-select formControlName="estado_factura" >
-                <mat-option value="PAGADO">PAGADO</mat-option>
-                <mat-option value="PENDIENTE">PENDIENTE</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </mat-grid-tile>
-
-          <!------facturacion_cliente------>
-          <mat-grid-tile>Facturación Cliente</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="facturacion_cliente" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------numero_factura------>
-          <mat-grid-tile>Número de Factura</mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="numero_factura" matInput autocomplete="off">
-          </mat-grid-tile>
-
-          <!------cuenta_bancaria------>
-          <mat-grid-tile>Cuenta Bancaria: </mat-grid-tile>
-          <mat-grid-tile>
-            <input  formControlName="cuenta_bancaria" matInput autocomplete="off">
-          </mat-grid-tile>
+        </div>
+      </div>
 
 
-          <!------Buttons------>
-          <mat-grid-tile [colspan]="2">
-            <button [disabled]="updateForm.invalid"  (click)="updateArticle()">Send</button>
-            <button  routerLink="/liquidaciones">Cancel</button>
-          </mat-grid-tile>
-        </mat-grid-list>
-      </form>
+      <!------facturacion_cliente------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="facturacion_cliente">facturacion_cliente</label>
+        <div style="flex: 1;">
+          <input id="facturacion_cliente" type="text" pInputText formControlName="facturacion_cliente" class="w-full"/>
+        </div>
+      </div>
+
+
+      <!------numero_factura------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="numero_factura">numero_factura</label>
+        <div style="flex: 1;">
+          <input id="numero_factura" type="text" pInputText formControlName="numero_factura" class="w-full"/>
+        </div>
+      </div>
+
+      <!------cuenta_bancaria------>
+      <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+        <label for="cuenta_bancaria">cuenta_bancaria</label>
+        <div style="flex: 1;">
+          <input id="cuenta_bancaria" type="text" pInputText formControlName="cuenta_bancaria" class="w-full"/>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-around; padding: 20px">
+        <p-button class="btn-form" [disabled]="updateForm.invalid" (click)="updateArticle() ">Send</p-button>
+        <p-button class="btn-form" routerLink="/liquidaciones">Cancel</p-button>
+
+      </div>
+
+
+      <!------Buttons------>
+    </div>
+  </form>
 
 
   <ng-template [ngIf]="updateForm.invalid ">

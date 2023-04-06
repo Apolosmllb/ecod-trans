@@ -1,12 +1,11 @@
-.update-article-title{
+
+.add-article-title{
   display:flex;
   justify-content:flex-start;
   align-items:center;
   gap:20px;
-  font-size: 15px;
-  font-weight: 300;
 }
-.update-article-title h1{
+.add-article-title h1{
   margin-top: 16px;
 }
 .add-form-field {
@@ -14,145 +13,62 @@
 }
 .add-container{
   padding: 20px;
-
 }
 
-.editar-viajes-section{
+.form-add{
+  max-width: 910px;
+  margin:auto;
+  border-radius:2px;
+  box-shadow: 4px 5px 8px rgba(46, 46, 56, 0.5);
+}
+
+.agregar-section-container{
   display: flex;
   height: 100%;
 }
 
-.form-container {
+.add-form-container {
   flex-basis: 50%;
 }
 
-.grid-container {
+.grid-img-container {
   flex-basis: 50%;
-  box-shadow: 1px 1px 8px rgba(46, 46, 56, 0.5);
-}
-.search-input-section{
-  position: relative;
-  padding: 20px 40px;
-  display:flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 800px;
-  margin:auto;
-}
-
-.search-input-section mat-icon{
-  position:absolute;
-  right: 110px;
-  top: 30px;
-
-
-}
-
-.search-input {
-  color:  #040404 ;
-  border: 2px solid rgba(46, 46, 56, 0.69);
-  border-radius: 5px;
-  background: rgb(246 246 250);
-  transition: all 350ms ease;
-}
-
-.search-input:hover , .search-input:active,
-.search-input:focus{
-  border: 2px solid  rgb(246 246 250);
-  border-radius: 5px;
-}
-
-
-
-.form-add{
-  max-width: 910px;
-
-  border-radius:2px;
   box-shadow: 1px 1px 8px rgba(46, 46, 56, 0.5);
 }
 
 
-input{
-  width: 80%;
-  border:none;
-  padding: 10px  15px;
-  background-color: rgb(245, 245, 245);
-  font-size:15px;
-  border-radius: 2px;
-}
-
-input:active,
-input:focus {
-  outline: none;
-  border: none;
-}
-mat-icon{
-  transition: all 350ms ease;
-}
-
-input.ng-invalid.ng-touched {
-  border-radius:5px;
-  border: 1px solid #ff0000;
-}
-
-.mat-icon:hover{
-  transform: scale(1.2);
-}
 
 
-.mat-grid-tile:nth-child(odd){
-  background: #333;
-  color:white;
-}
 
-.mat-grid-tile:nth-child(even){
-  background-color: rgb(255, 255, 255);
-}
-.mat-grid-tile:last-child{
-  border:none;
-  background: none;
-}
-.mat-grid-tile button{
+/*
+.grid-img-container button{
   margin:30px;
   display: inline-block;
   padding: 5px 22px;
-  background-color: #ffc26d;
-  color: #4e4e4e;
+  background-color: rgb(255, 255, 255);
+  color: #000000;
   border: none;
-  border-radius: 5px;
+  border-radius: 10%;
   font-weight: 700;
   line-height: 24px;
-  transition: all 550ms ease;
+  transition: all 350ms ease;
+}
+*/
+.grid-img-container button:hover{
+  background-color: #ffc26d;
+  color: #ffffff;
+  box-shadow: 1px 5px 5px rgba(46, 46, 56, 0.5);
 }
 
-.mat-grid-tile button:hover{
-  background: #ffffff;
-  color: #000000;
-
-  box-shadow: 4px 5px 8px rgba(46, 46, 56, 0.5);
-}
-
-h4{
-  margin-top:20px;
-  color: #cc0000;
-}
 
 @media (max-width: 768px){
-  input{
-    font-size:12px;
-  }
+
   .mat-grid-tile{
     font-size:12px ;
   }
-  .editar-viajes-section {
+  .agregar-section-container {
     display: block;
   }
-}
-
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .file-select {
@@ -186,43 +102,40 @@ img {
   content: '';
 }
 
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.inp-img-1, .inp-img-2, .inp-img-3{
+
+.inp-img-1, .inp-img-2, .inp-img-3, .inp-img-4 {
   background-color: transparent;
   border-radius: 10px;
-  padding: 10px;
-  width: 135px;
   color: transparent;
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  position: absolute;
+  width: 145px;
 }
 
+
 .inp-img-1::-webkit-file-upload-button, .inp-img-2::-webkit-file-upload-button,
-.inp-img-3::-webkit-file-upload-button{
+.inp-img-3::-webkit-file-upload-button, .inp-img-4::-webkit-file-upload-button{
   visibility: hidden;
 }
 
 .inp-img-1::before{
   content: "Guia Remitente";
-  color: #fff;
-  display: inline-block;
-  background: #00a4ff;
-  padding: 10px 22px;
-  outline: none;
-  white-space: nowrap;
-  -webkit-user-select: none;
-  cursor: pointer;
-  font-weight: 400;
-  border-radius: 2px;
-  box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
 }
 
 .inp-img-2::before{
   content: "Guia Transportista";
-  color: #fff;
+}
+
+.inp-img-3::before{
+  content: "Ticket Balanca";
+}
+
+.inp-img-4::before{
+  content: "Guia Extra";
+}
+
+
+.inp-img-4::before,.inp-img-3::before, .inp-img-2::before ,.inp-img-1::before{
+  color: white;
   display: inline-block;
   background: #00a4ff;
   padding: 10px 22px;
@@ -231,44 +144,61 @@ img {
   -webkit-user-select: none;
   cursor: pointer;
   font-weight: 400;
-  border-radius: 2px;
+  border-radius: 15px;
   box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
 }
 
-.inp-img-3::before {
-  content: "Ticket Balanza";
-  color: #fff;
-  display: inline-block;
-  background: #00a4ff;
-  padding: 10px 22px;
-  outline: none;
-  white-space: nowrap;
-  -webkit-user-select: none;
-  cursor: pointer;
-  font-weight: 400;
-  border-radius: 2px;
-  box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
-}
-
-.inp-img-1:focus, .inp-img-2:focus, .inp-img-3:focus {
+.inp-img-1:focus, .inp-img-2:focus, .inp-img-3:focus, .inp-img-4:focus{
   outline: none !important;
 
 }
-.inp-img-1:active::before, .inp-img-2:active::before, .inp-img-3:active::before {
+.inp-img-1:active::before, .inp-img-2:active::before, .inp-img-3:active::before, .inp-img-4:active::before {
   transform: scale(.9) translate(0px, 2px);
   box-shadow:  inset 4px 4px 5px 0px rgba(0, 0, 0, 0.20);
 
 }
 
-.btn-img-1{
-  background-color: #ffc26d;
-  border: none;
-  color: white;
-  width: 80px;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  margin: 10px;
-  padding: 10px;
-  transition: 0.3s all ease;
+
+label{
+  flex: 1;
+  margin-right: 10px;
+  margin-bottom: 0;
+  padding: 12px;
+  text-align: center;
+  background: #333;
+  color:white;
+  border-radius: 2px;
+  border-bottom: 1px solid white;
+}
+.p-calendar .p-inputtext{
+  padding: 0 0 0 100px!important;
+}
+.parent{
+  width: 100%;
+  height: 100%;
+  max-height: 643px;
+}
+.parent img {
+  object-fit: fill;
+  max-width: 100%;
+}
+
+img {
+  width: 100%;
+  height: 244px;
+}
+
+.grid-element{
+  width: 100%;
+  height: 100%;
+  background: lightgray;
+  border: 1px solid whitesmoke;
+}
+
+.inp-div{
+  justify-content: center;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  height: 100%;
 }

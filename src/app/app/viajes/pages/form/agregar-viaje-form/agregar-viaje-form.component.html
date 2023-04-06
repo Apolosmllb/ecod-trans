@@ -1,145 +1,185 @@
-
-
 <div class="add-container">
   <div class="add-article-title">
     <h3> Agregar viaje</h3>
-    <mat-progress-spinner mode="indeterminate" diameter="20" *ngIf="loading">
-    </mat-progress-spinner>
+    <p-progressSpinner *ngIf="loading"></p-progressSpinner>
   </div>
   <div class="agregar-section-container">
     <div class="add-form-container">
       <form [formGroup]="addForm" class="form-add">
-      <mat-grid-list cols="2" rowHeight="50px" >
-        <!------fecha------>
-        <mat-grid-tile>Fecha</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="fecha" matInput autocomplete="off">
-        </mat-grid-tile>
+        <div class="card" style="padding: 5px 5px 0 5px">
 
-        <!------noGuiaRemision------>
-        <mat-grid-tile >NoGuiaRemision</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="noGuiaRemision" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- fecha -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label>fecha</label>
+            <div style="flex: 1;">
+              <p-calendar
 
-        <!------guiaEdcotrans------>
-        <mat-grid-tile>guiaEdcotrans</mat-grid-tile>
-        <mat-grid-tile>
-          <input  formControlName="guiaEdcotrans" matInput autocomplete="off">
-        </mat-grid-tile>
+                [style]="{'width':'100%'}"
+                formControlName="fecha"
+                [showIcon]="true"
+                [dateFormat]="'yy-mm-dd'"
+                class="text-base text-color">
+              </p-calendar>
+            </div>
+          </div>
 
-        <!------guiaTerceros------>
-        <mat-grid-tile>guiaTerceros</mat-grid-tile>
-        <mat-grid-tile>
-          <input  formControlName="guiaTerceros" matInput autocomplete="off">
-        </mat-grid-tile>
-        <!------tracto------>
-        <mat-grid-tile>tracto</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="tracto" matInput autocomplete="off">
-        </mat-grid-tile>
 
-        <!------tolva------>
-        <mat-grid-tile>tolva</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="tolva" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- noGuiaRemision -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="noGuiaRemision">noGuiaRemision</label>
+            <div style="flex: 1;">
+              <input id="noGuiaRemision" type="text" pInputText formControlName="noGuiaRemision" class="w-full"/>
+            </div>
+          </div>
 
-        <!------conductor------>
-        <mat-grid-tile>conductor</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="conductor" matInput autocomplete="off">
-        </mat-grid-tile>
 
-        <!------ticket------>
-        <mat-grid-tile>ticket</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="ticket" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- guiaEdcotrans -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="guiaEdcotrans">guiaEdcotrans</label>
+            <div style="flex: 1;">
+              <input id="guiaEdcotrans" type="text" pInputText formControlName="guiaEdcotrans" class="w-full"/>
+            </div>
+          </div>
 
-        <!------pesoBruto------>
-        <mat-grid-tile>pesoBruto</mat-grid-tile>
-        <mat-grid-tile>
-          <input type="number" formControlName="pesoBruto" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- guiaTerceros -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="guiaTerceros">guiaTerceros</label>
+            <div style="flex: 1;">
+              <input id="guiaTerceros" type="text" pInputText formControlName="guiaTerceros" class="w-full"/>
+            </div>
+          </div>
 
-        <!------tara------>
-        <mat-grid-tile>tara</mat-grid-tile>
-        <mat-grid-tile>
-          <input type="number" formControlName="tara" matInput autocomplete="off">
-        </mat-grid-tile>
 
-        <!------pesoNeto------>
-        <mat-grid-tile>pesoNeto</mat-grid-tile>
-        <mat-grid-tile>
-          <input type="number" formControlName="pesoNeto" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- tracto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tracto">tracto</label>
+            <div style="flex: 1;">
+              <input id="tracto" type="text" pInputText formControlName="tracto" class="w-full"/>
+            </div>
+          </div>
 
-        <!------balCliente------>
-        <mat-grid-tile>balCliente</mat-grid-tile>
-        <mat-grid-tile>
-          <input type="number" formControlName="balCliente" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- tolva -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tolva">tolva</label>
+            <div style="flex: 1;">
+              <input id="tolva" type="text" pInputText formControlName="tolva" class="w-full"/>
+            </div>
+          </div>
 
-        <!------observacion------>
-        <mat-grid-tile>observacion</mat-grid-tile>
-        <mat-grid-tile>
-          <input formControlName="observacion" matInput autocomplete="off">
-        </mat-grid-tile>
+          <!-- conductor -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="conductor">conductor</label>
+            <div style="flex: 1;">
+              <input id="conductor" type="text" pInputText formControlName="conductor" class="w-full"/>
+            </div>
+          </div>
 
-        <!----Buttons----->
-        <mat-grid-tile [colspan]="2">
-          <button class="btn-form"       [disabled]="addForm.invalid"  (click)="addArticle() ">Send</button>
-          <button class="btn-form"  routerLink="/viajes">Cancel</button>
-        </mat-grid-tile>
-      </mat-grid-list>
-    </form>
+          <!-- ticket -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="ticket">ticket</label>
+            <div style="flex: 1;">
+              <input id="ticket" type="text" pInputText formControlName="ticket" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- pesoBruto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="pesoBruto">noGuiaRemision</label>
+            <div style="flex: 1;">
+              <input id="pesoBruto" type="text" pInputText formControlName="pesoBruto" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- tara -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tara">tara</label>
+            <div style="flex: 1;">
+              <input id="tara" type="text" pInputText formControlName="tara" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- pesoNeto -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="pesoNeto">pesoNeto</label>
+            <div style="flex: 1;">
+              <input id="pesoNeto" type="text" pInputText formControlName="pesoNeto" class="w-full"/>
+            </div>
+          </div>
+
+
+          <!-- balCliente -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="balCliente">balCliente</label>
+            <div style="flex: 1;">
+              <input id="balCliente" type="text" pInputText formControlName="balCliente" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- observacion -->
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="observacion">observacion</label>
+            <div style="flex: 1;">
+              <input id="observacion" type="text" pInputText formControlName="observacion" class="w-full"/>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div style="display: flex; justify-content: space-around; padding: 20px">
+            <p-button class="btn-form" [disabled]="addForm.invalid" (click)="addArticle() ">Send</p-button>
+            <p-button class="btn-form" routerLink="/viajes">Cancel</p-button>
+
+          </div>
+
+        </div>
+      </form>
     </div>
-    <div class="grid-img-container"  style="position: relative;">
-        <mat-grid-list cols="2" rowHeight="356px">
-          <mat-grid-tile
-            [colspan]="2"
-            [rowspan]="1"
-            style="background-color: lightgray;"
-           >
-            <div>
-              <input class="inp-img-1"
-                type="file" accept="image/png, image/jpeg"
-                     (change)="primeraImagenSeleccionada($event)
-                     ">
-              <img *ngIf="primeraImagen" [src]="primeraImagen" alt="Preview image">
-            </div>
-          </mat-grid-tile>
+    <div class="grid-img-container" style="display: flex; justify-content: center">
+      <div class="parent"
+           style="display: grid;
+           grid-template-columns: repeat(2, 1fr);
+           grid-template-rows: repeat(2, 1fr);
+           grid-column-gap: 0px;
+           grid-row-gap: 0px;
+           width: 100%;
+           height: 688px">
 
-          <mat-grid-tile
-            [colspan]="1"
-            [rowspan]="1"
-            style="background-color: lightgray;"
-          >
-            <div>
-              <input class="inp-img-2"
-                type="file" accept="image/png, image/jpeg"
-                     (change)="segundaImagenSeleccionada($event)">
-              <img *ngIf="segundaImagen" [src]="segundaImagen" alt="Preview image">
-            </div>
-          </mat-grid-tile>
-          <mat-grid-tile
-            [colspan]="1"
-            [rowspan]="1"
-            style="background-color: lightgray;"
-          >
-            <div>
-              <input class="inp-img-3"
-                type="file" accept="image/png, image/jpeg"
-                     (change)="terceraImagenSeleccionada($event)">
+        <div style="grid-area: 1 / 1 / 2 / 2;" class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="primeraImagenSeleccionada($event)">
+            <img *ngIf="primeraImagen" [src]="primeraImagen" alt="Preview image">
+          </div>
+        </div>
+
+        <div style=" grid-area: 1 / 2 / 2 / 3;" class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-1 " type="file" accept="image/png, image/jpeg" (change)="segundaImagenSeleccionada($event)">
+            <img *ngIf="segundaImagen" [src]="segundaImagen" alt="Preview image">
+          </div>
+        </div>
+
+        <div style="grid-area: 2 / 1 / 3 / 2;"  class="grid-element">
+          <div class="inp-div">
+            <input class="inp-img-3  " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
+            <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
+          </div>
+        </div>
+
+        <div style="grid-area: 2 / 2 / 3 / 3; "  class="grid-element">
+          <div class="inp-div">
+              <input class="inp-img-4 " type="file" accept="image/png, image/jpeg" (change)="terceraImagenSeleccionada($event)">
               <img *ngIf="terceraImagen" [src]="terceraImagen" alt="Preview image">
-            </div>
-          </mat-grid-tile>
-      </mat-grid-list>
+          </div>
+        </div>
+
+
+      </div>
     </div>
   </div>
 
-  <ng-template [ngIf]="addForm.invalid ">
+  <ng-template [ngIf]="addForm.invalid">
     <h4>*Campos Requeridos</h4>
   </ng-template>
 </div>
+

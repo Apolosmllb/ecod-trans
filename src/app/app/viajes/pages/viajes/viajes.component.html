@@ -1,123 +1,101 @@
 <div class="table-wrapper">
-  <h3>Viajes</h3>
 
-  <div class="actions">
-    <button routerLink="/agregar-viaje">
-      <div> agregar </div>
-      <div> <mat-icon>add_circle_outline</mat-icon> </div>
-    </button>
+
+  <div style="margin: 0 1px; display: flex; align-items: center; justify-content: space-between">
+    <h2>TABLA VIAJES</h2>
+    <p-button
+      label="Agregar Viaje"
+      icon="pi pi-plus"
+      styleClass="p-button-sm"
+      routerLink="/agregar-viaje"
+    ></p-button>
   </div>
 
+  <div class="card">
+    <p-table
+      styleClass="p-datatable-gridlines"
+      [value]="dataSource"
+      [paginator]="dataSource.length > 0"
+      [rows]="10"
+      [showCurrentPageReport]="true"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      currentPageReportTemplate="Viajes {first} al {last} de {totalRecords} Viajes"
+      [rowsPerPageOptions]="[10, 20, 30]"
+    >
+      <ng-template pTemplate="header">
+        <tr  style="font-size: 13px">
+          <th>id</th>
+          <th>fecha</th>
+          <th>empresaRuc</th>
+          <th>Guia Remisióc</th>
+          <th>Guia Edcotrans</th>
+          <th>Guía Terceros</th>
+          <th>tracto</th>
+          <th>tolva</th>
+          <th>conductor</th>
+          <th>ticket</th>
+          <th>pesoBruto</th>
+          <th>tara</th>
+          <th>Peso Neto</th>
+          <th>Bal Cliente</th>
+          <th>Observación</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-dataSource let-rowIndex="rowIndex">
+        <tr  style="font-size: 13px">
+          <td>{{rowIndex + 1}}</td>
+          <td>{{ dataSource.fecha }}</td>
+          <td>{{ dataSource.empresaRuc }}</td>
+          <td>{{ dataSource.noGuiaRemision }}</td>
+          <td>{{ dataSource.guiaEdcotrans }}</td>
+          <td>{{ dataSource.guiaTerceros }}</td>
+          <td>{{ dataSource.tracto }}</td>
+          <td>{{ dataSource.tolva }}</td>
+          <td>{{ dataSource.conductor }}</td>
+          <td>{{ dataSource.ticket }}</td>
+          <td>{{ dataSource.pesoBruto }}</td>
+          <td>{{ dataSource.tara }}</td>
+          <td>{{ dataSource.pesoNeto }}</td>
+          <td>{{ dataSource.balCliente }}</td>
+          <td>{{ dataSource.observacion }}</td>
+          <td style="width: 7%" >
+          <div style="display: flex; justify-content: center; gap: 2px">
+            <p-button icon="pi pi-file-edit"
+                      styleClass="p-button-rounded
+                      p-button-info"
+                      (click)="Editar(dataSource)">
+            </p-button>
+            <p-button icon="pi pi-trash"
+                      styleClass="p-button-rounded
+                      p-button-danger"
+                      (click)="EliminarViaje(dataSource.id)"
+            >
 
-
-
-  <mat-progress-bar mode="indeterminate"  *ngIf="loading">
-  </mat-progress-bar>
-
-  <div class="table-container">
-  <!-- Data Table -->
-  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
-    <!--ID-->
-    <ng-container matColumnDef="index">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Index</th>
-      <td mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}</td>
-    </ng-container>
-
-    <!--Fecha-->
-    <ng-container matColumnDef="fecha">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
-      <td mat-cell *matCellDef="let element">{{ element.fecha }}</td>
-    </ng-container>
-    <!--EmpresaRuc-->
-    <ng-container matColumnDef="empresaRuc">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header> Empresa Ruc</th>
-      <td mat-cell *matCellDef="let element">{{ element.empresaRuc }}</td>
-    </ng-container>
-    <!--noGuiaRemision-->
-    <ng-container matColumnDef="noGuiaRemision">
-      <th mat-header-cell *matHeaderCellDef>Guia Remisión</th>
-      <td mat-cell *matCellDef="let element">{{ element.noGuiaRemision }}</td>
-    </ng-container>
-    <!--guiaEdcotrans-->
-    <ng-container matColumnDef="guiaEdcotrans">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Guia Edcotrans</th>
-      <td mat-cell *matCellDef="let element">{{ element.guiaEdcotrans }}</td>
-    </ng-container>
-
-    <!--guiaTerceros-->
-    <ng-container matColumnDef="guiaTerceros">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Guia Terceros</th>
-      <td mat-cell *matCellDef="let element">{{ element.guiaTerceros}}</td>
-    </ng-container>
-    <!--tracto-->
-    <ng-container matColumnDef="tracto">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Tracto</th>
-      <td mat-cell *matCellDef="let element">{{ element.tracto }}</td>
-    </ng-container>
-    <!--tolva-->
-    <ng-container matColumnDef="tolva">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Tolva</th>
-      <td mat-cell *matCellDef="let element">{{ element.tolva }}</td>
-    </ng-container>
-    <!--conductor-->
-    <ng-container matColumnDef="conductor">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Conductor</th>
-      <td mat-cell *matCellDef="let element">{{ element.conductor }}</td>
-    </ng-container>
-    <!--ticket-->
-    <ng-container matColumnDef="ticket">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Ticket</th>
-      <td mat-cell *matCellDef="let element">{{ element.ticket }}</td>
-    </ng-container>
-    <!--pesoBruto-->
-    <ng-container matColumnDef="pesoBruto">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Peso Bruto</th>
-      <td mat-cell *matCellDef="let element">{{ element.pesoBruto }}</td>
-    </ng-container>
-    <!--tara-->
-    <ng-container matColumnDef="tara">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Tara</th>
-      <td mat-cell *matCellDef="let element">{{ element.tara }}</td>
-    </ng-container>
-    <!--pesoNeto-->
-    <ng-container matColumnDef="pesoNeto">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Peso Neto</th>
-      <td mat-cell *matCellDef="let element">{{ element.pesoNeto }}</td>
-    </ng-container>
-    <!--balCliente-->
-    <ng-container matColumnDef="balCliente">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Bal Cliente</th>
-      <td mat-cell *matCellDef="let element">{{ element.balCliente }}</td>
-    </ng-container>
-    <!--observacion-->
-    <ng-container matColumnDef="observacion">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Observacion</th>
-      <td mat-cell *matCellDef="let element">{{ element.observacion }}</td>
-    </ng-container>
-
-    <!--Acciones--->
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef> Acciones</th>
-      <td mat-cell *matCellDef="let element" class="acciones">
-        <a  (click)="Editar(element)"><mat-icon>edit</mat-icon></a>
-        <a  (click)="EliminarViaje(element.id)"><mat-icon>delete_forever</mat-icon></a>
-        <a (click)="generatePDF(element)"><mat-icon>picture_as_pdf</mat-icon></a>
-
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns" [ngClass]="{'editable-row': viajeData.id === row.id}"></tr>
-  </table>
-    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+            </p-button>
+            <p-button icon="pi pi-file-pdf"
+                      styleClass="p-button-rounded
+                      p-button-danger
+                      p-button-text
+                      p-button-raised"
+                      (click)="generatePDF(dataSource)"
+            >
+            </p-button>
+          </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
 
   </div>
-  <ng-container *ngIf="dataSource.data.length==0">
-    <div class="tabla-vacia">
 
-      <mat-icon>info</mat-icon>
-      Contenido Vacio
+  <ng-container *ngIf="dataSource.length==0">
+    <div class="tabla-vacia" >
+      <i class="pi pi-info-circle"></i> Contenido Vacio
     </div>
   </ng-container>
+
+
+
 
 </div>

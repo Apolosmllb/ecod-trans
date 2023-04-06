@@ -1,19 +1,16 @@
 import { Component } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ViajesService} from "../../../../viajes/services/viajes.service";
-import {MatSnackBar} from "@angular/material/snack-bar";
 import {Router} from "@angular/router";
-import {Viaje} from "../../../../viajes/model/viaje";
-import {Tile} from "../../../../viajes/pages/form/editar-viaje-form/editar-viaje-form.component";
 import {Liquidacion} from "../../../model/liquidacion";
 import {LiquidacionesService} from "../../../services/liquidaciones.service";
-import {catchError, Observable, retry} from "rxjs";
 
 @Component({
   selector: 'app-editar-liquidaciones-form',
   templateUrl: './editar-liquidaciones-form.component.html',
   styleUrls: ['./editar-liquidaciones-form.component.css']
 })
+
+
 export class EditarLiquidacionesFormComponent {
   tm_response!:string | undefined;
   numViajes!: number | undefined;
@@ -23,9 +20,21 @@ export class EditarLiquidacionesFormComponent {
   errorMessage: string = '';
   idLiquidacion:number | undefined = 0;
   inputValue = '';
+
+  depositoDetraccionOptions: any[] = [
+    {label: 'No', value: 'No'},
+    {label: 'SI', value: 'SI'}
+  ];
+  estadoFacturaOptions: any[] = [
+    {label: 'PAGADO', value: 'PAGADO'},
+    {label: 'PENDIENTE', value: 'PENDIENTE'}
+  ];
+
+
+
+
   constructor(private formBuilder: FormBuilder,
               private service:LiquidacionesService,
-              private _snackBar: MatSnackBar,
               private router: Router)
   {
     this.updateForm = this.formBuilder.group({
@@ -54,7 +63,18 @@ export class EditarLiquidacionesFormComponent {
       facturacion_cliente: [''],
       numero_factura: [''],
       cuenta_bancaria: [''],
-    })
+    });
+    this.updateForm.get('fecha')?.disable();
+    this.updateForm.get('ruc')?.disable();
+    this.updateForm.get('razon_social')?.disable();
+    this.updateForm.get('no_viajes')?.disable();
+    this.updateForm.get('tm')?.disable();
+    this.updateForm.get('igv')?.disable();
+    this.updateForm.get('total_liquidacion')?.disable();
+    this.updateForm.get('detraccion')?.disable();
+    this.updateForm.get('total_depositar')?.disable();
+    this.updateForm.get('saldo')?.disable();
+    this.updateForm.get('deuda_detraccion')?.disable();
   }
   ngOnInit() {
     this.findArticle();
@@ -64,8 +84,8 @@ export class EditarLiquidacionesFormComponent {
     this.updateForm.get('descuento_combustible')?.valueChanges.subscribe(() => this.updateDependentFields());
     this.updateForm.get('abono')?.valueChanges.subscribe(() => this.updateDependentFields());
 
-
     this.updateForm.get('deposito_detraccion')?.valueChanges.subscribe(() => this.updateDependentFields());
+
 
 
   }
@@ -103,84 +123,84 @@ export class EditarLiquidacionesFormComponent {
     }
     if (this.idLiquidacion != null) {
       this.service.update(this.idLiquidacion, liquidacionUpdate).subscribe(data => {
-
-          this.successfulMessage('updated');
-          this.router.navigate(['/liquidaciones']);
+         this.router.navigate(['/liquidaciones']);
         },
         (error) => {
           this.errorMessage = error.message;
-          this.failedMessage('error');
           this.loading = false;
         })
     }
   }
 
-      findArticle(){
-        let id=localStorage.getItem("id");
+  findArticle(){
+    let id=localStorage.getItem("id");
 
-        this.service.getById(Number(id)).subscribe(
-          Liquidacion => {
-            console.log(Liquidacion),
-            this.idLiquidacion = Liquidacion.id,
-              this._ruc = Liquidacion.ruc,
-              this.getTM(this._ruc),
-              this._getNViajes(this._ruc),
-              this.updateForm.setValue({
-                id: Liquidacion.id,
-                fecha: Liquidacion.fecha,
-                ruc: Liquidacion.ruc,
-                razon_social: Liquidacion.razon_social,
-                no_viajes: [0],
-                tm: [0],
-                precio_tm: Liquidacion.precio_tm,
-                subtotal: Liquidacion.subtotal,
-                igv: Liquidacion.igv,
-                total: Liquidacion.total,
-                detraccion: Liquidacion.detraccion,
-                deposito_detraccion: Liquidacion.deposito_detraccion,
-                total_depositar: Liquidacion.total_depositar,
-                tipo: Liquidacion.tipo,
-                serie: Liquidacion.serie,
-                numero: Liquidacion.numero,
-                descuento_combustible: Liquidacion.descuento_combustible,
-                total_liquidacion: Liquidacion.total_liquidacion,
-                abono: Liquidacion.abono,
-                saldo: Liquidacion.saldo,
-                deuda_detraccion: Liquidacion.deuda_detraccion,
-                estado_factura: Liquidacion.estado_factura,
-                facturacion_cliente: Liquidacion.facturacion_cliente,
-                numero_factura: Liquidacion.numero_factura,
-                cuenta_bancaria: Liquidacion.cuenta_bancaria,
+    this.service.getById(Number(id)).subscribe(
+      Liquidacion => {
+        console.log(Liquidacion),
+          this.idLiquidacion = Liquidacion.id,
+          this._ruc = Liquidacion.ruc,
+          this.getTM(this._ruc),
+          this._getNViajes(this._ruc),
+          this.updateForm.setValue({
+            id: Liquidacion.id,
+            fecha: Liquidacion.fecha,
+            ruc: Liquidacion.ruc,
+            razon_social: Liquidacion.razon_social,
+            no_viajes: [0],
+            tm: [0],
+            precio_tm: Liquidacion.precio_tm,
+            subtotal: Liquidacion.subtotal,
+            igv: Liquidacion.igv,
+            total: Liquidacion.total,
+            detraccion: Liquidacion.detraccion,
+            deposito_detraccion: Liquidacion.deposito_detraccion,
+            total_depositar: Liquidacion.total_depositar,
+            tipo: Liquidacion.tipo,
+            serie: Liquidacion.serie,
+            numero: Liquidacion.numero,
+            descuento_combustible: Liquidacion.descuento_combustible,
+            total_liquidacion: Liquidacion.total_liquidacion,
+            abono: Liquidacion.abono,
+            saldo: Liquidacion.saldo,
+            deuda_detraccion: Liquidacion.deuda_detraccion,
+            estado_factura: Liquidacion.estado_factura,
+            facturacion_cliente: Liquidacion.facturacion_cliente,
+            numero_factura: Liquidacion.numero_factura,
+            cuenta_bancaria: Liquidacion.cuenta_bancaria,
 
-              },)
-            this.loading = false;
-          },
-          (error) => {
-            this.errorMessage = error.message;
-            this.failedMessage('error');
-            this.loading = false;
-            this.inputValue = '';
-          },
-        )
-      }
+          },)
+        this.loading = false;
+      },
+      (error) => {
+        this.errorMessage = error.message;
+        this.loading = false;
+        this.inputValue = '';
+      },
+    )
+  }
 
 
   getTM(ruc: string) {
-    this.service.getTmByRuc(ruc).subscribe(
-      (tm) => {
-        this.tm_response = tm.totalPesoNeto;
+    if(ruc != null) {
+      this.service.getTmByRuc(ruc).subscribe(
+        (tm) => {
+          if(tm) {
+            this.tm_response = tm.totalPesoNeto;
 
-        // Check if the 'tm' control exists before setting its value
-        if (this.updateForm.get('tm')) {
-          this.updateForm.get('tm')?.setValue(this.tm_response);
-        } else {
-          console.error('Form control "tm" not found.');
+            // Check if the 'tm' control exists before setting its value
+            if (this.updateForm.get('tm')) {
+              this.updateForm.get('tm')?.setValue(this.tm_response);
+            } else {
+              console.error('Form control "tm" not found.');
+            }
+          }
+        },
+        (error) => {
+          console.error('Error fetching TM:', error);
         }
-      },
-      (error) => {
-        console.error('Error fetching TM:', error);
-      }
-    );
+      );
+    }
   }
 
   _getNViajes(ruc: string) {
@@ -204,19 +224,7 @@ export class EditarLiquidacionesFormComponent {
 
 
 
-  successfulMessage(text: string) {
-    this._snackBar.open(`Liquidación Actualizada Correctamente`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-  failedMessage(text: string) {
-    this._snackBar.open(`${this.errorMessage}`,'', {
-      duration: 1000,
-      verticalPosition: 'top',
-      politeness:'polite'
-    });
-  }
+
 
   updateDependentFields() {
     const tm = this.updateForm.get('tm')?.value ?? 0;
@@ -235,7 +243,7 @@ export class EditarLiquidacionesFormComponent {
     const total_liquidacion = parseFloat((total_depositar - descuento_combustible).toFixed(decimalPlaces));
     const saldo = Math.round((total_liquidacion - abono));
 
-    const depositoDetraccion = this.updateForm.get('depositoDetraccion')?.value ?? 'NO';
+    const depositoDetraccion = this.updateForm.get('deposito_detraccion')?.value ?? 'NO';
     const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : detraccion;
     this.updateForm.get('deuda_detraccion')?.setValue(deudaDetraccion);
 
@@ -253,4 +261,3 @@ export class EditarLiquidacionesFormComponent {
   }
 
 }
-

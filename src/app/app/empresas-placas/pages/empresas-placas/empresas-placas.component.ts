@@ -1,14 +1,11 @@
 import {Component, ViewChild} from '@angular/core';
 import {Liquidacion} from "../../../liquidaciones_/model/liquidacion";
-import {MatTableDataSource} from "@angular/material/table";
 import {NgForm} from "@angular/forms";
-import {MatPaginator} from "@angular/material/paginator";
-import {MatSort} from "@angular/material/sort";
 import {LiquidacionesService} from "../../../liquidaciones_/services/liquidaciones.service";
 import {Router} from "@angular/router";
-import {MatSnackBar} from "@angular/material/snack-bar";
 import {EmpresasPlacasService} from "../../services/empresas-placas.service";
 import * as XLSX from 'xlsx';
+import {EmpresasPlacas} from "../../model/empresas-placas";
 @Component({
   selector: 'app-empresas-placas',
   templateUrl: './empresas-placas.component.html',
@@ -16,45 +13,26 @@ import * as XLSX from 'xlsx';
 })
 export class EmpresasPlacasComponent {
   selectedFileName!: string | null;
-
-
-  resul: any = {};
-
+  uploadedFiles: any[] = [];
+  result: any = {};
   liquidacionData: Liquidacion;
-  dataSource: MatTableDataSource<any>;
+  dataSource: EmpresasPlacas[] = [];
   errorMessage:string = '';
   loading:boolean = false;
 
-  color_pendiente: string = 'red';
-  color_pagado: string = 'lightGreen';
-
-
-  displayedColumns: string[] = [ 'index', 'ruc', 'razon_social', 'tracto', 'tolva', 'acciones'];
-
-  @ViewChild('liquidacionesForm', {static: false})
-  studentForm!: NgForm;
-
-  @ViewChild(MatPaginator, {static: true})
-  paginator!: MatPaginator;
-
-  @ViewChild(MatSort)
-  sort!: MatSort;
-
-  constructor(private service: EmpresasPlacasService, private router: Router,
-              private _snackBar: MatSnackBar,) {
+  constructor(private service: EmpresasPlacasService,
+              private router: Router
+  ) {
     this.liquidacionData = {} as Liquidacion;
-    this.dataSource = new MatTableDataSource<any>();
-
   }
   ngOnInit(): void {
-    this.dataSource.paginator = this.paginator;
     this.getAllLiquidaciones();
   }
   getAllLiquidaciones() {
-    console.log(this.dataSource.data.length);
+    console.log(this.dataSource.length);
     this.loading = true;
     this.service.getAll().subscribe((response: any) => {
-      this.dataSource.data = response;
+      this.dataSource = response;
       this.loading = false;
     });
   }
@@ -66,52 +44,21 @@ export class EmpresasPlacasComponent {
     this.loading = true;
 
     this.service.delete(id).subscribe(data => {
-        this.successfulMessage('deleted');
         this.getAllLiquidaciones();
       },
       (error) => {
-        this.errorMessage = error.message;
-        this.failedMessage('error');
         this.loading = false;
       },
     )
   }
 
-  getColor(estado_factura: string): string {
-    if (estado_factura === 'PENDIENTE') {
-      return 'lightpink';
-    } else if (estado_factura === 'PAGADO') {
-      return 'lightblue';
-    }else {
-      return 'white';
-    }
-  }
-
-  successfulMessage1(text: string) {
-    this._snackBar.open(`Datos importados con exito`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-
-  successfulMessage(text: string) {
-    this._snackBar.open(`Liquidación eliminado exitosamente`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-  failedMessage(text: string) {
-    this._snackBar.open(`${this.errorMessage}`, '', {
-      duration: 2000,
-      horizontalPosition: 'right',
-    });
-  }
-
-  onFileChange(event: any): void {
+  onUpload(event: any): void {
     const file: File = event.target.files[0];
     this.selectedFileName = file ? file.name : null;
     this.importExcel(file);
   }
+
+
 
 
   importExcel(file: File): void {
@@ -133,32 +80,25 @@ export class EmpresasPlacasComponent {
         dataArray.push(obj);
       }
 
-      this.resul = {
+      this.result = {
         "array": dataArray
       };
 
-      console.log(this.resul);
+      console.log(this.result);
     };
 
     reader.readAsArrayBuffer(file);
   }
 
-
   subirDatosMasivos() {
-
-      this.service.importData(this.resul).subscribe(data => {
-          console.log(this.resul)
-          this.successfulMessage1('added');
-          this.getAllLiquidaciones();
-        },
-        (error) => {
-          this.errorMessage = error.message;
-          this.failedMessage('error');
-          this.loading = false;
-        },)
-
-
-
+    this.service.importData(this.result).subscribe(data => {
+        console.log(this.result)
+        this.getAllLiquidaciones();
+      },
+      (error) => {
+        this.errorMessage = error.message;
+        this.loading = false;
+      },)
   }
 
 }
