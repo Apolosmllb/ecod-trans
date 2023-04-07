@@ -6,6 +6,7 @@
     <div class="navbar-links" >
       <a *ngFor="let option of options"
          [routerLink]="option.path">{{ option.title }}</a>
+      <p-button (click)="cerrarSesion()">cerrar</p-button>
     </div>
   </div>
 </nav>
