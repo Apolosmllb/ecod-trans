@@ -46,6 +46,7 @@ import {TieredMenuModule} from "primeng/tieredmenu";
 import { RolesDirective } from './app/shared/directives/roles.directive';
 import { ErrorComponent } from './app/utils/error/error.component';
 import {MenuModule} from "primeng/menu";
+import {TriStateCheckboxModule} from "primeng/tristatecheckbox";
 
 
 
@@ -71,35 +72,36 @@ import {MenuModule} from "primeng/menu";
     ErrorComponent,
 
   ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    RouterOutlet,
-    ReactiveFormsModule,
-    CommonModule,
-    HttpClientModule,
-    FormsModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    ToastModule,
-    FileUploadModule,
-    CalendarModule,
-    ProgressSpinnerModule,
-    InputTextModule,
-    DropdownModule,
-    TreeSelectModule,
-    InputNumberModule,
-    PanelModule,
-    CheckboxModule,
-    SidebarModule,
-    MenubarModule,
-    ToolbarModule,
-    RippleModule,
-    TieredMenuModule,
-    MenuModule
-  ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        RouterOutlet,
+        ReactiveFormsModule,
+        CommonModule,
+        HttpClientModule,
+        FormsModule,
+        TableModule,
+        ButtonModule,
+        TagModule,
+        ToastModule,
+        FileUploadModule,
+        CalendarModule,
+        ProgressSpinnerModule,
+        InputTextModule,
+        DropdownModule,
+        TreeSelectModule,
+        InputNumberModule,
+        PanelModule,
+        CheckboxModule,
+        SidebarModule,
+        MenubarModule,
+        ToolbarModule,
+        RippleModule,
+        TieredMenuModule,
+        MenuModule,
+        TriStateCheckboxModule
+    ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: JWTInterceptorInterceptor, multi: true },
   ],

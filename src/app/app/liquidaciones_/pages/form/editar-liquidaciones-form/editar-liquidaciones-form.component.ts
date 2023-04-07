@@ -12,6 +12,10 @@ import {LiquidacionesService} from "../../../services/liquidaciones.service";
 
 
 export class EditarLiquidacionesFormComponent {
+  total   = 0.0;
+  updatingDetraccion = true;
+  detraccionCalculada = 0;
+
   tm_response!:string | undefined;
   numViajes!: number | undefined;
   _ruc!: string;
@@ -44,7 +48,9 @@ export class EditarLiquidacionesFormComponent {
       subtotal: [''],
       igv: [''],
       total: [''],
-      detraccion: [''],
+      detraccion:  [{ value: 0, disabled: true }, Validators.required],
+
+      detraccion_rate: [''],
       deposito_detraccion: ['No'],
       total_depositar: [''],
       tipo: [''],
@@ -60,55 +66,42 @@ export class EditarLiquidacionesFormComponent {
       numero_factura: [''],
       cuenta_bancaria: [''],
     });
-    this.updateForm.get('fecha')?.disable();
-    this.updateForm.get('ruc')?.disable();
-    this.updateForm.get('razon_social')?.disable();
-    this.updateForm.get('no_viajes')?.disable();
-    this.updateForm.get('tm')?.disable();
-    this.updateForm.get('igv')?.disable();
-    this.updateForm.get('total_liquidacion')?.disable();
-    this.updateForm.get('detraccion')?.disable();
-    this.updateForm.get('total_depositar')?.disable();
-    this.updateForm.get('saldo')?.disable();
-    this.updateForm.get('deuda_detraccion')?.disable();
-    this.updateForm.get('subtotal')?.disable();
-    this.updateForm.get('total')?.disable();
+
   }
   ngOnInit() {
     this.findArticle();
-    this.updateForm.get('no_viajes')?.valueChanges.subscribe(() => this.updateDependentFields());
-    this.updateForm.get('tm')?.valueChanges.subscribe(() => this.updateDependentFields());
     this.updateForm.get('precio_tm')?.valueChanges.subscribe(() => this.updateDependentFields());
-    this.updateForm.get('descuento_combustible')?.valueChanges.subscribe(() => this.updateDependentFields());
-    this.updateForm.get('abono')?.valueChanges.subscribe(() => this.updateDependentFields());
-    this.updateForm.get('deposito_detraccion')?.valueChanges.subscribe(() => this.updateDependentFields());
+
+
+
   }
 
   updateArticle () {
     this.loading = true;
     const id = 0;
+    console.log(this.updateForm.value.detraccion);
     const liquidacionUpdate: Liquidacion = {
       id: this.updateForm.value.id,
-      fecha: this.updateForm.getRawValue().fecha,
-      ruc: this.updateForm.getRawValue().ruc,
-      razon_social: this.updateForm.getRawValue().razon_social,
-      no_viajes: this.updateForm.getRawValue().no_viajes,
-      tm: this.updateForm.getRawValue().tm,
+      fecha: this.updateForm.value.fecha,
+      ruc: this.updateForm.value.ruc,
+      razon_social: this.updateForm.value.razon_social,
+      no_viajes: this.updateForm.value.no_viajes,
+      tm: this.updateForm.value.tm,
       precio_tm: this.updateForm.value.precio_tm,
-      subtotal: this.updateForm.getRawValue().subtotal,
-      igv: this.updateForm.getRawValue().igv,
-      total: (this.updateForm.getRawValue().total),
+      subtotal: this.updateForm.value.subtotal,
+      igv: this.updateForm.value.igv,
+      total: (this.updateForm.value.total),
       detraccion: (this.updateForm.getRawValue().detraccion),
       deposito_detraccion: this.updateForm.value.deposito_detraccion,
-      total_depositar: this.updateForm.getRawValue().total_depositar,
+      total_depositar: this.updateForm.value.total_depositar,
       tipo: this.updateForm.value.tipo,
       serie: this.updateForm.value.serie,
       numero: this.updateForm.value.numero,
       descuento_combustible: this.updateForm.value.descuento_combustible,
-      total_liquidacion:(this.updateForm.getRawValue().total_liquidacion) ,
+      total_liquidacion:(this.updateForm.value.total_liquidacion) ,
       abono: this.updateForm.value.abono,
-      saldo: (this.updateForm.getRawValue().saldo),
-      deuda_detraccion: this.updateForm.getRawValue().deuda_detraccion,
+      saldo: (this.updateForm.value.saldo),
+      deuda_detraccion: this.updateForm.value.deuda_detraccion,
       estado_factura: this.updateForm.value.estado_factura,
       facturacion_cliente: this.updateForm.value.facturacion_cliente,
       numero_factura: this.updateForm.value.numero_factura,
@@ -125,8 +118,8 @@ export class EditarLiquidacionesFormComponent {
     }
   }
 
-  findArticle(){
-    let id=localStorage.getItem("idLiquidacion");
+  findArticle() {
+    let id = localStorage.getItem("idLiquidacion");
     this.service.getById(Number(id)).subscribe(
       Liquidacion => {
         console.log(Liquidacion),
@@ -134,35 +127,40 @@ export class EditarLiquidacionesFormComponent {
           this._ruc = Liquidacion.ruc,
           this.getTM(this._ruc),
           this._getNViajes(this._ruc),
-          this.updateForm.setValue({
-            id: Liquidacion.id,
-            fecha: Liquidacion.fecha,
-            ruc: Liquidacion.ruc,
-            razon_social: Liquidacion.razon_social,
-            no_viajes:[0],
-            tm: [0],
-            precio_tm: Liquidacion.precio_tm,
-            subtotal: Liquidacion.subtotal,
-            igv: Liquidacion.igv,
-            total: Liquidacion.total,
-            detraccion: Liquidacion.detraccion,
-            deposito_detraccion: Liquidacion.deposito_detraccion,
-            total_depositar: Liquidacion.total_depositar,
-            tipo: Liquidacion.tipo,
-            serie: Liquidacion.serie,
-            numero: Liquidacion.numero,
-            descuento_combustible: Liquidacion.descuento_combustible,
-            total_liquidacion: Liquidacion.total_liquidacion,
-            abono: Liquidacion.abono,
-            saldo: Liquidacion.saldo,
-            deuda_detraccion: Liquidacion.deuda_detraccion,
-            estado_factura: Liquidacion.estado_factura,
-            facturacion_cliente: Liquidacion.facturacion_cliente,
-            numero_factura: Liquidacion.numero_factura,
-            cuenta_bancaria: Liquidacion.cuenta_bancaria,
+          this.calcularDetraccion(); // Calcular detracción una vez al cargar el formulario
+          this.loading = false;
+        this.updateForm.get('detraccion')?.patchValue(Liquidacion.detraccion);
+        // Agrega esta línea
+        this.updateForm.setValue({
+          id: Liquidacion.id,
+          fecha: Liquidacion.fecha,
+          ruc: Liquidacion.ruc,
+          razon_social: Liquidacion.razon_social,
+          no_viajes: [0],
+          tm: [0],
+          precio_tm: Liquidacion.precio_tm,
+          subtotal: Liquidacion.subtotal,
+          igv: Liquidacion.igv,
+          total: Liquidacion.total,
+          detraccion: Liquidacion.detraccion,
 
-          },);
-        console.log("Después de asignar no_viajes:", Liquidacion.no_viajes);
+          detraccion_rate: [true],
+          deposito_detraccion: Liquidacion.deposito_detraccion,
+          total_depositar: Liquidacion.total_depositar,
+          tipo: Liquidacion.tipo,
+          serie: Liquidacion.serie,
+          numero: Liquidacion.numero,
+          descuento_combustible: Liquidacion.descuento_combustible,
+          total_liquidacion: Liquidacion.total_liquidacion,
+          abono: Liquidacion.abono,
+          saldo: Liquidacion.saldo,
+          deuda_detraccion: Liquidacion.deuda_detraccion,
+          estado_factura: Liquidacion.estado_factura,
+          facturacion_cliente: Liquidacion.facturacion_cliente,
+          numero_factura: Liquidacion.numero_factura,
+          cuenta_bancaria: Liquidacion.cuenta_bancaria,
+        },);
+
         this.loading = false;
       },
       (error) => {
@@ -171,6 +169,80 @@ export class EditarLiquidacionesFormComponent {
         this.inputValue = '';
       },
     )
+  }
+
+
+
+  updateDependentFields() {
+    const decimalPlaces = 2;
+    const tm = this.updateForm.get('tm')?.value ?? 0;
+    const precio_tm = this.updateForm.get('precio_tm')?.value ?? 0;
+    const descuento_combustible = this.updateForm.get('descuento_combustible')?.value ?? 0;
+    const abono = this.updateForm.get('abono')?.value ?? 0;
+    const subtotal = parseFloat((tm * precio_tm).toFixed(decimalPlaces));
+    const igv = parseFloat((0.18 * subtotal).toFixed(decimalPlaces));
+    this.total  = parseFloat((subtotal + igv).toFixed(decimalPlaces));
+    const detraccionRate = this.updateForm.get('detraccion_rate')?.value ?? false;
+
+
+    const detraccion = detraccionRate ? Math.round((this.total  * 0.04)) : this.updateForm.get('detraccion')?.value;
+    this.updateForm.patchValue({detraccion: detraccion});
+
+
+    this.updatingDetraccion = true;
+    this.updateForm.patchValue({detraccion: detraccion});
+
+
+
+    const total_depositar = parseFloat((this.total  - detraccion).toFixed(decimalPlaces));
+    const total_liquidacion = parseFloat((total_depositar - descuento_combustible).toFixed(decimalPlaces));
+    const saldo = Math.round((total_liquidacion - abono));
+    const depositoDetraccion = this.updateForm.get('deposito_detraccion')?.value ?? 'NO';
+    const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : detraccion;
+
+    this.updateForm.get('deuda_detraccion')?.setValue(deudaDetraccion);
+    this.updateForm.get('subtotal')?.setValue(subtotal);
+    this.updateForm.get('igv')?.setValue(igv);
+    this.updateForm.get('total')?.setValue(this.total );
+
+
+    this.updateForm.get('total_depositar')?.setValue(total_depositar);
+    this.updateForm.get('total_liquidacion')?.setValue(total_liquidacion);
+
+    this.updateForm.get('saldo')?.setValue(saldo);
+
+
+  }
+
+  detraccion(){
+
+  }
+
+  updateDetraccion() {
+    const detraccionControl = this.updateForm.get('detraccion');
+    const detraccionRateControl = this.updateForm.get('detraccion_rate');
+   console.log(detraccionRateControl?.value)
+
+    if (detraccionRateControl?.value == true) {
+      const total = this.updateForm.get('total')?.value;
+      const detraccion = Math.round(total * 0.04);
+      detraccionControl?.setValue(detraccion);
+      detraccionControl?.enable();
+      this.updatingDetraccion = true;
+    } else {
+      detraccionControl?.disable();
+      this.updatingDetraccion = true;
+    }
+
+    this.updateDependentFields();
+  }
+  calcularDetraccion() {
+    const total = this.updateForm.getRawValue().total;
+    this.detraccionCalculada = Math.round(total * 0.04);
+  }
+
+  get detraccionFromForm() {
+    return this.updateForm.get('detraccion')?.getRawValue();
   }
 
   getTM(ruc: string) {
@@ -213,33 +285,17 @@ export class EditarLiquidacionesFormComponent {
     );
   }
 
-  updateDependentFields() {
-    const decimalPlaces = 2;
-
-    const tm = this.updateForm.get('tm')?.value ?? 0;
-    const precio_tm = this.updateForm.get('precio_tm')?.value ?? 0;
-    const descuento_combustible = this.updateForm.get('descuento_combustible')?.value ?? 0;
-    const abono = this.updateForm.get('abono')?.value ?? 0;
-    const subtotal = parseFloat((tm * precio_tm).toFixed(decimalPlaces));
-    const igv = parseFloat((0.18 * subtotal).toFixed(decimalPlaces));
-    const total = parseFloat((subtotal + igv).toFixed(decimalPlaces));
-    const detraccion = Math.round((total * 0.04));
-    const total_depositar = parseFloat((total - detraccion).toFixed(decimalPlaces));
-    const total_liquidacion = parseFloat((total_depositar - descuento_combustible).toFixed(decimalPlaces));
-    const saldo = Math.round((total_liquidacion - abono));
-    const depositoDetraccion = this.updateForm.get('deposito_detraccion')?.value ?? 'NO';
-    const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : detraccion;
-
-    this.updateForm.get('deuda_detraccion')?.setValue(deudaDetraccion);
-    this.updateForm.get('subtotal')?.setValue(subtotal);
-    this.updateForm.get('igv')?.setValue(igv);
-    this.updateForm.get('total')?.setValue(total);
-    this.updateForm.get('detraccion')?.setValue(detraccion);
-    this.updateForm.get('total_depositar')?.setValue(total_depositar);
-    this.updateForm.get('total_liquidacion')?.setValue(total_liquidacion);
-    this.updateForm.get('saldo')?.setValue(saldo);
+  textbutton(){
+    this.updateForm.get('no_viajes')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('tm')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('descuento_combustible')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('abono')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('deposito_detraccion')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('detraccion_rate')?.valueChanges.subscribe(() => this.updateDependentFields());
 
   }
+
+
 
 
 

@@ -59,11 +59,12 @@ export class EditarViajeFormComponent {
 
   updateArticle () {
     this.loading = true;
-    const id = 0;
+
     if(this.viaje?.fecha != this.updateForm.value.fecha) {
       const isoString = this.updateForm.value.fecha.toISOString();
        this.formattedDate = isoString.slice(0, 10);
     }
+    let id=localStorage.getItem("idViaje");
 
     const viajeUpdate: ViajeUpdate = {
       id: this.updateForm.value.id,
@@ -79,14 +80,14 @@ export class EditarViajeFormComponent {
       pesoBruto: this.updateForm.value.pesoBruto,
       tara: this.updateForm.value.tara,
       pesoNeto: this.updateForm.value.pesoNeto,
-      balCliente: this.updateForm.value.pesoNeto,
+      balCliente: this.updateForm.value.balCliente,
       observacion: this.updateForm.value.observacion,
       guiaImages: this.imagenes,
     }
     console.log(viajeUpdate)
 
     if (this.idViaje != null) {
-      this.viajesService.create(viajeUpdate).subscribe(data => {
+      this.viajesService.update(Number(id),viajeUpdate).subscribe(data => {
           this.router.navigate(['/viajes']);
         },
         (error) => {

@@ -9,7 +9,7 @@
 
       <!-- fecha -->
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label>fecha</label>
+        <label class="label1">fecha</label>
         <div style="flex: 1;">
           <p-calendar formControlName="fecha" [showIcon]="true" [dateFormat]="'yy-mm-dd'"
                       class="text-base text-color"
@@ -20,7 +20,7 @@
       </div>
       <!------ruc------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="ruc">ruc</label>
+        <label class="label1" for="ruc">ruc</label>
         <div style="flex: 1;">
           <input id="ruc" type="text" pInputText formControlName="ruc" class="w-full"/>
         </div>
@@ -28,50 +28,51 @@
 
       <!------razon_social------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="razon_social">razon_social</label>
+        <label  class="label1"for="razon_social">razon_social</label>
         <div style="flex: 1;">
           <input id="razon_social" type="text" pInputText formControlName="razon_social" class="w-full"/>
         </div>
       </div>
       <!------no_viajes------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="no_viajes">no_viajes</label>
+        <label  class="label1"for="no_viajes">no_viajes</label>
         <div style="flex: 1;">
           <input id="no_viajes" type="text" pInputText formControlName="no_viajes" class="w-full"/>
         </div>
       </div>
       <!------tm------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="tm">tm</label>
+        <label class="label1" for="tm">tm</label>
         <div style="flex: 1;">
           <input id="tm" type="text" pInputText formControlName="tm" class="w-full"/>
         </div>
+
       </div>
 
       <!------precio_tm------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="precio_tm">precio_tm</label>
+        <label  class="label1" for="precio_tm">precio_tm</label>
         <div style="flex: 1;">
           <input id="precio_tm" type="text" pInputText formControlName="precio_tm" class="w-full"/>
         </div>
       </div>
       <!------subtotal------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="subtotal">subtotal</label>
+        <label class="label1" for="subtotal">subtotal</label>
         <div style="flex: 1;">
           <input id="subtotal" type="text" pInputText formControlName="subtotal" class="w-full"/>
         </div>
       </div>
       <!------igv------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="igv">igv</label>
+        <label class="label1" for="igv">igv</label>
         <div style="flex: 1;">
           <input id="igv" type="text" pInputText formControlName="igv" class="w-full"/>
         </div>
       </div>
       <!------total------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="total">total</label>
+        <label class="label1" for="total">total</label>
         <div style="flex: 1;">
           <input id="total" type="text" pInputText formControlName="total" class="w-full"
           style="color: red"
@@ -80,15 +81,30 @@
       </div>
       <!------detraccion------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="detraccion">detraccion</label>
-        <div style="flex: 1;">
-          <input id="detraccion" type="text" pInputText formControlName="detraccion" class="w-full"/>
+        <label class="label1" for="detraccion">detraccion</label>
+        <div style=" width:25.8rem">
+          <input
+            pInputText
+                 step="0.01"
+                 formControlName="detraccion"
+                 id="detraccion"
+                 placeholder="Enter detracción"
+                style="width: 100%"
+          />
+        </div>
+        <div class="form-check">
+          <div class="card flex flex-column  align-items-center">
+            <input type="checkbox" formControlName="detraccion_rate" (change)="updateDetraccion()" />
+            <label style="font-size: 13px">4%</label>
+          </div>
+
+
         </div>
       </div>
 
       <!------deposito_detraccion------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="deposito_detraccion">deposito_detraccion</label>
+        <label class="label1" for="deposito_detraccion">deposito_detraccion</label>
         <div style="flex: 1;">
           <p-dropdown
             [style]="{'minWidth':'100%'}"
@@ -98,7 +114,7 @@
       </div>
       <!------total_depositar------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="total_depositar">total_depositar</label>
+        <label class="label1" for="total_depositar">total_depositar</label>
         <div style="flex: 1;">
           <input id="total_depositar"
                  type="text" pInputText
@@ -111,7 +127,7 @@
 
       <!------tipo------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="tipo">tipo</label>
+        <label class="label1" for="tipo">tipo</label>
         <div style="flex: 1;">
           <input id="tipo" type="text" pInputText formControlName="tipo" class="w-full"/>
         </div>
@@ -119,7 +135,7 @@
 
       <!------serie------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="serie">serie</label>
+        <label class="label1" for="serie">serie</label>
         <div style="flex: 1;">
           <input id="serie" type="text" pInputText formControlName="serie" class="w-full"/>
         </div>
@@ -127,7 +143,7 @@
 
       <!------numero------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="numero">numero</label>
+        <label class="label1" for="numero">numero</label>
         <div style="flex: 1;">
           <input id="numero" type="text" pInputText formControlName="numero" class="w-full"/>
         </div>
@@ -135,7 +151,7 @@
 
       <!------descuento_combustible------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="descuento_combustible">descuento_combustible</label>
+        <label class="label1" for="descuento_combustible">descuento_combustible</label>
         <div style="flex: 1;">
           <input id="descuento_combustible" type="text" pInputText formControlName="descuento_combustible"
                  class="w-full"/>
@@ -143,7 +159,7 @@
       </div>
       <!------total_liquidacion------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="total_liquidacion">total_liquidacion</label>
+        <label class="label1" for="total_liquidacion">total_liquidacion</label>
         <div style="flex: 1;">
           <input id="total_liquidacion"
                  type="text" pInputText
@@ -156,7 +172,7 @@
 
       <!------abono------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="abono">abono</label>
+        <label class="label1" for="abono">abono</label>
         <div style="flex: 1;">
           <input id="abono" type="text" pInputText formControlName="abono" class="w-full"/>
         </div>
@@ -164,7 +180,7 @@
 
       <!------saldo------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="saldo">saldo</label>
+        <label class="label1" for="saldo">saldo</label>
         <div style="flex: 1;">
           <input id="saldo" type="text" pInputText formControlName="saldo" class="w-full"/>
         </div>
@@ -172,14 +188,14 @@
 
       <!------deuda_detraccion------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="deuda_detraccion">deuda_detraccion</label>
+        <label class="label1" for="deuda_detraccion">deuda_detraccion</label>
         <div style="flex: 1;">
           <input id="deuda_detraccion" type="text" pInputText formControlName="deuda_detraccion" class="w-full"/>
         </div>
       </div>
       <!------estado_factura------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="estado_factura">estado_factura</label>
+        <label class="label1" for="estado_factura">estado_factura</label>
         <div style="flex: 1;">
           <p-dropdown
             [style]="{'minWidth':'100%'}"
@@ -195,7 +211,7 @@
 
       <!------facturacion_cliente------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="facturacion_cliente">facturacion_cliente</label>
+        <label class="label1" for="facturacion_cliente">facturacion_cliente</label>
         <div style="flex: 1;">
           <input id="facturacion_cliente" type="text" pInputText formControlName="facturacion_cliente" class="w-full"/>
         </div>
@@ -204,7 +220,7 @@
 
       <!------numero_factura------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="numero_factura">numero_factura</label>
+        <label class="label1" for="numero_factura">numero_factura</label>
         <div style="flex: 1;">
           <input id="numero_factura" type="text" pInputText formControlName="numero_factura" class="w-full"/>
         </div>
@@ -212,7 +228,7 @@
 
       <!------cuenta_bancaria------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label for="cuenta_bancaria">cuenta_bancaria</label>
+        <label class="label1" for="cuenta_bancaria">cuenta_bancaria</label>
         <div style="flex: 1;">
           <input id="cuenta_bancaria" type="text" pInputText formControlName="cuenta_bancaria" class="w-full"/>
         </div>
