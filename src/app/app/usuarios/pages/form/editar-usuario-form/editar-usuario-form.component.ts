@@ -22,6 +22,13 @@ export class EditarUsuarioFormComponent implements OnInit{
     {label: 'ACTIVO', value: 1},
     {label: 'INACTIVO', value: 0}
   ];
+
+  rolUser: any[] = [
+    {label: 'Admin', value: 'admin'},
+    {label: 'Guiero', value: 'guiero'}
+  ];
+
+
   constructor(private formBuilder: FormBuilder,
               private service:AdminService,
               private router: Router)
