@@ -1,0 +1,56 @@
+<app-nav></app-nav>
+
+<div class="add-container">
+  <div class="add-article-title">
+    <h3> Agregar usuario</h3>
+  </div>
+
+  <div class="add-form-container">
+    <form [formGroup]="addForm" class="form-add">
+      <div class="card" style="padding: 5px 5px 0 5px">
+        <!------Nombre------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="ruc">Nombre</label>
+          <div style="flex: 1;">
+            <input id="ruc" type="text" pInputText formControlName="nombre" class="w-full"/>
+          </div>
+        </div>
+
+        <!------usuario------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="usuario">usuario</label>
+          <div style="flex: 1;">
+            <input id="usuario" type="text" pInputText formControlName="usuario" class="w-full"/>
+          </div>
+        </div>
+
+        <!------password------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="password">password</label>
+          <div style="flex: 1;">
+            <input id="password" type="text" pInputText formControlName="password" class="w-full"/>
+          </div>
+        </div>
+
+        <!------rol------>
+        <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+          <label for="rol">rol</label>
+          <div style="flex: 1;">
+            <input id="rol" type="text" pInputText formControlName="rol" class="w-full"/>
+          </div>
+        </div>
+
+        <!----Buttons----->
+        <div style="display: flex; justify-content: space-around; padding: 20px">
+          <p-button class="btn-form" [disabled]="addForm.invalid" (click)="addArticle() ">Send</p-button>
+          <p-button class="btn-form" routerLink="/admin-users">Cancel</p-button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+  <ng-template [ngIf]="addForm.invalid ">
+    <h4>*Campos Requeridos</h4>
+  </ng-template>
+</div>
