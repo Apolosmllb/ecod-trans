@@ -35,6 +35,13 @@ import { SignInComponent } from './app/security/pages/sign-in/sign-in.component'
 import {JWTInterceptorInterceptor} from "./app/shared/interceptor/jwtinterceptor.interceptor";
 import {PanelModule} from "primeng/panel";
 import {CheckboxModule} from "primeng/checkbox";
+import { UserAdminComponent } from './app/usuarios/pages/user-admin/user-admin.component';
+import {SidebarModule} from "primeng/sidebar";
+import {MenubarModule} from "primeng/menubar";
+import {ToolbarModule} from "primeng/toolbar";
+import {RippleModule} from "primeng/ripple";
+import { AgregarUsuarioFormComponent } from './app/usuarios/pages/form/agregar-usuario-form/agregar-usuario-form.component';
+import { EditarUsuarioFormComponent } from './app/usuarios/pages/form/editar-usuario-form/editar-usuario-form.component';
 
 
 
@@ -53,6 +60,9 @@ import {CheckboxModule} from "primeng/checkbox";
     ReporteBoletaComponent,
     NavComponent,
     SignInComponent,
+    UserAdminComponent,
+    AgregarUsuarioFormComponent,
+    EditarUsuarioFormComponent,
 
   ],
   imports: [
@@ -76,7 +86,11 @@ import {CheckboxModule} from "primeng/checkbox";
     TreeSelectModule,
     InputNumberModule,
     PanelModule,
-    CheckboxModule
+    CheckboxModule,
+    SidebarModule,
+    MenubarModule,
+    ToolbarModule,
+    RippleModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: JWTInterceptorInterceptor, multi: true },
