@@ -12,11 +12,6 @@ export class AppComponent  {
   open: boolean = true;
 
 
-  title = 'Front-End';
-
-
-
-
   constructor(private router: Router, private authService: AuthService) {
 
   }
