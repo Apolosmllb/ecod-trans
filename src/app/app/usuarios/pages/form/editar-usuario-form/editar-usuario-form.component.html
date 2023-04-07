@@ -23,7 +23,14 @@
           <div class="add-form" style="display: flex; justify-content: center; align-items: center">
             <label for="rol">rol</label>
             <div style="flex: 1;">
-              <input id="rol" type="text" pInputText formControlName="rol" class="w-full"/>
+              <p-dropdown
+                [style]="{'minWidth':'100%'}"
+                id="rol"
+                [options]="rolUser"
+                formControlName="rol"
+                class="md:w-20rem w-full"
+              ></p-dropdown>
+
             </div>
           </div>
 
