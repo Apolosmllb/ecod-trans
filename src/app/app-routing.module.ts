@@ -12,6 +12,11 @@ import {EditarEmpresasPlacasFormComponent} from "./app/empresas-placas/pages/for
 import {ReporteBoletaComponent} from "./app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component";
 import {SignInComponent} from "./app/security/pages/sign-in/sign-in.component";
 import {UserGuard} from "./app/shared/guard/user.guard";
+import {UserAdminComponent} from "./app/usuarios/pages/user-admin/user-admin.component";
+import {
+  AgregarUsuarioFormComponent
+} from "./app/usuarios/pages/form/agregar-usuario-form/agregar-usuario-form.component";
+import {EditarUsuarioFormComponent} from "./app/usuarios/pages/form/editar-usuario-form/editar-usuario-form.component";
 
 const routes: Routes = [
   //viajes
@@ -39,10 +44,22 @@ const routes: Routes = [
   { path: 'agregar-empresas-placas', component: AgregarEmpresasPlacasFormComponent,
     canActivate:[UserGuard]
   },
-
   { path: 'editar-empresas-placas', component: EditarEmpresasPlacasFormComponent,
     canActivate:[UserGuard]
   },
+  //Admin-placas
+  { path: 'admin-users', component: UserAdminComponent,
+    canActivate:[UserGuard]
+  },
+  { path: 'agregar-usuario', component: AgregarUsuarioFormComponent,
+
+    canActivate:[UserGuard]
+  },
+  { path: 'editar-usuario', component: EditarUsuarioFormComponent,
+    canActivate:[UserGuard]
+  },
+
+
   { path: '', redirectTo: 'viajes', pathMatch: "full"},
 
   { path: 'sign-in', component: SignInComponent, canActivate: [UserGuard], data: { requiresAuth: false } },
