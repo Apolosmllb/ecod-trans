@@ -16,7 +16,6 @@ export class UserGuard implements CanActivate {
     const requiresAuth = route.data['requiresAuth'];
     if (requiresAuth === false) {
       if (isAuthenticated) {
-        // Si el usuario está autenticado, redirige a la página de viajes.
         this.router.navigate(['viajes']);
         return false;
       } else {
@@ -26,16 +25,9 @@ export class UserGuard implements CanActivate {
       if (isAuthenticated) {
         return true;
       } else {
-        // Si el usuario no está autenticado, redirige a la página de inicio de sesión.
         this.router.navigate(['sign-in']);
         return false;
       }
     }
-
-
-
   }
-
-
-
 }
