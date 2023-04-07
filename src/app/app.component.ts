@@ -8,6 +8,7 @@ import {AuthService} from "./app/security/services/auth.service";
   styleUrls: ['./app.component.css']
 })
 export class AppComponent  {
+  title ='EdcoTrans'
   // Toolbar Options
   open: boolean = true;
 
@@ -16,7 +17,7 @@ export class AppComponent  {
 
   }
 
-  getCurrentUserEmail() {
+  getCurrentUserName() {
     let currentUser = this.authService.getCurrentUser();
     return currentUser ? currentUser.usuario : null;
   }

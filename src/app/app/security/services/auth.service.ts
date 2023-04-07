@@ -9,7 +9,8 @@ import {AuthenticationResponse} from "../model/authentication-response";
 
 const TOKEN_KEY = 'token';
 const CURRENT_USER_KEY = 'user';
-
+const CURRENT_USER_ROL= 'rol';
+const CURRENT_USER_ACTIVE= 'active';
 @Injectable({
   providedIn: 'root'
 })
@@ -45,14 +46,32 @@ export class AuthService extends BaseService {
 
   // Set Current User
   setCurrentUser(currentUser: string) {
-    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
+    localStorage.setItem(CURRENT_USER_KEY, currentUser);
   }
 
   // Get Current User
+
   getCurrentUser() {
     const user = localStorage.getItem(CURRENT_USER_KEY);
     return user ? JSON.parse(user) as User : null;
   }
+
+  setCurrentRol(currentRol: string) {
+    localStorage.setItem(CURRENT_USER_ROL, currentRol);
+  }
+  setAtiveValue(active: boolean) {
+    localStorage.setItem(CURRENT_USER_ACTIVE, String(active));
+  }
+
+  getCurrentRol() {
+    return localStorage.getItem(CURRENT_USER_ROL);
+  }
+
+  getCurrentUserActivo(): boolean   {
+    const isActiveString = localStorage.getItem(CURRENT_USER_ACTIVE);
+    return isActiveString ? JSON.parse(isActiveString) : false;
+  }
+
 
   // Check if signed in
    isSignedIn(): boolean {
@@ -65,11 +84,17 @@ export class AuthService extends BaseService {
   }
 
 
-  // Sign Out
 
+  // Sign Out
   signOut() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(CURRENT_USER_KEY);
+    localStorage.removeItem(CURRENT_USER_ROL);
+    localStorage.removeItem('id');
+    localStorage.removeItem('idLiquidacion');
+    localStorage.removeItem('idViaje');
+    localStorage.removeItem('idUser');
+    localStorage.removeItem('active');
   }
 
 }

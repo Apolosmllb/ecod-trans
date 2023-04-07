@@ -19,7 +19,7 @@ describe('AppComponent', () => {
   it(`should have as title 'ecod-trans'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('ecod-trans');
+    expect(app.title).toEqual('Edcp-Trans');
   });
 
   it('should render title', () => {

@@ -42,6 +42,10 @@ import {ToolbarModule} from "primeng/toolbar";
 import {RippleModule} from "primeng/ripple";
 import { AgregarUsuarioFormComponent } from './app/usuarios/pages/form/agregar-usuario-form/agregar-usuario-form.component';
 import { EditarUsuarioFormComponent } from './app/usuarios/pages/form/editar-usuario-form/editar-usuario-form.component';
+import {TieredMenuModule} from "primeng/tieredmenu";
+import { RolesDirective } from './app/shared/directives/roles.directive';
+import { ErrorComponent } from './app/utils/error/error.component';
+import {MenuModule} from "primeng/menu";
 
 
 
@@ -63,6 +67,8 @@ import { EditarUsuarioFormComponent } from './app/usuarios/pages/form/editar-usu
     UserAdminComponent,
     AgregarUsuarioFormComponent,
     EditarUsuarioFormComponent,
+    RolesDirective,
+    ErrorComponent,
 
   ],
   imports: [
@@ -90,7 +96,9 @@ import { EditarUsuarioFormComponent } from './app/usuarios/pages/form/editar-usu
     SidebarModule,
     MenubarModule,
     ToolbarModule,
-    RippleModule
+    RippleModule,
+    TieredMenuModule,
+    MenuModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: JWTInterceptorInterceptor, multi: true },

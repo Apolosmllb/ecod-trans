@@ -26,28 +26,22 @@ export class NavComponent implements OnInit{
   toggleNavbar() {
     this.isNavbarOpen = !this.isNavbarOpen;
   }
-
-  cerrarSesion(){
-    this.service.signOut();
-    this.router.navigate(["sign-in"]);
-  }
-
   ngOnInit() {
     this.items = [
       {
         label: 'Viajes',
-        icon: 'pi pi-fw pi-car',
+        icon: 'pi pi-fw pi-truck',
         routerLink: ['/viajes']
 
       },
       {
         label: 'Liquidaciones',
-        icon: 'pi pi-fw pi-pencil',
+        icon: 'pi pi-fw pi-dollar',
         routerLink: ['/liquidaciones'],
 
       },
       {
-        label: 'Rel.Uni.Tolva',
+        label: 'Rel-Uni-Tolva',
         icon: 'pi pi-fw pi-file',
         routerLink: ['/empresas-placas'],
 
@@ -55,10 +49,21 @@ export class NavComponent implements OnInit{
       {
         label: 'Usarios',
         icon: 'pi pi-fw pi-user',
-        routerLink: ['/empresas-placas'],
+        routerLink: ['/admin-users'],
 
       },
+      {
+        label: 'Quit',
+        icon: 'pi pi-fw pi-sign-out',
+        command: () => this.cerrarSesion()
+      }
 
     ];
   }
+
+  cerrarSesion(){
+    this.service.signOut();
+    this.router.navigate(["sign-in"]);
+  }
+
 }

@@ -25,13 +25,35 @@ nav {
   text-decoration: none;
 }
 
+.navbar-links{
+  justify-content: center;
+  display:flex;
+  align-items: center;
+}
+
 .navbar-links a {
   color: #fff;
   font-size: 18px;
   margin-left: 20px;
   text-decoration: none;
+  transition: 0.4s ease all;
 }
 
 .navbar-links a:hover {
   border-bottom: 2px solid #fff;
+}
+/*
+.hambur{
+  display: none;
+}
+*/
+@media (max-width: 768px){
+  .navbar-links a {
+   display: none;
+  }
+
+  .hambur{
+    display: flex;
+  }
+
 }

@@ -51,4 +51,7 @@ export class AgregarUsuarioFormComponent {
   resetForm (){
     this.addForm.reset();
   }
+
+
+
 }

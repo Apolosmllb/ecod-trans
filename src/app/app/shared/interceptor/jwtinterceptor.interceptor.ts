@@ -18,9 +18,7 @@ export class JWTInterceptorInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
 
     let token =  this.service.getToken();
-
     let req = request;
-    console.log(token)
     if(token){
       req = request.clone({
         setHeaders: {
@@ -29,7 +27,6 @@ export class JWTInterceptorInterceptor implements HttpInterceptor {
           'Accept': '/*'
         },
       });
-      console.log('Cloned request:', req);
     }
 
 

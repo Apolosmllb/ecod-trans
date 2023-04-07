@@ -35,7 +35,7 @@ export class UserAdminComponent {
     });
   }
   Editar(liquidacion:Liquidacion):void{
-    localStorage.setItem("id",liquidacion.id.toString());
+    localStorage.setItem("idUser",liquidacion.id.toString());
     this.router.navigate(["editar-usuario"]);
   }
   Eliminar(id:number){
@@ -46,6 +46,25 @@ export class UserAdminComponent {
 
       },
     )
+  }
+
+  getSeverity(user: UpdateUser) {
+    console.log('Tipo de dato de user.activo:', typeof user.activo);
+
+    const value: string = user.activo ? '1' : '0';
+
+    switch (value) {
+      case '1':
+        return 'success';
+      case '0':
+        return 'warning';
+      default:
+        return '';
+    }
+  }
+
+  getActiveStatus(status: number): string {
+    return status === 1 ? 'Activo' : 'Inactivo';
   }
 
 

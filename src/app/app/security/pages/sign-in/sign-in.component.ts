@@ -28,8 +28,9 @@ export class SignInComponent {
     this.authService.signIn(this.signInForm.value).subscribe(response => {
       this.authService.setToken(response.token);
       this.authService.setCurrentUser(response.usuario);
+      this.authService.setCurrentRol(response.rol);
+      this.authService.setAtiveValue(response.activo);
       this.signInForm.reset();
-      console.log(`token: ${this.authService.getToken()}`);
       this.router.navigate(['viajes']).then();
     });
   }
