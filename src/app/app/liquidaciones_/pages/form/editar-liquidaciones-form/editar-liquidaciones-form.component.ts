@@ -12,6 +12,7 @@ import {LiquidacionesService} from "../../../services/liquidaciones.service";
 
 
 export class EditarLiquidacionesFormComponent {
+  detraccion = 0.0;
   total   = 0.0;
   updatingDetraccion = true;
   detraccionCalculada = 0;
@@ -71,6 +72,8 @@ export class EditarLiquidacionesFormComponent {
   ngOnInit() {
     this.findArticle();
     this.updateForm.get('precio_tm')?.valueChanges.subscribe(() => this.updateDependentFields());
+    this.updateForm.get('deposito_detraccion')?.valueChanges.subscribe(() => this.depositoUpdate());
+
 
 
 
@@ -185,20 +188,20 @@ export class EditarLiquidacionesFormComponent {
     const detraccionRate = this.updateForm.get('detraccion_rate')?.value ?? false;
 
 
-    const detraccion = detraccionRate ? Math.round((this.total  * 0.04)) : this.updateForm.get('detraccion')?.value;
-    this.updateForm.patchValue({detraccion: detraccion});
+    this.detraccion = detraccionRate ? Math.round((this.total  * 0.04)) : this.updateForm.get('detraccion')?.value;
+    this.updateForm.patchValue({detraccion: this.detraccion});
 
 
     this.updatingDetraccion = true;
-    this.updateForm.patchValue({detraccion: detraccion});
+    this.updateForm.patchValue({detraccion: this.detraccion});
 
 
 
-    const total_depositar = parseFloat((this.total  - detraccion).toFixed(decimalPlaces));
+    const total_depositar = parseFloat((this.total  - this.detraccion).toFixed(decimalPlaces));
     const total_liquidacion = parseFloat((total_depositar - descuento_combustible).toFixed(decimalPlaces));
     const saldo = Math.round((total_liquidacion - abono));
     const depositoDetraccion = this.updateForm.get('deposito_detraccion')?.value ?? 'NO';
-    const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : detraccion;
+    const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : this.detraccion;
 
     this.updateForm.get('deuda_detraccion')?.setValue(deudaDetraccion);
     this.updateForm.get('subtotal')?.setValue(subtotal);
@@ -211,11 +214,13 @@ export class EditarLiquidacionesFormComponent {
 
     this.updateForm.get('saldo')?.setValue(saldo);
 
-
   }
 
-  detraccion(){
 
+  depositoUpdate(){
+    const depositoDetraccion = this.updateForm.get('deposito_detraccion')?.value ?? 'NO';
+    const deudaDetraccion = depositoDetraccion === 'SI' ? 0 : this.detraccion;
+    this.updateForm.get('deuda_detraccion')?.setValue(deudaDetraccion);
   }
 
   updateDetraccion() {
