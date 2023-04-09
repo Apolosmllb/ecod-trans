@@ -107,11 +107,11 @@
 }
 
 .inp-img-3::before{
-  content: "Ticket Cliente";
+  content: "Ticket Puerto";
 }
 
 .inp-img-4::before{
-  content: "Ticket Puerto";
+  content: "Ticket Cliente";
 }
 
 
