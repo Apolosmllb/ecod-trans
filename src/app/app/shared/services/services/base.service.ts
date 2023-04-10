@@ -16,15 +16,19 @@ export class BaseService {
 
   // API Error Handling
   handleError(error: HttpErrorResponse) {
+    let errorMessage = '';
+
     if (error.error instanceof ErrorEvent) {
       // Default Error Handling
       console.log(`An error occurred: ${error.error}`);
+      errorMessage = error.error.message;
     } else {
       // Unsuccessful Response Error Code returned from Backend
       console.error(`Backend returned code ${error.status}, body was: ${error.error}`);
+      errorMessage = error.error.message || `Error ${error.status}: ${error.statusText}`;
     }
     // Return observable with Error Message to Client
-    return throwError(() =>
-      new Error(`${error.error}`));
+    return throwError(() => new Error(errorMessage));
   }
+
 }
