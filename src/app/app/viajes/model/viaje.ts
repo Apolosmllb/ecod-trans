@@ -1,4 +1,5 @@
 import {Image} from "./image";
+import {CreatedBy} from "./createdBy";
 
 export interface Viaje{
   id: number,
@@ -16,5 +17,6 @@ export interface Viaje{
   pesoNeto: number,
   balCliente:number,
   observacion?: string,
-  guiaImages?:Image[]
+  guiaImages?:Image[],
+  user:CreatedBy;
 }
