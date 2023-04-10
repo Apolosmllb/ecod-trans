@@ -47,6 +47,7 @@ import { RolesDirective } from './app/shared/directives/roles.directive';
 import { ErrorComponent } from './app/utils/error/error.component';
 import {MenuModule} from "primeng/menu";
 import {TriStateCheckboxModule} from "primeng/tristatecheckbox";
+import {MessageService} from "primeng/api";
 
 
 
@@ -103,7 +104,11 @@ import {TriStateCheckboxModule} from "primeng/tristatecheckbox";
         TriStateCheckboxModule
     ],
   providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: JWTInterceptorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS,
+      useClass: JWTInterceptorInterceptor,
+      multi: true,
+    },
+    MessageService,
   ],
   bootstrap: [AppComponent]
 })
