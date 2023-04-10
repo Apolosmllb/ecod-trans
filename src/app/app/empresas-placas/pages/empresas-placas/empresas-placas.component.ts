@@ -29,7 +29,6 @@ export class EmpresasPlacasComponent {
     this.getAllLiquidaciones();
   }
   getAllLiquidaciones() {
-    console.log(this.dataSource.length);
     this.loading = true;
     this.service.getAll().subscribe((response: any) => {
       this.dataSource = response;
@@ -84,7 +83,6 @@ export class EmpresasPlacasComponent {
         "array": dataArray
       };
 
-      console.log(this.result);
     };
 
     reader.readAsArrayBuffer(file);
@@ -92,7 +90,6 @@ export class EmpresasPlacasComponent {
 
   subirDatosMasivos() {
     this.service.importData(this.result).subscribe(data => {
-        console.log(this.result)
         this.getAllLiquidaciones();
       },
       (error) => {
