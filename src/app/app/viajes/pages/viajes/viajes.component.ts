@@ -15,8 +15,6 @@ export class ViajesComponent {
   dataSource: Viaje[] = [];
   errorMessage:string = '';
   loading:boolean = false;
-
-
   constructor(private viajesService: ViajesService,
               private router: Router) {
     this.viajeData = {} as Viaje;
@@ -61,7 +59,6 @@ export class ViajesComponent {
 
   //PDF
   generatePDF(data: Viaje) {
-    console.log('xdd')
     if (data.guiaImages && data.guiaImages.length > 0){
         const pdf = new jsPDF();
 
@@ -85,17 +82,4 @@ export class ViajesComponent {
   }
 
 
-  /*successfulMessage(text: string) {
-    this._snackBar.open(`Viaje eliminado exitosamente`,'', {
-      duration: 4000,
-      horizontalPosition: 'right',
-    });
-  }
-  failedMessage(text: string) {
-    this._snackBar.open(`${this.errorMessage}`, '', {
-      duration: 2000,
-      verticalPosition: 'top',
-      politeness: 'polite'
-    });
-  }*/
 }

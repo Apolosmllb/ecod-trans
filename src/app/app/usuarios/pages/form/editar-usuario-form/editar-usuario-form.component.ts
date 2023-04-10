@@ -1,8 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {EmpresasPlacasService} from "../../../../empresas-placas/services/empresas-placas.service";
 import {Router} from "@angular/router";
-import {EmpresasPlacas} from "../../../../empresas-placas/model/empresas-placas";
 import {AdminService} from "../../../services/admin.service";
 import {UpdateUser} from "../../../model/update-user";
 

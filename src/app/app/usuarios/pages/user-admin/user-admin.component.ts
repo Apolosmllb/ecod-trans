@@ -29,7 +29,7 @@ export class UserAdminComponent {
     this.getAllLiquidaciones();
   }
   getAllLiquidaciones() {
-    console.log(this.dataSource.length);
+
     this.service.getAll().subscribe((response: any) => {
       this.dataSource = response;
     });
@@ -49,8 +49,6 @@ export class UserAdminComponent {
   }
 
   getSeverity(user: UpdateUser) {
-    console.log('Tipo de dato de user.activo:', typeof user.activo);
-
     const value: string = user.activo ? '1' : '0';
 
     switch (value) {

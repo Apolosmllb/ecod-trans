@@ -37,17 +37,17 @@ export class EditarViajeFormComponent {
       id: ['', Validators.required],
       fecha: ['', Validators.required],
       empresaRuc: [''],
-      noGuiaRemision: ['', Validators.required],
-      guiaEdcotrans: ['', Validators.required],
-      guiaTerceros: ['', Validators.required],
+      noGuiaRemision: [''],
+      guiaEdcotrans: [''],
+      guiaTerceros: [''],
       tracto: ['', Validators.required],
       tolva: ['', Validators.required],
-      conductor: ['', Validators.required],
-      ticket: ['', Validators.required],
-      pesoBruto: ['', Validators.required],
-      tara: ['', Validators.required],
-      pesoNeto: ['', Validators.required],
-      balCliente: ['', Validators.required],
+      conductor: [''],
+      ticket: [''],
+      pesoBruto: [''],
+      tara: [''],
+      pesoNeto: [''],
+      balCliente: [''],
       observacion: [''],
     });
 
@@ -84,7 +84,6 @@ export class EditarViajeFormComponent {
       observacion: this.updateForm.value.observacion,
       guiaImages: this.imagenes,
     }
-    console.log(viajeUpdate)
 
     if (this.idViaje != null) {
       this.viajesService.update(Number(id),viajeUpdate).subscribe(data => {
@@ -103,7 +102,6 @@ export class EditarViajeFormComponent {
     this.viajesService.getById(Number(id)).subscribe(
       viaje => {
         this.viaje = viaje;
-        console.log(viaje);
         if (viaje.guiaImages !== undefined) {
           this.imagenes = viaje.guiaImages;
         }
@@ -147,7 +145,6 @@ export class EditarViajeFormComponent {
 
   //Selección imagenes
   primeraImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file1 = inputElement?.files?.[0] || null;
     if (this.file1 ) {
@@ -164,13 +161,11 @@ export class EditarViajeFormComponent {
         } else {
           this.imagenes?.push(imagen);
         }
-        console.log(this.imagenes)
       };
     }
 
   }
   segundaImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file2 = inputElement?.files?.[0] || null;
 
@@ -188,13 +183,11 @@ export class EditarViajeFormComponent {
         } else {
           this.imagenes?.push(imagen);
         }
-        console.log(this.imagenes)
 
       };
     }
   }
   terceraImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file3 = inputElement?.files?.[0] || null;
 
@@ -212,12 +205,10 @@ export class EditarViajeFormComponent {
         } else {
           this.imagenes?.push(imagen);
         }
-        console.log(this.imagenes)
       };
     }
   }
   cuartaImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file4 = inputElement?.files?.[0] || null;
 
@@ -235,7 +226,6 @@ export class EditarViajeFormComponent {
         } else {
           this.imagenes?.push(imagen);
         }
-        console.log(this.imagenes)
       };
     }
   }

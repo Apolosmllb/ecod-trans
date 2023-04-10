@@ -34,17 +34,17 @@ export class AgregarViajeFormComponent{
   {
     this.addForm = this.formBuilder.group({
       fecha: ['', Validators.required],
-      noGuiaRemision: ['', Validators.required],
-      guiaEdcotrans: ['', Validators.required],
-      guiaTerceros: ['', Validators.required],
+      noGuiaRemision: [''],
+      guiaEdcotrans: [''],
+      guiaTerceros: [''],
       tracto: ['', Validators.required],
       tolva: ['', Validators.required],
-      conductor: ['', Validators.required],
-      ticket: ['', Validators.required],
-      pesoBruto: ['', Validators.required],
-      tara: ['', Validators.required],
-      pesoNeto: ['', Validators.required],
-      balCliente: ['', Validators.required],
+      conductor: [''],
+      ticket: [''],
+      pesoBruto: [''],
+      tara: [''],
+      pesoNeto: [''],
+      balCliente: [''],
       observacion: [''],
     })
   }
@@ -60,7 +60,6 @@ export class AgregarViajeFormComponent{
       this.imagenes.push(imagen3);
       this.imagenes.push(imagen4);
     }
-    console.log(this.imagenes);
 
     const isoString = this.addForm.value.fecha.toISOString();
     const formattedDate = isoString.slice(0, 10);
@@ -82,9 +81,9 @@ export class AgregarViajeFormComponent{
       guiaImages: this.imagenes,
     }
     if(!(Object.values(viajeToAdd).length === 0)){
-      console.log('esta vacio pe')
+      console.log('no images')
     } // true)
-    console.log(viajeToAdd);
+
     this.viajesService.create(viajeToAdd).subscribe(data => {
         localStorage.setItem("idViaje",String(data.id));
         this.router.navigate(['/viajes']);
@@ -101,7 +100,6 @@ export class AgregarViajeFormComponent{
 
   //Selección imagenes
   primeraImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file1 = inputElement?.files?.[0] || null;
     if (this.file1) {
@@ -121,13 +119,11 @@ export class AgregarViajeFormComponent{
         } else {
           this.imagenes?.push(imgAux);
         }
-        console.log(this.imagenes);
       };
     }
   }
 
   segundaImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file2 = inputElement?.files?.[0] || null;
 
@@ -148,13 +144,11 @@ export class AgregarViajeFormComponent{
         } else {
           this.imagenes?.push(imgAux);
         }
-        console.log(this.imagenes);
       };
     }
   }
 
   terceraImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file3 = inputElement?.files?.[0] || null;
 
@@ -175,13 +169,11 @@ export class AgregarViajeFormComponent{
         } else {
           this.imagenes?.push(imgAux);
         }
-        console.log(this.imagenes);
       };
     }
   }
 
   cuartaImagenSeleccionada(event: Event) {
-    console.log(event);
     const inputElement = event.target as HTMLInputElement;
     this.file4 = inputElement?.files?.[0] || null;
 
@@ -203,7 +195,6 @@ export class AgregarViajeFormComponent{
         } else {
           this.imagenes?.push(imgAux);
         }
-        console.log(this.imagenes);
       };
     }
   }

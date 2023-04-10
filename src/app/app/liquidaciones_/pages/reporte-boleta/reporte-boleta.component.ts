@@ -77,7 +77,6 @@ export class ReporteBoletaComponent {
     let id=localStorage.getItem("idLiquidacion");
     this.service.getById(Number(id)).subscribe(
       Liquidacion => {
-        console.log(Liquidacion),
           this.idLiquidacion = Liquidacion.id,
           this._ruc = Liquidacion.ruc,
           this.updateForm.setValue({
@@ -108,7 +107,6 @@ export class ReporteBoletaComponent {
             cuenta_bancaria: Liquidacion.cuenta_bancaria,
 
           },);
-        console.log("Después de asignar no_viajes:", Liquidacion.no_viajes);
         this.loading = false;
       },
       (error) => {
