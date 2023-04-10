@@ -14,6 +14,12 @@ export class AgregarUsuarioFormComponent {
   addForm!:FormGroup;
   errorMessage: string = 'imposible';
 
+
+  rolUser: any[] = [
+    {label: 'Guiero', value: 'guiero'},
+    {label: 'Admin', value: 'admin'},
+  ];
+
   constructor(private formBuilder: FormBuilder,
               private service:AdminService,
               private router: Router)
@@ -21,7 +27,7 @@ export class AgregarUsuarioFormComponent {
     this.addForm = this.formBuilder.group({
       nombre: ['',Validators.required],
       usuario: ['',Validators.required],
-      rol: [''],
+      rol: ['guiero',Validators.required],
       password: ['',Validators.required],
 
     })
@@ -32,13 +38,11 @@ export class AgregarUsuarioFormComponent {
     const updateUser: CreateUser = {
       nombre: this.addForm.value.nombre,
       usuario: this.addForm.value.usuario,
-      rol: this.addForm.value.rol,
+      rol: this.addForm.getRawValue().rol,
       password: this.addForm.value.password,
     }
 
-    console.log(updateUser);
     this.service.create(updateUser).subscribe(data => {
-        console.log(updateUser)
         this.router.navigate(['/admin-users']);
       },
       (error) => {
