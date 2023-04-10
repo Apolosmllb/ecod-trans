@@ -26,7 +26,7 @@
           <th>id</th>
           <th>fecha</th>
           <th>empresaRuc</th>
-          <th>Guia Remisióc</th>
+          <th>Guia Remisión</th>
           <th>Guia Edcotrans</th>
           <th>Guía Terceros</th>
           <th>tracto</th>
@@ -38,6 +38,7 @@
           <th>Peso Neto</th>
           <th>Bal Cliente</th>
           <th>Observación</th>
+          <th>Usuario</th>
           <th>Acciones</th>
         </tr>
       </ng-template>
@@ -58,6 +59,7 @@
           <td>{{ dataSource.pesoNeto }}</td>
           <td>{{ dataSource.balCliente }}</td>
           <td>{{ dataSource.observacion }}</td>
+          <td>{{ dataSource.user.nombre }}</td>
           <td style="width: 7%" >
           <div style="display: flex; justify-content: center; gap: 2px">
             <p-button icon="pi pi-file-edit"
