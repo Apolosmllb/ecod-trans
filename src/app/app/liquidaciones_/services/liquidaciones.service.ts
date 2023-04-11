@@ -10,7 +10,7 @@ import {Empresa} from "../model/empresa";
   providedIn: 'root'
 })
 export class LiquidacionesService extends ResourceService<Liquidacion>{
-  urlAux = 'http://localhost:3000/api/v1/empresas'
+  urlAux = 'https://edco-test.azurewebsites.net/api/v1/empresas'
   constructor(http: HttpClient) {
     super(http);
     this.basePath += '/liquidaciones';

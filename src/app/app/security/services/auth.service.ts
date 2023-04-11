@@ -19,7 +19,7 @@ export class AuthService extends BaseService {
 
   constructor(http: HttpClient) {
     super(http);
-    this.basePath = 'http://localhost:3000/api/v1/auth';
+    this.basePath = 'https://edco-test.azurewebsites.net/api/v1/auth';
   }
 
   // Sign-Up

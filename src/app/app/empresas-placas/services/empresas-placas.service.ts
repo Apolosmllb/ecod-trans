@@ -18,7 +18,7 @@ export class EmpresasPlacasService extends ResourceService<EmpresasPlacas>{
 
   importData(item: ArrayData): Observable<ArrayData> {
     return this.http.post<ArrayData>(
-      'http://localhost:3000/api/v1/empresa-placas/importar',
+      'https://edco-test.azurewebsites.net/api/v1/empresa-placas/importar',
       JSON.stringify(item),
       this.httpOptions)
       .pipe(retry(2),

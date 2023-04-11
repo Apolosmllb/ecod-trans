@@ -4,7 +4,7 @@ import {catchError, Observable, retry, throwError} from "rxjs";
 
 export class BaseService {
   // x Endpoint
-  basePath = 'http://localhost:3000/api/v1';
+  basePath = 'https://edco-test.azurewebsites.net/api/v1';
 
   httpOptions = {
     headers: new HttpHeaders({
