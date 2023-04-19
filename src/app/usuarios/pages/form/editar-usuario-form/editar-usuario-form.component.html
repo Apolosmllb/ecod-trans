@@ -1,0 +1,66 @@
+<app-nav></app-nav>
+<div class="add-container">
+
+  <div class="update-article-title">
+    <h3> Editar Usuario </h3>
+  </div>
+
+
+  <!----------Update Form----->
+  <div class="editar-viajes-section">
+    <div class="form-container">
+      <form [formGroup]="updateForm" class="form-add">
+        <div class="card" style="padding: 5px 5px 0 5px">
+          <!------Nombre------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="nombre">Nombre</label>
+            <div style="flex: 1;">
+              <input id="nombre" type="text" pInputText formControlName="nombre" class="w-full"/>
+            </div>
+          </div>
+
+          <!------rol------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="rol">rol</label>
+            <div style="flex: 1;">
+              <p-dropdown
+                [style]="{'minWidth':'100%'}"
+                id="rol"
+                [options]="rolUser"
+                formControlName="rol"
+                class="md:w-20rem w-full"
+              ></p-dropdown>
+            </div>
+          </div>
+
+
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="activo">activo</label>
+            <div style="flex: 1;">
+              <p-dropdown
+                [style]="{'minWidth':'100%'}"
+                id="activo"
+                [options]="activeUser"
+                formControlName="activo"
+                class="md:w-20rem w-full"
+              ></p-dropdown>
+
+            </div>
+          </div>
+
+          <!----Buttons----->
+          <div style="display: flex; justify-content: space-around; padding: 20px">
+            <p-button class="btn-form" [disabled]="updateForm.invalid" (click)="updateArticle() ">Send</p-button>
+            <p-button class="btn-form" routerLink="/admin-users">Cancel</p-button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+  <ng-template [ngIf]="updateForm.invalid ">
+    <h4>*Campos Requeridos</h4>
+  </ng-template>
+</div>

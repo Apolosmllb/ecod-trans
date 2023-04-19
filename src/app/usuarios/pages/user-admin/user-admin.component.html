@@ -1,0 +1,77 @@
+<app-nav></app-nav>
+<div class="table-wrapper">
+
+  <div style="margin: 0 1px;display: flex;
+  align-items: center;justify-content: space-between;gap:5px;">
+    <div style=" display: flex; align-items: center;gap:15px;">
+      <h2>ADMINISTRADOR USUARIOS</h2>
+    </div>
+    <p-button
+      label="Agregar"
+      icon="pi pi-plus"
+      styleClass="p-button-sm"
+      routerLink="/agregar-usuario"
+    ></p-button>
+
+  </div>
+
+  <div class="card">
+    <p-progressBar *ngIf="isLoading" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+
+    <p-table
+      styleClass="p-datatable-gridlines"
+      [value]="dataSource"
+      [paginator]="dataSource.length > 0"
+      [rows]="5"
+      [showCurrentPageReport]="true"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      currentPageReportTemplate="Usuarios {first} al {last} de {totalRecords} Usuarios"
+      [rowsPerPageOptions]="[5, 10, 15]"
+    >
+      <ng-template pTemplate="header">
+        <tr style="font-size: 13px">
+          <th>Index</th>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Activo</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-dataSource let-rowIndex="rowIndex">
+        <tr style="font-size: 13px">
+          <td>{{ rowIndex + 1 }}</td>
+          <td>{{ dataSource.nombre }}</td>
+          <td>{{ dataSource.usuario }}</td>
+          <td>{{ dataSource.rol }}</td>
+          <td>
+            <p-tag [value]="getActiveStatus(dataSource.activo)"
+                   [severity]="getSeverity(dataSource)"
+            ></p-tag>
+          </td>
+          <td style="width: 7%;">
+            <div style="display: flex; justify-content: center; gap: 2px">
+              <p-button icon="pi pi-file-edit"
+                        styleClass="p-button-rounded
+                        p-button-info"
+                        (click)="Editar(dataSource)"
+              >
+              </p-button>
+             <p-button icon="pi pi-trash"
+                        styleClass="p-button-rounded
+                        p-button-danger"
+                        (click)="Eliminar(dataSource.id)"
+              ></p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <ng-container *ngIf="dataSource.length==0">
+    <app-no-content></app-no-content>
+  </ng-container>
+
+</div>
+

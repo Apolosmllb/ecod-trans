@@ -1,7 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {Router} from "@angular/router";
 import {map, Observable, startWith} from "rxjs";
-import {AuthService} from "./app/security/services/auth.service";
+import {AuthService} from "./security/services/auth.service";
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',

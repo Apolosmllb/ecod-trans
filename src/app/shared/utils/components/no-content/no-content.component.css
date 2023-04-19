@@ -1,0 +1,9 @@
+.tabla-vacia{
+  width: calc(100%);
+  background-color: rgba(51, 51, 51, 0.22);
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap:7px;
+}

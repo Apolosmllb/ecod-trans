@@ -1,0 +1,115 @@
+<app-nav></app-nav>
+<div class="table-wrapper">
+  <div style="margin: 0 1px; display: flex; align-items: center; justify-content: space-between">
+
+    <div style="display: flex; align-items: center; gap: 15px">
+      <h2>TABLA VIAJES</h2>
+        <p-selectButton [options]="stateOptions" [(ngModel)]="value1" optionLabel="label" optionValue="value"></p-selectButton>
+    </div>
+    <div style="display: flex; gap: 3px">
+      <p-button
+        label="Tabla a Excel"
+        icon="pi pi-file-excel"
+        styleClass="p-button-sm p-button-success"
+        (click)="exportarExcel()"
+      ></p-button>
+      <p-button
+        icon="pi pi-plus"
+        label="Agregar Viaje"
+        styleClass="p-button-sm"
+        routerLink="/agregar-viaje"
+      ></p-button>
+    </div>
+  </div>
+  <div class="card">
+    <p-progressBar *ngIf="isLoading" [style]="{'height': '6px'}" mode="indeterminate"></p-progressBar>
+    <p-table id="tabla-viajes" #dt1
+      styleClass="p-datatable-gridlines"
+             [value]="dataSource"
+             [paginator]="(dataSource.length > 0)"
+             [rows]="10"
+             [showCurrentPageReport]="true"
+             [tableStyle]="{ 'min-width': '50rem' }"
+             currentPageReportTemplate="Viajes {first} al {last} de {totalRecords} Viajes"
+             [rowsPerPageOptions]="[10, 20, 30]"
+             [globalFilterFields]="globalFilterFields">
+      <ng-template pTemplate="header">
+        <tr>
+          <th colspan="18">
+            <input pInputText type="text" (input)="applyFilterGlobal($event, 'contains')" placeholder="Filter" />
+          </th>
+        </tr>
+        <tr  style="font-size: 13px">
+          <th>Index</th>
+          <th>fecha</th>
+          <th>empresaRuc</th>
+          <th>Guia Remisión</th>
+          <th>Guia Edcotrans</th>
+          <th>Guía Terceros</th>
+          <th>tracto</th>
+          <th>tolva</th>
+          <th>conductor</th>
+          <th>ticket</th>
+          <th>pesoBruto</th>
+          <th>tara</th>
+          <th>Peso Neto</th>
+          <th>Bal Cliente</th>
+          <th>Observación</th>
+          <th>Operativo</th>
+          <th>Usuario</th>
+          <th >Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-dataSource let-rowIndex="rowIndex">
+        <tr  style="font-size: 13px">
+          <td>{{rowIndex + 1}}</td>
+          <td>{{ dataSource.fecha }}</td>
+          <td>{{ dataSource.empresaRuc }}</td>
+          <td >{{ dataSource.noGuiaRemision }}</td>
+          <td>{{ dataSource.guiaEdcotrans }}</td>
+          <td >{{ dataSource.guiaTerceros }}</td>
+          <td>{{ dataSource.tracto }}</td>
+          <td>{{ dataSource.tolva }}</td>
+          <td>{{ dataSource.conductor }}</td>
+          <td>{{ dataSource.ticket }}</td>
+          <td>{{ dataSource.pesoBruto }}</td>
+          <td>{{ dataSource.tara }}</td>
+          <td>{{ dataSource.pesoNeto }}</td>
+          <td>{{ dataSource.balCliente }}</td>
+          <td>{{ dataSource.observacion }}</td>
+          <td>{{dataSource.operativo}}</td>
+          <td>{{ dataSource.user.nombre }}</td>
+          <td>
+          <div style="display: flex; justify-content: center; gap: 2px" >
+            <p-button icon="pi pi-file-edit"
+                      styleClass="p-button-rounded
+                      p-button-info small-icon-button small-button"
+                      (click)="Editar(dataSource)">
+            </p-button>
+            <p-button *ngIf="value1 === 'on'"
+              icon="pi pi-trash"
+                      styleClass="p-button-rounded p-button-danger small-icon-button small-button"
+                      (click)="EliminarViaje(dataSource.id)"
+            >
+            </p-button>
+            <p-button icon="pi pi-file-pdf"
+                      styleClass="p-button-rounded
+                      p-button-danger
+                      p-button-text
+                      p-button-raised small-icon-button small-button"
+                      (click)="generatePDF(dataSource)"
+            >
+            </p-button>
+          </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+    <p-toast position="top-right"></p-toast>
+  </div>
+
+  <ng-container *ngIf="dataSource.length==0">
+    <app-no-content>
+    </app-no-content>
+  </ng-container>
+</div>

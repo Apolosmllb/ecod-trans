@@ -1,0 +1,13 @@
+.table-wrapper {
+  padding:30px;
+}
+
+tr, td{
+  padding: 5px 10px !important;
+}
+@media (max-width: 1024px) {
+  h2{
+    display:none
+  }
+
+}

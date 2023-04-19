@@ -1,29 +1,29 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {RouterModule, Routes} from "@angular/router";
-import {ViajesComponent} from "./app/viajes/pages/viajes/viajes.component";
-import {LiquidacionesComponent} from "./app/liquidaciones_/pages/liquidaciones/liquidaciones.component";
-import {EmpresasPlacasComponent} from "./app/empresas-placas/pages/empresas-placas/empresas-placas.component";
-import {AgregarViajeFormComponent} from "./app/viajes/pages/form/agregar-viaje-form/agregar-viaje-form.component";
-import {EditarViajeFormComponent} from "./app/viajes/pages/form/editar-viaje-form/editar-viaje-form.component";
+import {ViajesComponent} from "./viajes/pages/viajes/viajes.component";
+import {LiquidacionesComponent} from "./liquidaciones_/pages/liquidaciones/liquidaciones.component";
+import {EmpresasPlacasComponent} from "./empresas-placas/pages/empresas-placas/empresas-placas.component";
+import {AgregarViajeFormComponent} from "./viajes/pages/form/agregar-viaje-form/agregar-viaje-form.component";
+import {EditarViajeFormComponent} from "./viajes/pages/form/editar-viaje-form/editar-viaje-form.component";
 import {
   EditarLiquidacionesFormComponent
-} from "./app/liquidaciones_/pages/form/editar-liquidaciones-form/editar-liquidaciones-form.component";
+} from "./liquidaciones_/pages/form/editar-liquidaciones-form/editar-liquidaciones-form.component";
 import {
   AgregarEmpresasPlacasFormComponent
-} from "./app/empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
+} from "./empresas-placas/pages/form/agregar-empresas-placas-form/agregar-empresas-placas-form.component";
 import {
   EditarEmpresasPlacasFormComponent
-} from "./app/empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
-import {ReporteBoletaComponent} from "./app/liquidaciones_/pages/reporte-boleta/reporte-boleta.component";
-import {SignInComponent} from "./app/security/pages/sign-in/sign-in.component";
-import {UserGuard} from "./app/shared/guard/user.guard";
-import {UserAdminComponent} from "./app/usuarios/pages/user-admin/user-admin.component";
+} from "./empresas-placas/pages/form/editar-empresas-placas-form/editar-empresas-placas-form.component";
+import {ReporteBoletaComponent} from "./liquidaciones_/pages/reporte-boleta/reporte-boleta.component";
+import {SignInComponent} from "./security/pages/sign-in/sign-in.component";
+import {UserGuard} from "./shared/guard/user.guard";
+import {UserAdminComponent} from "./usuarios/pages/user-admin/user-admin.component";
 import {
   AgregarUsuarioFormComponent
-} from "./app/usuarios/pages/form/agregar-usuario-form/agregar-usuario-form.component";
-import {EditarUsuarioFormComponent} from "./app/usuarios/pages/form/editar-usuario-form/editar-usuario-form.component";
-import {ErrorComponent} from "./app/utils/error/error.component";
+} from "./usuarios/pages/form/agregar-usuario-form/agregar-usuario-form.component";
+import {EditarUsuarioFormComponent} from "./usuarios/pages/form/editar-usuario-form/editar-usuario-form.component";
+import {ErrorComponent} from "./shared/utils/error/error.component";
 
 const routes: Routes = [
   //viajes

@@ -1,0 +1,67 @@
+<app-nav></app-nav>
+<div class="add-container">
+
+  <div class="update-article-title" >
+    <h3> Editar Empresas-Placas </h3>
+  </div>
+
+
+  <!----------Update Form----->
+  <div class="editar-viajes-section" >
+    <div class="form-container">
+      <form [formGroup]="updateForm" class="form-add">
+        <div class="card" style="padding: 5px 5px 0 5px">
+          <!------ruc------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="ruc">ruc</label>
+            <div style="flex: 1;">
+              <input id="ruc" type="text" pInputText formControlName="ruc" class="w-full"/>
+            </div>
+          </div>
+
+          <!------razon_social------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="razon_social">razon_social</label>
+            <div style="flex: 1;">
+              <input id="razon_social" type="text" pInputText formControlName="razon_social" class="w-full"/>
+            </div>
+          </div>
+
+          <!------tracto------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tracto">tracto</label>
+            <div style="flex: 1;">
+              <input id="tracto" type="text" pInputText formControlName="tracto" class="w-full"/>
+            </div>
+          </div>
+
+          <!------tolva------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="tolva">tolva</label>
+            <div style="flex: 1;">
+              <input id="tolva" type="text" pInputText formControlName="tolva" class="w-full"/>
+            </div>
+          </div>
+          <!------operativo------>
+          <div class="add-form" style="display: flex; justify-content: center; align-items: center">
+            <label for="operativo">Operativo</label>
+            <div style="flex: 1;">
+              <input id="operativo" type="text" pInputText formControlName="operativo" class="w-full"/>
+            </div>
+          </div>
+          <!----Buttons----->
+          <div style="display: flex; justify-content: space-around; padding: 20px">
+            <p-button class="btn-form" [disabled]="updateForm.invalid" (click)="updateArticle() ">Send</p-button>
+            <p-button class="btn-form" routerLink="/empresas-placas">Cancel</p-button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+  <ng-template [ngIf]="updateForm.invalid ">
+    <h4> *Required fields</h4>
+  </ng-template>
+</div>
