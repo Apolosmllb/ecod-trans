@@ -31,6 +31,7 @@ export class EditarViajeFormComponent {
   inputValue = '';
   private formattedDate!: Date;
   isLoading: boolean = false;
+  imagesEdited: boolean = false;
   constructor(private formBuilder: FormBuilder,
               private viajesService:ViajesService,
               private errorMessageService: ErrorMessagesService,
@@ -62,7 +63,7 @@ export class EditarViajeFormComponent {
       this.updateForm.get('pesoBruto')?.valueChanges.subscribe(() => this.updateDependentFields());
   }
 
-  updateArticle () {
+  updateViaje () {
     this.startLoading();
 
     if(this.viaje?.fecha != this.updateForm.value.fecha) {
@@ -88,9 +89,10 @@ export class EditarViajeFormComponent {
       balCliente: this.updateForm.value.balCliente,
       operativo: this.updateForm.value.operativo,
       observacion: this.updateForm.value.observacion,
-      guiaImages: this.imagenes,
     }
-
+    if (this.imagesEdited) {
+      viajeUpdate.guiaImages = this.imagenes;
+    }
     if (this.idViaje != null) {
       this.viajesService.update(Number(id),viajeUpdate).subscribe(data => {
           this.router.navigate(['/viajes']);
@@ -177,6 +179,7 @@ export class EditarViajeFormComponent {
     this.file1 = inputElement?.files?.[0] || null;
 
     if (this.file1) {
+      this.imagesEdited = true;
       const reducedQualityImageUrl = await this.compressImage(this.file1, 150);
 
       const imagen = {
@@ -197,6 +200,7 @@ export class EditarViajeFormComponent {
     this.file2 = inputElement?.files?.[0] || null;
 
     if (this.file2) {
+      this.imagesEdited = true;
       const reducedQualityImageUrl = await this.compressImage(this.file2, 150);
       const imagen = {
         tipo_guia: 'GT',
@@ -216,6 +220,7 @@ export class EditarViajeFormComponent {
     this.file3 = inputElement?.files?.[0] || null;
 
     if (this.file3 ) {
+      this.imagesEdited = true;
       const reducedQualityImageUrl = await  this.compressImage(this.file3, 150);
         const imagen = {
           tipo_guia:'TP',
@@ -234,6 +239,7 @@ export class EditarViajeFormComponent {
     this.file4 = inputElement?.files?.[0] || null;
 
     if (this.file4 ) {
+      this.imagesEdited = true;
       const reducedQualityImageUrl = await  this.compressImage(this.file4, 150);
         const imagen = {
           tipo_guia:'TC',

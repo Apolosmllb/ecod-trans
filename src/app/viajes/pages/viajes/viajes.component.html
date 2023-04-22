@@ -22,17 +22,22 @@
     </div>
   </div>
   <div class="card">
-    <p-progressBar *ngIf="isLoading" [style]="{'height': '6px'}" mode="indeterminate"></p-progressBar>
+    <p-progressBar *ngIf="isLoading"  [style]="{'height': '6px'}" mode="indeterminate"></p-progressBar>
     <p-table id="tabla-viajes" #dt1
       styleClass="p-datatable-gridlines"
              [value]="dataSource"
-             [paginator]="(dataSource.length > 0)"
+             [paginator]="(totalRecords > 0)"
              [rows]="10"
              [showCurrentPageReport]="true"
              [tableStyle]="{ 'min-width': '50rem' }"
              currentPageReportTemplate="Viajes {first} al {last} de {totalRecords} Viajes"
-             [rowsPerPageOptions]="[10, 20, 30]"
-             [globalFilterFields]="globalFilterFields">
+             [rowsPerPageOptions]="[10, 20, 40, 100]"
+             [globalFilterFields]="globalFilterFields"
+             [lazy]="true"
+             (onLazyLoad)="loadData($event)"
+             [totalRecords]="totalRecords"
+             [loading]="loading"
+    >
       <ng-template pTemplate="header">
         <tr>
           <th colspan="18">
@@ -60,8 +65,8 @@
           <th >Acciones</th>
         </tr>
       </ng-template>
-      <ng-template pTemplate="body" let-dataSource let-rowIndex="rowIndex">
-        <tr  style="font-size: 13px">
+      <ng-template pTemplate="body" let-dataSource let-rowIndex="rowIndex" >
+        <tr  style="font-size: 13px;">
           <td>{{rowIndex + 1}}</td>
           <td>{{ dataSource.fecha }}</td>
           <td>{{ dataSource.empresaRuc }}</td>
@@ -97,7 +102,7 @@
                       p-button-danger
                       p-button-text
                       p-button-raised small-icon-button small-button"
-                      (click)="generatePDF(dataSource)"
+                      (click)="generatePDF(dataSource.id)"
             >
             </p-button>
           </div>
@@ -108,7 +113,7 @@
     <p-toast position="top-right"></p-toast>
   </div>
 
-  <ng-container *ngIf="dataSource.length==0">
+  <ng-container *ngIf="totalRecords==0">
     <app-no-content>
     </app-no-content>
   </ng-container>

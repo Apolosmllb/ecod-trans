@@ -19,7 +19,11 @@
              [showCurrentPageReport]="true"
              [tableStyle]="{ 'min-width': '50rem' }"
              currentPageReportTemplate="Liquidaciones {first} al {last} de {totalRecords} Liquidaciones"
-             [rowsPerPageOptions]="[10, 20, 30]"
+             [rowsPerPageOptions]="[10, 20, 40,100]"
+             [lazy]="true"
+             (onLazyLoad)="loadData($event)"
+             [totalRecords]="totalRecords"
+             [loading]="loading"
              [globalFilterFields]="globalFilterFields"
     >
       <ng-template pTemplate="header">
@@ -72,8 +76,9 @@
     </p-table>
   </div>
 
-  <ng-container *ngIf="dataSource.length==0">
-    <app-no-content></app-no-content>
+  <ng-container *ngIf="totalRecords==0">
+    <app-no-content>
+    </app-no-content>
   </ng-container>
 
 </div>

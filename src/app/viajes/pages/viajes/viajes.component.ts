@@ -1,14 +1,13 @@
 import {AfterViewInit, Component, ViewChild} from '@angular/core';
 import {Viaje} from "../../model/viaje";
-import { ViajesService} from "../../services/viajes.service";
-import { Router } from '@angular/router';
+import {ViajesService} from "../../services/viajes.service";
+import {Router} from '@angular/router';
 import jsPDF from 'jspdf';
 import {Image} from "../../model/image";
-import html2canvas from 'html2canvas';
 import * as XLSX from "xlsx";
 import {Table} from "primeng/table";
-import {InputTextModule} from 'primeng/inputtext';
-import {MessageService} from "primeng/api";
+import {LazyLoadEvent} from "primeng/api";
+import {ErrorMessagesService} from "../../../shared/services/error-messages/error-messages.service";
 
 
 @Component({
@@ -17,16 +16,21 @@ import {MessageService} from "primeng/api";
   styleUrls: ['./viajes.component.css']
 })
 export class ViajesComponent {
-  viajeData: Viaje;
-  stateOptions: any[] = [{label: 'Off', value: 'off', icon: 'pi pi-lock'}, {label: 'On', value: 'on', icon: 'pi pi-lock-open'}];
+
+  stateOptions: any[] = [{label: 'Off', value: 'off', icon: 'pi pi-lock'}, {
+    label: 'On',
+    value: 'on',
+    icon: 'pi pi-lock-open'
+  }];
   value1: string = 'off';
   dataSource: Viaje[] = [];
-  errorMessage:string = '';
   isLoading: boolean = false;
-  headers = ['fecha','empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
-    'guiaTerceros','tracto', 'tolva', 'conductor', 'ticket','pesoBruto',
-    'tara','pesoNeto','balCliente','observacion', 'operativo'];
-  excludeAttributes = ['guiaImages','user', 'id'] ;
+  loading: boolean = true;
+  totalRecords: number = 0;
+  headers = ['fecha', 'empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
+    'guiaTerceros', 'tracto', 'tolva', 'conductor', 'ticket', 'pesoBruto',
+    'tara', 'pesoNeto', 'balCliente', 'observacion', 'operativo'];
+  excludeAttributes = ['guiaImages', 'user', 'id'];
   globalFilterFields: string[] = [
     'fecha',
     'empresaRuc',
@@ -45,65 +49,99 @@ export class ViajesComponent {
     'operativo',
     'user.nombre',
   ];
+
   constructor(private viajesService: ViajesService,
-              private messageService: MessageService,
+              private errorMessagesService:ErrorMessagesService,
               private router: Router) {
-    this.viajeData = {} as Viaje;
 
   }
+
   @ViewChild('dt1') table!: Table;
 
-  ngOnInit(): void {
-    this.getAllViajes();
-  }
 
-  getAllViajes() {
-    this.startLoading();
-    this.viajesService.getAll().subscribe((response: any) => {
-      this.dataSource = response;
-      this.stopLoading();
-    });
-  }
-  Editar(viaje:Viaje):void{
-    localStorage.setItem("idViaje",viaje.id.toString());
-    this.router.navigate(["editar-viaje"]);
-  }
-  EliminarViaje(id:number){
-    this.startLoading();
-    this.viajesService.delete(id).subscribe(data => {
-        this.getAllViajes();
-      },
-      (error) => {
-        this.showError(error.message)
+
+
+  async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
+    this.loading = true;
+    let firt = 0;
+    if($event.first && $event.rows)  firt = ($event.first)/$event.rows;
+    this.viajesService.getAllByPagination($event.rows,  firt).subscribe(
+      (viajes:any) =>{
+        this.loading = false;
+        this.dataSource = viajes.data ;
+        this.totalRecords = viajes.total;
         this.stopLoading();
-      },
+      }
     )
   }
-  generatePDF(data: Viaje) {
-    if (data.guiaImages && data.guiaImages.length > 0){
-        const pdf = new jsPDF();
 
-      data.guiaImages?.forEach((image: Image, index: number) => {
-        const imgData = image.url;
-        let imgType = 'JPEG';
-        // Extraer el formato de la imagen de la cadena en base64
-        const base64Header = imgData.substring(0, 30).toLowerCase();
-        if (base64Header.includes('png')) {
-          imgType = 'PNG';
-        }
-        if (index > 0) {
-          pdf.addPage();
-        }
-        pdf.addImage(imgData, imgType, 10, 10, 180, 180);
-      });
-
-      pdf.save(`Ruc_${data.empresaRuc}.pdf`);
-    }
+  Editar(viaje: Viaje): void {
+    localStorage.setItem("idViaje", viaje.id.toString());
+    this.router.navigate(["editar-viaje"]);
   }
 
-  exportarExcel( ){
+  EliminarViaje(id: number) {
+    this.startLoading();
+    this.viajesService.delete(id).subscribe({
+      next: () => this.loadData(),
+      error: (error) => {
+        this.errorMessagesService.showError(error.message);
+        this.stopLoading();
+      }
+    });
+  }
+
+
+  generatePDF(id: number) {
+    this.startLoading();
+    this.viajesService.getById(id).subscribe( {
+      next: (v) =>{
+        const data = v.guiaImages;
+        if (data) {
+          const pdf = new jsPDF();
+          const pixelsToPoints = (pixels: number) => (pixels * 72) / 96;
+
+          data.forEach((image: Image, index: number) => {
+            const imgData = image.url;
+            const imgType = 'JPEG';
+
+            const imgElement = new Image();
+            imgElement.src = imgData;
+
+            imgElement.onload = () => {
+              const maxWidth = 180;
+              const maxHeight = 180;
+              let imgWidth = pixelsToPoints(imgElement.naturalWidth);
+              let imgHeight = pixelsToPoints(imgElement.naturalHeight);
+
+              if (imgWidth > maxWidth || imgHeight > maxHeight) {
+                const ratio = Math.min(maxWidth / imgWidth, maxHeight / imgHeight);
+                imgWidth *= ratio;
+                imgHeight *= ratio;
+              }
+              if (index > 0) {
+                pdf.addPage();
+              }
+              pdf.addImage(imgData, imgType, 10, 10, imgWidth, imgHeight);
+              if (index === data.length - 1) {
+                pdf.save('Ruc.pdf');
+              }
+            };
+          });
+        }
+
+      },
+      error: (e) => this.errorMessagesService.showError(e.message),
+      complete: () => this.stopLoading(),
+    });
+  }
+
+
+
+  exportarExcel() {
     this.exportToExcel(this.dataSource, 'ReporteViaje', this.headers, this.excludeAttributes);
   }
+
   exportToExcel(data: any[], fileName: string, headers: string[], excludeAttributes: string[] = []): void {
     const filteredData = data.map(item => {
       const newItem: Record<string, unknown> = {};
@@ -115,7 +153,7 @@ export class ViajesComponent {
       return newItem;
     });
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
-    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(filteredData, { header: headers, skipHeader: false });
+    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(filteredData, {header: headers, skipHeader: false});
     XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
     XLSX.writeFile(wb, fileName + '.xlsx');
   }
@@ -123,18 +161,15 @@ export class ViajesComponent {
   startLoading() {
     this.isLoading = true;
   }
+
   stopLoading() {
     this.isLoading = false;
   }
+
   applyFilterGlobal(event: any, matchMode: string): void {
     //console.log('Filter value:', event.target.value);
     this.table.filterGlobal(event.target.value, matchMode);
   }
-  showError(errorMessage: string) {
-    this.messageService.add({
-      severity: 'error',
-      summary: 'Error',
-      detail: errorMessage,
-    });
-  }
+
+
 }

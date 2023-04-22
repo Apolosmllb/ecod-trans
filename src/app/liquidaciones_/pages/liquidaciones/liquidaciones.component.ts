@@ -9,6 +9,8 @@ import {Image} from "../../../viajes/model/image";
 import {Table} from "primeng/table";
 import {EmpresasService} from "../../services/empresas.service";
 import {ErrorMessagesService} from "../../../shared/services/error-messages/error-messages.service";
+import {LazyLoadEvent} from "primeng/api";
+import {LiquidacionPaginacion} from "../../model/liquidacionPaginacion";
 
 @Component({
   selector: 'app-liquidacion.ts',
@@ -18,6 +20,8 @@ import {ErrorMessagesService} from "../../../shared/services/error-messages/erro
 export class LiquidacionesComponent {
   isLoading: boolean = false;
   liquidacionData: Liquidacion;
+  totalRecords = 0;
+  loading: boolean = false;
   dataSource: Liquidacion[] = [];
   stateOptions: any[] = [{label: 'Off', value: 'off', icon: 'pi pi-lock'}, {
     label: 'On',
@@ -47,13 +51,27 @@ export class LiquidacionesComponent {
   @ViewChild('dt1') table!: Table;
 
   ngOnInit(): void {
-    this.getAllLiquidaciones();
+
+  }
+
+  async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
+    this.loading = true;
+    let firt = 0;
+    if($event.first && $event.rows)  firt = ($event.first)/$event.rows;
+    this.service.getAllByPagination($event.rows,  firt).subscribe(
+      (response:LiquidacionPaginacion) =>{
+        this.loading = false;
+        this.dataSource = response.data ;
+        this.totalRecords = response.total;
+        this.stopLoading();
+      }
+    )
   }
 
   getAllLiquidaciones() {
     this.startLoading();
     this.service.getAll().subscribe((response: any) => {
-      this.dataSource = response;
+      this.dataSource = response.data;
       this.stopLoading();
     }, (error) => {
       this.errorMessageSerivce.showError(error.message);
@@ -70,7 +88,7 @@ export class LiquidacionesComponent {
     this.startLoading();
 
     this.serviceEmpresa.delete(id).subscribe(data => {
-        this.getAllLiquidaciones();
+        this.loadData();
       },
       (error) => {
         this.errorMessageSerivce.showError(error.message);
@@ -119,9 +137,8 @@ export class LiquidacionesComponent {
             console.warn('No se encontraron imágenes para el viaje', viajeIndex);
           }
         });
-        let nViajes: string = JSON.stringify(this.dataEmpresa.viajes.length, null, 2);
 
-        pdf.save(`empresa:${id}/viajes:${nViajes}.pdf`);
+        pdf.save(`Liquidación.pdf`);
       } else {
         console.warn('No se encontraron viajes para generar el PDF.');
       }
