@@ -25,8 +25,6 @@ export class ViajesComponent {
   value1: string = 'off';
   dataSource: Viaje[] = [];
   isLoading: boolean = false;
-  loading: boolean = true;
-  totalRecords: number = 0;
   headers = ['fecha', 'empresaRuc', 'noGuiaRemision', 'guiaEdcotrans',
     'guiaTerceros', 'tracto', 'tolva', 'conductor', 'ticket', 'pesoBruto',
     'tara', 'pesoNeto', 'balCliente', 'observacion', 'operativo'];
@@ -59,9 +57,11 @@ export class ViajesComponent {
   @ViewChild('dt1') table!: Table;
 
 
+  ngOnInit(){
+    this.getViajes();
+  }
 
-
-  async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
+  /*async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
     this.loading = true;
     let firt = 0;
     if($event.first && $event.rows)  firt = ($event.first)/$event.rows;
@@ -73,6 +73,16 @@ export class ViajesComponent {
         this.stopLoading();
       }
     )
+  }*/
+
+  getViajes(){
+    this.startLoading();
+    this.viajesService.getAll().subscribe( (response:any)=>{
+      this.dataSource = response;
+      this.stopLoading();
+    }, (error) => {
+      this.errorMessagesService.showError(error.message);
+    })
   }
 
   Editar(viaje: Viaje): void {
@@ -83,7 +93,7 @@ export class ViajesComponent {
   EliminarViaje(id: number) {
     this.startLoading();
     this.viajesService.delete(id).subscribe({
-      next: () => this.loadData(),
+      next: () => this.getViajes(),
       error: (error) => {
         this.errorMessagesService.showError(error.message);
         this.stopLoading();

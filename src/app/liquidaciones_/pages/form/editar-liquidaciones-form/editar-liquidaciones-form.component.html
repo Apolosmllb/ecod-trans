@@ -4,7 +4,10 @@
     <h3> Detalles y editar Liquidaciones </h3>
   </div>
   <!----------Update Form----->
+
   <form [formGroup]="updateForm" class="form-add">
+    <p-progressBar *ngIf="isLoading" [style]="{'height': '6px'}" mode="indeterminate"></p-progressBar>
+
     <div class="card" style="padding: 5px 5px 0 5px">
 
       <!-- fecha -->
@@ -45,11 +48,17 @@
       </div>
       <!------tm------>
       <div class="add-form" style="display: flex; justify-content: center; align-items: center">
-        <label class="label1" for="tm">TM</label>
+        <label class="label1" for="tm">TM / BalCliente</label>
         <div style="flex: 1;">
           <input readonly id="tm" type="text" pInputText formControlName="tm" class="w-full"/>
         </div>
 
+        <div class="form-check">
+          <div class="card flex flex-column  align-items-center">
+            <input readonly type="checkbox" formControlName="tm_rate" (change)="this.change()"  />
+            <label style="font-size: 13px">Bal</label>
+          </div>
+        </div>
       </div>
 
       <!------precio_tm------>

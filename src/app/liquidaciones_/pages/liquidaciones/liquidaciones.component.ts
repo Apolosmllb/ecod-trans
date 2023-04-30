@@ -20,7 +20,6 @@ import {LiquidacionPaginacion} from "../../model/liquidacionPaginacion";
 export class LiquidacionesComponent {
   isLoading: boolean = false;
   liquidacionData: Liquidacion;
-  totalRecords = 0;
   loading: boolean = false;
   dataSource: Liquidacion[] = [];
   stateOptions: any[] = [{label: 'Off', value: 'off', icon: 'pi pi-lock'}, {
@@ -51,10 +50,10 @@ export class LiquidacionesComponent {
   @ViewChild('dt1') table!: Table;
 
   ngOnInit(): void {
-
+    this.getAllLiquidaciones();
   }
 
-  async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
+  /*async loadData($event: LazyLoadEvent = {rows: 10, first:0}) {
     this.loading = true;
     let firt = 0;
     if($event.first && $event.rows)  firt = ($event.first)/$event.rows;
@@ -66,12 +65,12 @@ export class LiquidacionesComponent {
         this.stopLoading();
       }
     )
-  }
+  }*/
 
   getAllLiquidaciones() {
     this.startLoading();
     this.service.getAll().subscribe((response: any) => {
-      this.dataSource = response.data;
+      this.dataSource = response;
       this.stopLoading();
     }, (error) => {
       this.errorMessageSerivce.showError(error.message);
@@ -88,7 +87,7 @@ export class LiquidacionesComponent {
     this.startLoading();
 
     this.serviceEmpresa.delete(id).subscribe(data => {
-        this.loadData();
+        this.getAllLiquidaciones();
       },
       (error) => {
         this.errorMessageSerivce.showError(error.message);
@@ -109,6 +108,7 @@ export class LiquidacionesComponent {
   }
 
   generatePDF(id: number) {
+    this.startLoading();
     this.serviceEmpresa.getById(id).subscribe((response: any) => {
       this.dataEmpresa = response;
 
@@ -139,6 +139,7 @@ export class LiquidacionesComponent {
         });
 
         pdf.save(`Liquidación.pdf`);
+        this.stopLoading();
       } else {
         console.warn('No se encontraron viajes para generar el PDF.');
       }

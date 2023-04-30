@@ -14,15 +14,13 @@
     <p-table #dt1
              styleClass="p-datatable-gridlines"
              [value]="dataSource"
-             [paginator]="dataSource.length > 0"
+             [paginator]="(dataSource.length) > 0"
              [rows]="10"
              [showCurrentPageReport]="true"
              [tableStyle]="{ 'min-width': '50rem' }"
              currentPageReportTemplate="Liquidaciones {first} al {last} de {totalRecords} Liquidaciones"
              [rowsPerPageOptions]="[10, 20, 40,100]"
-             [lazy]="true"
-             (onLazyLoad)="loadData($event)"
-             [totalRecords]="totalRecords"
+             [totalRecords]="dataSource.length"
              [loading]="loading"
              [globalFilterFields]="globalFilterFields"
     >
@@ -76,7 +74,7 @@
     </p-table>
   </div>
 
-  <ng-container *ngIf="totalRecords==0">
+  <ng-container *ngIf="dataSource.length==0">
     <app-no-content>
     </app-no-content>
   </ng-container>

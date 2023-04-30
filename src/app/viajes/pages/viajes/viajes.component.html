@@ -26,17 +26,14 @@
     <p-table id="tabla-viajes" #dt1
       styleClass="p-datatable-gridlines"
              [value]="dataSource"
-             [paginator]="(totalRecords > 0)"
+             [paginator]="(dataSource.length > 0)"
              [rows]="10"
              [showCurrentPageReport]="true"
              [tableStyle]="{ 'min-width': '50rem' }"
              currentPageReportTemplate="Viajes {first} al {last} de {totalRecords} Viajes"
              [rowsPerPageOptions]="[10, 20, 40, 100]"
              [globalFilterFields]="globalFilterFields"
-             [lazy]="true"
-             (onLazyLoad)="loadData($event)"
-             [totalRecords]="totalRecords"
-             [loading]="loading"
+             [totalRecords]="dataSource.length"
     >
       <ng-template pTemplate="header">
         <tr>
@@ -113,7 +110,7 @@
     <p-toast position="top-right"></p-toast>
   </div>
 
-  <ng-container *ngIf="totalRecords==0">
+  <ng-container *ngIf="dataSource.length==0">
     <app-no-content>
     </app-no-content>
   </ng-container>

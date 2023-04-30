@@ -25,4 +25,6 @@ export interface Liquidacion {
   facturacion_cliente:   string;
   numero_factura:        string;
   cuenta_bancaria:       string;
+
+  esBalCliente?: number;
 }

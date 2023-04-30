@@ -14,11 +14,16 @@ import {ErrorMessagesService} from "../../../../shared/services/error-messages/e
 
 
 export class EditarLiquidacionesFormComponent {
-  detraccion = 0.0;
+  detraccion = 0;
   total = 0.0;
   updatingDetraccion = true;
   detraccionCalculada = 0;
+  isLoading: boolean = false;
   tm_response!: string | undefined;
+  detra_value = true;
+  tm_value = true;
+  tmEnpoint = 0.0;
+  balEnpoint = 0.0;
   _ruc!: string;
   loading: boolean = false;
   updateForm!: FormGroup;
@@ -45,12 +50,13 @@ export class EditarLiquidacionesFormComponent {
       razon_social: ['', Validators.required],
       no_viajes: [''],
       tm: [''],
+      tm_rate: this.tm_value,
       precio_tm: [''],
       subtotal: [''],
       igv: [''],
       total: [''],
-      detraccion: [{value: 0, disabled: false}, Validators.required],
-      detraccion_rate: [''],
+      detraccion: [''],
+      detraccion_rate: this.detra_value,
       deposito_detraccion: ['No'],
       total_depositar: [''],
       tipo: [''],
@@ -75,6 +81,8 @@ export class EditarLiquidacionesFormComponent {
     this.updateForm.get('deposito_detraccion')?.valueChanges.subscribe(() => this.depositoUpdate());
     this.updateForm.get('abono')?.valueChanges.subscribe(() => this.abonoUpdate());
     this.updateForm.get('descuento_combustible')?.valueChanges.subscribe(() => this.updateDependentFields());
+
+
   }
 
   updateArticle() {
@@ -91,6 +99,7 @@ export class EditarLiquidacionesFormComponent {
       subtotal: this.updateForm.value.subtotal,
       igv: this.updateForm.value.igv,
       total: (this.updateForm.value.total),
+      esBalCliente: this.updateForm.value.tm_rate,
       detraccion: (this.updateForm.getRawValue().detraccion),
       deposito_detraccion: this.updateForm.value.deposito_detraccion,
       total_depositar: this.updateForm.value.total_depositar,
@@ -119,28 +128,41 @@ export class EditarLiquidacionesFormComponent {
   }
 
   findArticle() {
-    let id = localStorage.getItem("idLiquidacion");
-    this.service.getById(Number(id)).subscribe(
+    let id = Number(localStorage.getItem("idLiquidacion"));
+    this.service.getById(id).subscribe(
       Liquidacion => {
-        this.idLiquidacion = Liquidacion.id,
-          this._ruc = Liquidacion.ruc,
-          this.getTM(this.idLiquidacion),
-          this.calcularDetraccion();
+        this.idLiquidacion = Liquidacion.id
+        this._ruc = Liquidacion.ruc;
+        this.calcularDetraccion();
         this.loading = false;
         this.updateForm.get('detraccion')?.patchValue(Liquidacion.detraccion);
+
+        const totalAux = parseFloat((this.updateForm.getRawValue().total * 0.04).toFixed(2));
+        const detraAux = this.updateForm.getRawValue().detraccion;
+
+        console.log(totalAux, detraAux);
+        this.detra_value = totalAux === detraAux;
+
+        if (Liquidacion.esBalCliente === 0) {
+          this.tm_value = false;
+        } else this.tm_value = true;
+
+        this.updateForm.get('detraccion_rate')?.setValue(this.detra_value);
+
         this.updateForm.setValue({
           id: Liquidacion.id,
           fecha: Liquidacion.fecha,
           ruc: Liquidacion.ruc,
           razon_social: Liquidacion.razon_social,
           no_viajes: Liquidacion.no_viajes,
-          tm: [0],
+          tm: this.getValue(Liquidacion.esBalCliente, id),
+          tm_rate: this.tm_value,
           precio_tm: Liquidacion.precio_tm,
           subtotal: Liquidacion.subtotal,
           igv: Liquidacion.igv,
           total: Liquidacion.total,
-          detraccion: Liquidacion.detraccion,
-          detraccion_rate: [true],
+          detraccion: Math.round(Liquidacion.detraccion),
+          detraccion_rate: this.detra_value,
           deposito_detraccion: Liquidacion.deposito_detraccion,
           total_depositar: Liquidacion.total_depositar,
           tipo: Liquidacion.tipo,
@@ -156,13 +178,7 @@ export class EditarLiquidacionesFormComponent {
           numero_factura: Liquidacion.numero_factura,
           cuenta_bancaria: Liquidacion.cuenta_bancaria,
         },);
-        const totalAux = Math.round(((this.updateForm.getRawValue().total) * 0.04));
-        const detraAux = this.updateForm.getRawValue().detraccion;
-        console.log(totalAux);
-        console.log(detraAux);
-        if (detraAux != totalAux) {
-          this.updateForm.get('detraccion_rate')?.setValue(false);
-        }
+
         this.loading = false;
       },
       (error) => {
@@ -185,14 +201,12 @@ export class EditarLiquidacionesFormComponent {
     this.total = parseFloat((subtotal + igv).toFixed(decimalPlaces));
     const detraccionRate = this.updateForm.get('detraccion_rate')?.value ?? false;
 
-
-    this.detraccion = detraccionRate ? Math.round((this.total * 0.04)) : this.updateForm.get('detraccion')?.value;
+    if (detraccionRate) {
+      this.detraccion = Math.round((this.total * 0.04));
+    } else {
+      this.detraccion = this.updateForm.get('detraccion')?.value;
+    }
     this.updateForm.patchValue({detraccion: this.detraccion});
-
-
-    this.updatingDetraccion = true;
-    this.updateForm.patchValue({detraccion: this.detraccion});
-
 
     const total_depositar = parseFloat((this.total - this.detraccion).toFixed(decimalPlaces));
     const total_liquidacion = parseFloat((total_depositar - descuento_combustible).toFixed(decimalPlaces));
@@ -204,13 +218,9 @@ export class EditarLiquidacionesFormComponent {
     this.updateForm.get('subtotal')?.setValue(subtotal);
     this.updateForm.get('igv')?.setValue(igv);
     this.updateForm.get('total')?.setValue(this.total);
-
-
     this.updateForm.get('total_depositar')?.setValue(total_depositar);
     this.updateForm.get('total_liquidacion')?.setValue(total_liquidacion);
-
     this.updateForm.get('saldo')?.setValue(saldo);
-
   }
 
 
@@ -228,18 +238,16 @@ export class EditarLiquidacionesFormComponent {
   }
 
   updateDetraccion() {
-    const detraccionControl = this.updateForm.get('detraccion');
+
     const detraccionRateControl = this.updateForm.get('detraccion_rate');
-    //console.log(detraccionRateControl?.value)
 
     if (detraccionRateControl?.value == true) {
       const total = this.updateForm.get('total')?.value;
       const detraccion = Math.round(total * 0.04);
-      detraccionControl?.setValue(detraccion);
-      detraccionControl?.enable();
+      this.updateForm.get('detraccion')?.setValue(detraccion);
       this.updatingDetraccion = true;
     } else {
-      detraccionControl?.disable();
+
       this.updatingDetraccion = true;
     }
 
@@ -251,26 +259,55 @@ export class EditarLiquidacionesFormComponent {
     this.detraccionCalculada = Math.round(total * 0.04);
   }
 
-  getTM(ruc: number) {
-    if (ruc != null) {
-      this.serviceEmpresa.getTmByRuc(ruc).subscribe(
-        (tm) => {
-          if (tm) {
-            this.tm_response = tm.totalPesoNeto;
+  getTm(id: number) {
+    this.startLoading();
+    this.service.getByNeto(id).subscribe(
+      (data) => {
+        this.tmEnpoint = data.totalPesoNeto;
+        this.updateForm.get('tm')?.setValue(this.tmEnpoint);
+        this.updateDependentFields();
+        this.stopLoading();
+      }
+    )
+  }
 
-            // Check if the 'tm' control exists before setting its value
-            if (this.updateForm.get('tm')) {
-              this.updateForm.get('tm')?.setValue(this.tm_response);
-            } else {
-              console.error('Form control "tm" not found.');
-            }
-          }
-        },
-        (error) => {
-          console.error('Error fetching TM:', error);
-        }
-      );
+  getBal(id: number) {
+
+    this.startLoading();
+    this.service.getByBal(id).subscribe((data) => {
+      this.balEnpoint = data.totalBalCliente;
+      this.updateForm.get('tm')?.setValue(this.balEnpoint);
+      this.updateDependentFields();
+      this.stopLoading();
+    })
+  }
+
+  getValue(bal: number | undefined, id: number) {
+    if (bal === 0) {
+      this.getTm(id);
+      return this.tmEnpoint;
     }
+    this.getBal(id);
+    return this.balEnpoint;
+  }
+
+
+  change() {
+    let id = Number(localStorage.getItem("idLiquidacion"));
+    const tmCheck = this.updateForm.get('tm_rate');
+    if (tmCheck?.value == true) {
+      this.getBal(id);
+    } else {
+      this.getTm(id);
+    }
+  }
+
+  startLoading() {
+    this.isLoading = true;
+  }
+
+  stopLoading() {
+    this.isLoading = false;
   }
 
 

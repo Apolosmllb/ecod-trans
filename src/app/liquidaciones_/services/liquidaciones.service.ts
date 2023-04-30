@@ -14,11 +14,14 @@ export class LiquidacionesService extends ResourceService<Liquidacion>{
     this.basePath += '/liquidaciones';
   }
 
-  getAllByPagination(limit?: number, offset?: number): Observable<LiquidacionPaginacion> {
-    return this.http.get<LiquidacionPaginacion>(
-      `${this.basePath}/?limit=${limit}&offset=${offset}`,
-      this.httpOptions)
-      .pipe(retry(1),
-        catchError(this.handleError));
+
+
+  getByBal(id: number): Observable<any> {
+    return this.http.get<any>(`${this.basePath}/${id}/balCliente`, this.httpOptions)
+      .pipe(retry(2), catchError(this.handleError));
+  }
+  getByNeto(id: number): Observable<any> {
+    return this.http.get<any>(`${this.basePath}/${id}/pesoNeto`, this.httpOptions)
+      .pipe(retry(2), catchError(this.handleError));
   }
 }
